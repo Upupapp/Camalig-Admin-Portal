@@ -9,21 +9,21 @@
 */
 @layer components {
     .sk {
-        --sk-line: #E3E8F1;
-        --sk-line-soft: #EEF2F7;
-        --sk-text: #0F172A;
-        --sk-muted: #4B5568;
-        --sk-faint: #5F6B80;
-        --sk-blue: #2563EB;
-        --sk-blue-d: #1D4ED8;
-        --sk-blue-50: #EFF4FF;
-        --sk-blue-100: #DBE6FE;
+        --sk-line: #e3e9e5;
+        --sk-line-soft: #edf0ed;
+        --sk-text: #0c3b2e;
+        --sk-muted: #3f4a44;
+        --sk-faint: #66716b;
+        --sk-blue: #2f6a4f;
+        --sk-blue-d: #245a42;
+        --sk-blue-50: #f3f8f4;
+        --sk-blue-100: #e3efe6;
         color: var(--sk-text);
     }
 
     /* buttons */
     .sk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--sk-line); background: #fff; color: #1E293B; font-size: 12.5px; font-weight: 500; line-height: 1; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color .15s, border-color .15s, color .15s; }
-    .sk-btn:hover { background: #F4F7FC; }
+    .sk-btn:hover { background: #f3f8f4; }
     .sk-btn:disabled { opacity: .55; cursor: not-allowed; }
     .sk-btn svg, .sk-btn i { width: 14px; height: 14px; flex-shrink: 0; }
     .sk-btn-p { background: var(--sk-blue); border-color: var(--sk-blue); color: #fff; }
@@ -48,7 +48,7 @@
     .sk-btngrp > .sk-btn + .sk-btn { border-left: 0; }
     .sk-btngrp > .sk-btn:only-child { border-radius: 8px; }
     .sk-iconbtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--sk-line); background: #fff; color: #475569; cursor: pointer; flex-shrink: 0; transition: background-color .15s, color .15s; }
-    .sk-iconbtn:hover { background: #F4F7FC; color: var(--sk-text); }
+    .sk-iconbtn:hover { background: #f3f8f4; color: var(--sk-text); }
     .sk-iconbtn svg, .sk-iconbtn i { width: 16px; height: 16px; }
     .sk-iconbtn-bare { border-color: transparent; background: transparent; }
     .sk-iconbtn-on { background: var(--sk-blue-50); border-color: var(--sk-blue-100); color: var(--sk-blue-d); }
@@ -66,7 +66,7 @@
     .sk-clear { border: 0; background: none; font-size: 12.5px; font-weight: 600; color: var(--sk-blue-d); cursor: pointer; padding: 4px 6px; white-space: nowrap; }
     .sk-clear:hover { text-decoration: underline; }
     .sk-daterange { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--sk-line); border-radius: 8px; background: #fff; font-size: 12.5px; font-weight: 500; color: #1E293B; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .sk-daterange:hover { background: #F4F7FC; }
+    .sk-daterange:hover { background: #f3f8f4; }
     .sk-daterange svg { width: 14px; height: 14px; flex-shrink: 0; }
     .sk-popover { position: absolute; z-index: 30; width: 300px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(15, 23, 42, .16); }
 
@@ -96,7 +96,7 @@
     .sk-sval { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; color: var(--sk-text); }
     .sk-ssub { font-size: 11px; color: var(--sk-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sk-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: currentColor; display: inline-block; }
-    .sk-t-red { color: #DC2626; } .sk-t-blue { color: #2563EB; } .sk-t-teal { color: #0E7490; } .sk-t-indigo { color: #4F46E5; }
+    .sk-t-red { color: #DC2626; } .sk-t-blue { color: #2f6a4f; } .sk-t-teal { color: #0E7490; } .sk-t-indigo { color: #4F46E5; }
     .sk-t-amber { color: #B45309; } .sk-t-orange { color: #C2410C; } .sk-t-navy { color: #1E3A8A; } .sk-t-green { color: #15803D; }
     .sk-t-slate { color: #64748B; } .sk-t-purple { color: #7C3AED; } .sk-t-yellow { color: #CA8A04; }
 
@@ -123,10 +123,10 @@
     .sk-p-red { background: #FEE2E2; color: #B91C1C; }
     .sk-p-orange { background: #FFEDD5; color: #9A3412; }
     .sk-p-amber { background: #FEF3C7; color: #92400E; }
-    .sk-p-blue { background: #DBEAFE; color: #1D4ED8; }
+    .sk-p-blue { background: #DBEAFE; color: #245a42; }
     .sk-p-green { background: #DCFCE7; color: #166534; }
     .sk-p-teal { background: #CCFBF1; color: #115E59; }
-    .sk-p-slate { background: #EEF2F7; color: #334155; }
+    .sk-p-slate { background: #edf0ed; color: #334155; }
     .sk-p-navy { background: #E0E7FF; color: #1E3A8A; }
     .sk-tag { display: inline-flex; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 6px; background: #F1F4F9; color: #475569; white-space: nowrap; }
 
@@ -175,8 +175,8 @@
        lighten and turn their name blue under the cursor, and tabs as white
        pills on a pressed track. Kept as one block so it can be tuned. */
     .sk {
-        --sk-line: rgb(23 102 196 / .10);
-        --sk-line-soft: rgb(23 102 196 / .08);
+        --sk-line: rgb(47 106 79 / .10);
+        --sk-line-soft: rgb(47 106 79 / .08);
         --sk-text: var(--color-ink);
         --sk-muted: var(--color-ink-muted);
         --sk-faint: var(--color-ink-muted);
@@ -189,7 +189,7 @@
 
     /* Surfaces: the glass the Tulong toolbar and table sit on. */
     .sk-card, .sk-stats { background: rgb(255 255 255 / .62); backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgb(255 255 255 / .85); box-shadow: var(--shadow-glass); }
-    .sk-popover { background: #fff; border-color: rgb(23 102 196 / .10); }
+    .sk-popover { background: #fff; border-color: rgb(47 106 79 / .10); }
     /* Glass makes each card its own layer: lift the one whose pop-over is open above the next. */
     .sk-card:has(> .sk-popover) { z-index: 20; }
     button.sk-stat { transition: background-color .16s; }
@@ -197,7 +197,7 @@
     .sk-stat-on { background: rgb(255 255 255 / .75); box-shadow: inset 0 -2px 0 var(--sk-blue); }
 
     /* Tables: Tulong's header band, type and hairlines. */
-    .sk-tbl > thead > tr > th, .sk-th { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; color: var(--sk-muted); padding: 10px 16px; background: rgb(225 233 249 / .7); border-bottom: 0; }
+    .sk-tbl > thead > tr > th, .sk-th { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #3f4a44; padding: 10px 16px; background: #e3efe6; border-bottom: 0; }
     .sk-tbl > tbody > tr > td, .sk-td { font-size: 14px; padding: 12px 16px; color: var(--sk-muted); border-bottom: 1px solid var(--sk-line-soft); }
     .sk-tbl > tbody > tr { transition: background-color .15s; }
     .sk-tbl > tbody > tr:hover { background: rgb(255 255 255 / .6); }
@@ -313,7 +313,7 @@
 
 /* BDRRMC forms as separate cards (owner, 2026-11-03). */
 .sk .sk-form-tile { transition: border-color .15s, box-shadow .15s; }
-.sk .sk-form-tile:hover, .sk .sk-form-tile:focus-within { border-color: #BFD0F5; box-shadow: 0 2px 8px rgb(23 102 196 / .08); }
+.sk .sk-form-tile:hover, .sk .sk-form-tile:focus-within { border-color: #BFD0F5; box-shadow: 0 2px 8px rgb(47 106 79 / .08); }
 
 /* Approved UI pass (owner, 2026-11-04). Stat strips share one rhythm on every tab:
    each figure 128-168px, the strip only as wide as its figures, shrinking before it wraps. */
@@ -330,7 +330,7 @@
 .sk .sk-mclose svg, .sk .sk-mclose i { width: 18px; height: 18px; }
 /* The confirm button of a cancel or close: navy, since red is kept for Critical and the longest wait. */
 .sk .sk-btn.sk-btn-navy { background: #002456; border-color: #002456; color: #fff; }
-.sk .sk-btn.sk-btn-navy:hover { background: #001b44; }
+.sk .sk-btn.sk-btn-navy:hover { background: #0c3b2e; }
 .sk .sk-btn.sk-btn-navy:disabled { opacity: .45; }
 /* Placeholders readable on white and on the pressed fields (AA, about 5:1). */
 .sk input::placeholder, .sk textarea::placeholder { color: #556074; opacity: 1; }

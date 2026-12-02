@@ -10,7 +10,7 @@
  * A render-time data file rather than a config file: config files are loaded in
  * filename order during bootstrap and cannot call config() on one another, and
  * several of these call config()/asset()/route(). See
- * config/pilar_citizen_avatars.php's header for the original note.
+ * config/camalig_citizen_avatars.php's header for the original note.
  *
  * Required by the view as:
  *     $__fixtures = require base_path('resources/data/citizen/assistance-requests.php');
@@ -20,7 +20,7 @@ return [
     // Tulong case data. Statuses are Tulong's own vocabulary (PROCESS_TAB_FLOW.txt
     // PART 2), not Dokyu's -- ported from the Tulong redesign in 16fc534.
     'requests' => [
-        ['ref' => 'AR-2026-0142', 'type' => 'Medical Assistance (AICS)', 'office' => 'MSWDO', 'purpose' => 'Hospital bill support — Sorsogon Provincial Hospital', 'submitted' => 'Jun 28, 2026', 'status' => 'Assistance Processing'],
+        ['ref' => 'AR-2026-0142', 'type' => 'Medical Assistance (AICS)', 'office' => 'MSWDO', 'purpose' => 'Hospital bill support — Bicol Regional Hospital and Medical Center', 'submitted' => 'Jun 28, 2026', 'status' => 'Assistance Processing'],
         ['ref' => 'AR-2026-0098', 'type' => 'Educational Assistance', 'office' => 'MSWDO', 'purpose' => 'Tuition support for 2 dependents, SY 2026-2027', 'submitted' => 'May 20, 2026', 'status' => 'Completed'],
         ['ref' => 'AR-2026-0061', 'type' => 'Financial Assistance (AICS)', 'office' => 'MSWDO', 'purpose' => 'Livelihood capital support', 'submitted' => 'Apr 2, 2026', 'status' => 'Initial Screening'],
         ['ref' => 'AR-2026-0037', 'type' => 'Social Pension (Indigent Senior Citizen)', 'office' => 'OSCA', 'purpose' => 'Quarterly social pension enrollment', 'submitted' => 'Feb 10, 2026', 'status' => 'Completed'],

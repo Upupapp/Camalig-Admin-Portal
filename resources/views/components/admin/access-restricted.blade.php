@@ -3,7 +3,7 @@
      x-show="$store.session.can('moduleKey')" so exactly one of the two shows. --}}
 @props(['module' => 'this module', 'icon' => 'lock'])
 
-<div class="flex flex-col items-center justify-center text-center py-20 px-6 surface-glass rounded-[26px] animate-fade-up">
+<div class="flex flex-col items-center justify-center text-center py-20 px-6 surface-glass rounded-[14px] animate-fade-up">
     <span class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mb-4">
         <i data-lucide="{{ $icon }}" class="w-6 h-6"></i>
     </span>

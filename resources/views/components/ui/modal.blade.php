@@ -16,10 +16,10 @@
     // `static` here restarted with every include, so every titled dialog on a
     // page was modal-title-1 and announced with the first one's title
     // (scope round 2026-10-15).
-    $modalSeq = (int) request()->attributes->get('pilar_modal_seq', 0) + 1;
-    request()->attributes->set('pilar_modal_seq', $modalSeq);
+    $modalSeq = (int) request()->attributes->get('camalig_modal_seq', 0) + 1;
+    request()->attributes->set('camalig_modal_seq', $modalSeq);
     // A lazy partial (lazy-frame.blade.php) counts its own: lp-<name>-title-N.
-    $titleId = (request()->attributes->get('pilar_modal_id_prefix') ?: 'modal-title-') . $modalSeq;
+    $titleId = (request()->attributes->get('camalig_modal_id_prefix') ?: 'modal-title-') . $modalSeq;
 @endphp
 
 <template x-teleport="body">
@@ -67,7 +67,7 @@
                          keyboard pass 2026-10-17). --}}
                     x-effect="if (open) setTimeout(() => { if (open && !$el.contains(document.activeElement)) ($el.querySelector('[autofocus], button:not([disabled]), [href], input:not([type=hidden]):not([disabled]), select:not([disabled]), textarea:not([disabled])'))?.focus({ preventScroll: true }) }, 260)"
                     @if($bare) aria-label="Dialog" @else aria-labelledby="{{ $titleId }}" @endif
-                    class="absolute inset-0 modal-panel border border-white rounded-[28px] shadow-float flex flex-col overflow-hidden"
+                    class="absolute inset-0 modal-panel border border-white rounded-[14px] shadow-float flex flex-col overflow-hidden"
                 >
                     @if($bare)
                         {{ $slot }}
@@ -115,7 +115,7 @@
                     {{-- A click in a window opened on top of this one (the Dokyu
                          "Prepared Document" over its request) is not a click
                          away from it: it closed the request behind, and the
-                         officer came back to the list (Pilar bugs QA). --}}
+                         officer came back to the list (Camalig bugs QA). --}}
                     @click.outside="if (!$event.target.closest('[data-modal-layer], [data-modal-overlay]')) open = false"
                     role="dialog"
                     aria-modal="true"
@@ -126,7 +126,7 @@
                     x-effect="if (open) setTimeout(() => { if (open && !$el.contains(document.activeElement)) ($el.querySelector('[autofocus], button:not([disabled]), [href], input:not([type=hidden]):not([disabled]), select:not([disabled]), textarea:not([disabled])'))?.focus({ preventScroll: true }) }, 260)"
                     @if($bare) aria-label="Dialog" @else aria-labelledby="{{ $titleId }}" @endif
                     style="max-height: calc(88vh / var(--ui-zoom)); width: calc(100vw / var(--ui-zoom) - 2rem);"
-                    class="relative modal-panel border border-white rounded-[28px] shadow-float {{ $w }} flex flex-col overflow-hidden"
+                    class="relative modal-panel border border-white rounded-[14px] shadow-float {{ $w }} flex flex-col overflow-hidden"
                 >
                     @if($bare)
                         {{ $slot }}

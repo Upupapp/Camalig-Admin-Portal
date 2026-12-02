@@ -5,11 +5,11 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * Pilar QA (2026-10-07): the bell's unread number and Mark all as read, a
+ * Camalig QA (2026-10-07): the bell's unread number and Mark all as read, a
  * rejected document's reason and replacement, Proceed to Assessment only once
  * every document is accepted, the proof of release, the mobile-number rule,
  * and the Educational Assistance fields on the staff review. Pinned so they
- * cannot come back. The rules themselves are the API's (pilar-backend
+ * cannot come back. The rules themselves are the API's (camalig-backend
  * B-054); these pages follow them.
  */
 class DocumentReviewQaTest extends TestCase
@@ -46,7 +46,7 @@ class DocumentReviewQaTest extends TestCase
     /** The staff review follows the app's Educational Assistance form. */
     public function test_the_educational_assistance_review_has_the_new_fields(): void
     {
-        $fields = collect(config('pilar_service_form_specs')['Educational Assistance']['steps'])->flatMap(fn ($s) => $s['fields'])->keyBy('key');
+        $fields = collect(config('camalig_service_form_specs')['Educational Assistance']['steps'])->flatMap(fn ($s) => $s['fields'])->keyBy('key');
 
         $this->assertSame('select', $fields['yearOrGradeLevel']['type']);
         $this->assertContains('1st Year College', $fields['yearOrGradeLevel']['options']);

@@ -49,12 +49,11 @@ class TulongReportAndSourcesTest extends TestCase
         $dept = $this->source('resources/views/components/admin/dashboards/department.blade.php');
         $reports = $this->source('resources/views/admin/reports.blade.php');
 
-        $this->assertStringContainsString("const SOURCE_LABELS = { filed: 'Filed in Pilar', imported: 'Imported past records' };", $js);
+        $this->assertStringContainsString("const SOURCE_LABELS = { filed: 'Filed in Camalig', imported: 'Imported past records' };", $js);
         $this->assertStringContainsString("['service', 'sex', 'age', 'sector', 'source'].forEach", $js);
         $this->assertStringContainsString("import: { label: 'Imported past records', color: '#64748b' },", $js);
         $this->assertStringContainsString('id="dept-source" x-model="source"', $dept);
         $this->assertStringContainsString('<x-ui.compact-select id="pr-source" label="Source" model="source"', $reports);
         $this->assertStringContainsString("service = ''; sex = ''; age = ''; sector = ''; source = ''", $reports);
     }
-
 }

@@ -30,7 +30,7 @@
                 internal_forms_submissions: { icon: 'clipboard-list', color: 'text-indigo-600 bg-indigo-50', desc: 'Staff form activity by office.' },
                 sakuna_incident_reports: { icon: 'triangle-alert', color: 'text-orange-600 bg-orange-50', desc: 'Disaster incident volume and severity by barangay.' },
             },
-            officeColors: { MHRMO: '#2a82e0', MGSO: '#f59e0b', Agriculture: '#22c55e', MSWD: '#a855f7' },
+            officeColors: { MHRMO: '#3f8060', MGSO: '#f59e0b', Agriculture: '#22c55e', MSWD: '#a855f7' },
             severityColors: { Critical: '#e11d48', High: '#f97316', Medium: '#f59e0b', Low: '#64748b' },
             get mayRuns() { return this.$store.session.canPerm('rep_population', 'view'); },
             async init() {
@@ -174,8 +174,8 @@
                 const t = this.dash?.requests?.trend;
                 if (!t) return { labels: [], series: [] };
                 return { labels: t.labels || [], series: [
-                    { label: 'Dokyu', values: t.documents || [], color: '#2a82e0', fill: '#2a82e0', fillOpacity: 0.38 },
-                    { label: 'Tulong', values: t.assistance || [], color: '#d9860a', fill: '#f29d12', fillOpacity: 0.45 },
+                    { label: 'Dokyu', values: t.documents || [], color: '#3f8060', fill: '#3f8060', fillOpacity: 0.38 },
+                    { label: 'Tulong', values: t.assistance || [], color: '#b46617', fill: '#e0a100', fillOpacity: 0.45 },
                 ] };
             },
             get incidentSeveritySplit() {
@@ -220,8 +220,8 @@
         </div>
 
         <div class="flex items-center gap-1.5 surface-pressed-sm rounded-2xl p-1 w-fit mb-4">
-            <button @click="tab = 'reports'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'reports' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="file-chart-column" class="w-3.5 h-3.5"></i>Reports</button>
-            <button @click="tab = 'analytics'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'analytics' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i>Analytics</button>
+            <button @click="tab = 'reports'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'reports' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="file-chart-column" class="w-3.5 h-3.5"></i>Reports</button>
+            <button @click="tab = 'analytics'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5" :class="tab === 'analytics' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i>Analytics</button>
         </div>
 
         <!-- Reports -->
@@ -310,7 +310,7 @@
 
                             <div class="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
                                 <template x-for="r in group.rows" :key="r.key">
-                                    <button type="button" @click="mayOpen(r) && open(r)" :disabled="!mayOpen(r)" class="flex items-start text-left rounded-[18px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
+                                    <button type="button" @click="mayOpen(r) && open(r)" :disabled="!mayOpen(r)" class="flex items-start text-left rounded-[12px] bg-white/60 border border-white/80 px-4 py-3.5 shadow-glass-sm hover:-translate-y-0.5 transition-transform duration-200 disabled:opacity-55 disabled:hover:translate-y-0">
                                         <span class="flex items-start gap-3">
                                             <span class="w-10 h-10 rounded-xl grid place-items-center shrink-0 bg-brand-50 text-brand-600"><i :data-lucide="info(r.key).icon" class="w-5 h-5"></i></span>
                                             <span class="min-w-0">
@@ -408,7 +408,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start mb-5">
                 <x-ui.card class="lg:col-span-2">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
-                        <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
+                        <h3 class="text-[16px] font-bold text-ink">Requests trend</h3>
                         <p class="flex items-center gap-3 text-[12.5px] font-semibold text-ink-muted">
                             <span>Last 6 months</span>
                             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-brand-500"></span>Dokyu</span>
@@ -420,7 +420,7 @@
                 </x-ui.card>
 
                 <x-ui.card>
-                    <h3 class="text-lg font-extrabold text-ink mb-4">Revenue &amp; Fees</h3>
+                    <h3 class="text-[16px] font-bold text-ink mb-4">Revenue &amp; Fees</h3>
                     <p x-show="!revenue" x-cloak class="text-xs text-ink-muted mb-3" x-text="naNote(revenue)"></p>
                     <div class="space-y-3">
                         <div class="flex items-center justify-between text-sm">
@@ -429,11 +429,11 @@
                         </div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-ink-muted">Collected</span>
-                            <span class="font-semibold text-emerald-600 tabular-nums" x-text="revenue ? peso(revenue.totals?.collected) : '—'"></span>
+                            <span class="font-semibold text-emerald-700 tabular-nums" x-text="revenue ? peso(revenue.totals?.collected) : '—'"></span>
                         </div>
                         <div class="flex items-center justify-between text-sm">
                             <span class="text-ink-muted">Outstanding</span>
-                            <span class="font-semibold text-orange-600 tabular-nums" x-text="revenue ? peso(revenue.totals?.outstanding) : '—'"></span>
+                            <span class="font-semibold text-orange-700 tabular-nums" x-text="revenue ? peso(revenue.totals?.outstanding) : '—'"></span>
                         </div>
                         <div class="flex items-center justify-between text-sm pt-3 border-t border-brand-600/10">
                             <span class="text-ink-muted">Receipts Issued</span>
@@ -444,7 +444,7 @@
             </div>
 
             <x-ui.card>
-                <h3 class="text-lg font-extrabold text-ink mb-4">Requests by Barangay</h3>
+                <h3 class="text-[16px] font-bold text-ink mb-4">Requests by Barangay</h3>
                 <div class="space-y-4">
                     <template x-for="b in barangayRequestRows" :key="b.name">
                         <div>
@@ -474,13 +474,13 @@
 
         <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start mb-5">
             <x-ui.card>
-                <h3 class="text-lg font-extrabold text-ink mb-4">Internal Forms by Office</h3>
+                <h3 class="text-[16px] font-bold text-ink mb-4">Internal Forms by Office</h3>
                 <div x-show="internalForms"><x-ui.clay-donut rows="internalOfficeSplit" total-label="Submissions" empty="No submissions yet." /></div>
                 <p x-show="!internalForms" x-cloak class="text-sm text-ink-muted text-center py-2" x-text="naNote(internalForms)"></p>
             </x-ui.card>
 
             <x-ui.card>
-                <h3 class="text-lg font-extrabold text-ink mb-4">Incident Reports by Severity</h3>
+                <h3 class="text-[16px] font-bold text-ink mb-4">Incident Reports by Severity</h3>
                 <div x-show="sakunaIncidents"><x-ui.clay-donut rows="incidentSeveritySplit" total-label="Incidents" empty="No incidents logged yet." :keep-colors="true" /></div>
                 <p x-show="!sakunaIncidents" x-cloak class="text-sm text-ink-muted text-center py-2" x-text="naNote(sakunaIncidents)"></p>
             </x-ui.card>

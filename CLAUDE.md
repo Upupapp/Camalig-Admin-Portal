@@ -1,12 +1,12 @@
-# Pilar Admin Portal — Project Constitution
+# Camalig Admin Portal — Project Constitution
 
-Municipality of Pilar, Sorsogon (Region V — Bicol Region), 49 barangays.
-The canonical barangay list lives in `config/pilar.php` — always pull
+Municipality of Camalig, Albay (Region V — Bicol Region), 50 barangays.
+The canonical barangay list lives in `config/camalig.php` — always pull
 barangay names from there rather than hardcoding a list in a view.
 
 ## What this project is
 
-The **Administrative Portal** of the Pilar LGU digital platform: LGU personnel
+The **Administrative Portal** of the Camalig LGU digital platform: LGU personnel
 process document (Dokyu) and assistance (Tulong) requests, manage constituents
 and resident profiling, publish communications (Balita), and run the Sakuna
 disaster-management module. There is **no citizen portal** and no public
@@ -22,7 +22,7 @@ only over HTTP via `VITE_API_BASE_URL`.
 
 Never generate: Controllers (beyond a bare `Route::view`/closure to return a
 Blade view), Models, Migrations, Seeders, APIs, business logic, DB queries,
-auth logic, authorization logic, or middleware. Those belong in Pilar-Backend.
+auth logic, authorization logic, or middleware. Those belong in Camalig-Backend.
 
 ## Tech stack
 
@@ -31,11 +31,13 @@ Lucide icons · Chart.js · Vite.
 
 ## Brand
 
-Colours come from the Pilar municipal seal (`public/images/pilar/pilar-seal.png`):
-navy ring `#002967`, sea blue `#1766c4`, sky `#bde0fc`, rice gold `#f9b233`,
-palm green `#2e8b3a`, red `#d90102`. They are `--color-seal-*` tokens in
-`resources/css/app.css`; the `navy-*`, `brand-*` and `gold-*` scales are built on
-them. The Administrative Portal is English-only.
+The Camalig design (December 2026): white cards on `#f3f5f3`, a white
+sidebar, Camalig green `#2f6a4f` for actions and the active state, deep green
+`#0c3b2e` for ink, amber `#ffba00` for what waits, Plus Jakarta Sans. The
+tokens are in `resources/css/app.css` (`@theme`); the `navy-*`, `brand-*` and
+`gold-*` scales are built on them. No seal on cards, no multicolour stripes
+(a hairline instead), no line of text under page titles, no clock, KPI boxes
+of equal size in a row. The Administrative Portal is English-only.
 
 ## Administrative Portal structure
 
@@ -83,7 +85,7 @@ Unverified → For Validation → Partially Verified → Verified.
 
 Ruled 2026-08-30 (B-022). Axis 2 previously claimed to cover records as well as
 accounts and listed only two values, while the `verification` field in
-`config/pilar_constituents.php` carries four:
+`config/camalig_constituents.php` carries four:
 
     Verified 36 · Partially Verified 33 · Unverified 15 · For Validation 3
 
@@ -158,7 +160,7 @@ meant to forbid a module from having its own vocabulary for its own domain —
 read that way it would make a data-quality queue illegal.
 
 The Constituents module has three, measured from
-`config/pilar_constituents.php`. They are **closed sets too**: add a value
+`config/camalig_constituents.php`. They are **closed sets too**: add a value
 here before using it, exactly as with the axes above.
 
 | Vocabulary | Values | Used by |
@@ -225,8 +227,8 @@ folders organized, refactor rather than duplicate.
 
 ## Mock data
 
-Always realistic Philippine LGU content: Filipino names, real Pilar,
-Sorsogon barangays (see `config/pilar.php`), realistic announcements/
+Always realistic Philippine LGU content: Filipino names, real Camalig,
+Albay barangays (see `config/camalig.php`), realistic announcements/
 document requests/citizen data. No Lorem Ipsum unless explicitly requested.
 
 ## Development process for every task

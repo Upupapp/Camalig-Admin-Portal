@@ -137,7 +137,7 @@ class FullQaRunFixesTest extends TestCase
 
         // The actor and the action in words (the clay dashboard sets them apart).
         $this->assertStringContainsString("x-text=\"activity.actor || 'System'\"", $view);
-        $this->assertStringContainsString('x-text="activity.summary || activity.action"', $view);
+        $this->assertStringContainsString('x-text="[activity.summary || activity.action, activity.target].filter(Boolean).join(\' · \')"', $view);
     }
 
     /** Resident profiling threw "reading 'ownerDocument'": a chart drew on a canvas that had gone. */
@@ -149,5 +149,4 @@ class FullQaRunFixesTest extends TestCase
             $this->assertSame(substr_count($view, 'new Chart(canvas'), substr_count($view, 'canvas.isConnected'), "{$path}: every draw checks its canvas");
         }
     }
-
 }

@@ -1,6 +1,6 @@
 {{-- tab-missing.blade.php — Casualties (client request, 2026-11-14), the Missing
      Persons tab (owner, 2026-10-30) grown into the casualty record: the dead, the
-     injured and the missing, including people who are not from Pilar and
+     injured and the missing, including people who are not from Camalig and
      residents hurt or killed outside it. Logic: resources/js/sakuna-casualties.js
      (x-data="sakunaCasualties"). Written by the MDRRMO and the Super Administrator
      (sakuna_missing create/edit/close); a closed case is kept, never deleted. --}}
@@ -22,7 +22,7 @@
                 <div class="sk-stat"><span class="sk-slab"><span class="sk-dot sk-t-amber" x-show="summary?.for_validation"></span>For validation</span><span class="sk-sval tabular-nums" x-text="summary?.for_validation ?? '—'"></span></div>
             </div>
             <div class="sk-actions">
-                <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare" aria-label="About Casualties" title="The dead, the injured and the missing in a disaster, as the NDRRMC situation report counts them: counted where it happened, so a visitor hurt or killed in Pilar counts here. Residents hurt or killed outside Pilar are kept for welfare follow-up; the town where it happened counts them. A resolved case is closed and kept.">
+                <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare" aria-label="About Casualties" title="The dead, the injured and the missing in a disaster, as the NDRRMC situation report counts them: counted where it happened, so a visitor hurt or killed in Camalig counts here. Residents hurt or killed outside Camalig are kept for welfare follow-up; the town where it happened counts them. A resolved case is closed and kept.">
                     <i data-lucide="info"></i>
                 </button>
                 <div class="sk-btngrp" x-show="can('sakuna_missing','edit')" role="group" aria-label="Casualty list">
@@ -36,7 +36,7 @@
         </div>
 
         {{-- Counted where it happened (2026-11-16, NDRRMC MC 19 s.2016): residents
-             hurt, killed or missing outside Pilar are not in the figures above. --}}
+             hurt, killed or missing outside Camalig are not in the figures above. --}}
         <p class="text-xs sk-muted" x-show="summary?.elsewhere?.total" x-cloak>
             <span x-text="elsewhereLine()"></span>
             <button type="button" class="sk-clear" @click="f.happened = 'outside'; load(1)">Show them</button>
@@ -59,10 +59,10 @@
                     <input id="mp-q" type="search" x-model="f.q" @input.debounce.400ms="load(1)" placeholder="Name or case number…">
                 </div>
                 <select aria-label="Lives in" x-model="f.lives" @change="load(1)" class="sk-sel">
-                    <option value="">Lives anywhere</option><option value="pilar">Lives in Pilar</option><option value="outside">Not from Pilar</option><option value="unknown">Home not known</option>
+                    <option value="">Lives anywhere</option><option value="camalig">Lives in Camalig</option><option value="outside">Not from Camalig</option><option value="unknown">Home not known</option>
                 </select>
                 <select aria-label="Where it happened" x-model="f.happened" @change="load(1)" class="sk-sel">
-                    <option value="">Happened anywhere</option><option value="pilar">In Pilar</option><option value="outside">Outside Pilar</option>
+                    <option value="">Happened anywhere</option><option value="camalig">In Camalig</option><option value="outside">Outside Camalig</option>
                 </select>
                 <select aria-label="Validation" x-model="f.validation" @change="load(1)" class="sk-sel">
                     <option value="">Validated or not</option><option>For validation</option><option>Validated</option>
@@ -140,7 +140,7 @@
         {{-- One person: a window like every other tab's (owner, 2026-11-04). --}}
         <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-start justify-center p-4 bg-navy-950/60 backdrop-blur-sm overflow-y-auto"
             @click.self="open = null" @keydown.escape.window="open = null">
-        <section x-trap="open" role="dialog" aria-modal="true" aria-label="Person details" class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto overflow-hidden">
+        <section x-trap="open" role="dialog" aria-modal="true" aria-label="Person details" class="bg-white rounded-[14px] shadow-float w-full max-w-2xl my-auto overflow-hidden">
             <div class="sk-chead" style="padding: 16px 24px;">
                 <div>
                     <p class="sk-csub" x-text="open ? open.ref + ' · ' + kinds[open.kind] : ''"></p>
@@ -173,7 +173,7 @@
                         <div><dt class="sk-ssub">Where</dt><dd x-text="open ? placeLine(open, true) : ''"></dd></div>
                         <div><dt class="sk-ssub">When</dt><dd x-text="open ? when(whenOf(open)) : ''"></dd></div>
                         <div><dt class="sk-ssub">Cause</dt><dd x-text="open?.cause || '—'"></dd></div>
-                        <div><dt class="sk-ssub">Incident</dt><dd x-text="open?.incident ? open.incident.ref + ' · ' + open.incident.title : 'None (happened outside Pilar)'"></dd></div>
+                        <div><dt class="sk-ssub">Incident</dt><dd x-text="open?.incident ? open.incident.ref + ' · ' + open.incident.title : 'None (happened outside Camalig)'"></dd></div>
                         <template x-if="open && open.category === 'injured' && !open.restricted">
                             <div class="sm:col-span-2"><dt class="sk-ssub">Injury and treatment</dt><dd x-text="[open.injury, open.treatment].filter(Boolean).join(' · ') || '—'"></dd></div>
                         </template>
@@ -184,7 +184,7 @@
                             <div class="sm:col-span-2"><dt class="sk-ssub" x-text="open.found_place || open.found_at ? 'Last seen, and found' : 'Last seen'"></dt><dd x-text="(open.last_seen_place || '—') + (open.found_place ? ' · found at ' + open.found_place : '') + (open.found_at ? ' · ' + when(open.found_at) : '')"></dd></div>
                         </template>
                     </dl>
-                    <p class="text-xs sk-muted mt-2" x-show="open && open.counted === false">Not in Pilar's count: the town where it happened counts it. Kept here for welfare follow-up, such as burial assistance and benefit claims.</p>
+                    <p class="text-xs sk-muted mt-2" x-show="open && open.counted === false">Not in Camalig's count: the town where it happened counts it. Kept here for welfare follow-up, such as burial assistance and benefit claims.</p>
                 </div>
 
                 {{-- Validation, as the situation report shows it; allowed on a closed case too.
@@ -267,7 +267,7 @@
         {{-- Record (or correct) a person: four plain questions, top to bottom. --}}
         <div x-show="adding" x-cloak class="fixed inset-0 z-50 flex items-start justify-center p-4 bg-navy-950/60 backdrop-blur-sm overflow-y-auto"
             @click.self="adding = false" @keydown.escape.window="adding = false">
-        <section x-trap="adding" role="dialog" aria-modal="true" :aria-label="editing ? 'Edit details' : 'Record a person'" class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto overflow-hidden">
+        <section x-trap="adding" role="dialog" aria-modal="true" :aria-label="editing ? 'Edit details' : 'Record a person'" class="bg-white rounded-[14px] shadow-float w-full max-w-2xl my-auto overflow-hidden">
             <div class="sk-chead" style="padding: 16px 24px;"><h2 class="sk-ctitle" style="font-size: 15px;" x-text="editing ? 'Edit details · ' + editing : 'Record a person'"></h2><button type="button" aria-label="Close window" @click="adding = false" class="sk-mclose"><i data-lucide="x" class="w-5 h-5"></i></button></div>
             <div class="px-6 py-4 space-y-5">
 
@@ -289,12 +289,12 @@
                 <fieldset>
                     <legend class="text-xs font-bold uppercase tracking-[.07em] text-ink-muted mb-2">2 · Who</legend>
                     <div class="sk-segwrap mb-3" role="group" aria-label="Where the person lives">
-                        <button type="button" class="sk-seg" :class="form.lives === 'pilar' && 'sk-seg-on'" :aria-pressed="form.lives === 'pilar'" @click="form.lives = 'pilar'">Lives in Pilar</button>
-                        <button type="button" class="sk-seg" :class="form.lives === 'outside' && 'sk-seg-on'" :aria-pressed="form.lives === 'outside'" @click="form.lives = 'outside'; unpickResident()">Not from Pilar</button>
+                        <button type="button" class="sk-seg" :class="form.lives === 'camalig' && 'sk-seg-on'" :aria-pressed="form.lives === 'camalig'" @click="form.lives = 'camalig'">Lives in Camalig</button>
+                        <button type="button" class="sk-seg" :class="form.lives === 'outside' && 'sk-seg-on'" :aria-pressed="form.lives === 'outside'" @click="form.lives = 'outside'; unpickResident()">Not from Camalig</button>
                         <button type="button" class="sk-seg" :class="form.lives === 'unknown' && 'sk-seg-on'" :aria-pressed="form.lives === 'unknown'" @click="form.lives = 'unknown'; unpickResident()">Not known yet</button>
                     </div>
                     <div class="grid gap-3 sm:grid-cols-2">
-                        <div class="sm:col-span-2" x-show="form.lives === 'pilar' && form.kind !== 'unidentified' && can('const_resident','view')">
+                        <div class="sm:col-span-2" x-show="form.lives === 'camalig' && form.kind !== 'unidentified' && can('const_resident','view')">
                             <label class="text-xs text-[#4B5568]" for="mp-resident">Find the resident in the registry (optional)</label>
                             <div class="flex items-center gap-2 mt-1" x-show="form.residentLabel">
                                 <span class="sk-pill sk-p-blue" x-text="form.residentLabel"></span>
@@ -317,7 +317,7 @@
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1"><span x-text="form.kind === 'unidentified' ? 'Estimated age' : 'Age'"></span>
                             <input type="number" min="0" max="130" x-model="form.age" class="sk-sel w-full">
                         </label>
-                        <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.lives === 'pilar' && !form.individual_ref">Barangay
+                        <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.lives === 'camalig' && !form.individual_ref">Barangay
                             <select x-model="form.barangay" class="sk-sel w-full">
                                 <option value="">Choose the barangay</option>
                                 @foreach($barangays as $b)<option value="{{ is_array($b) ? $b['name'] : $b }}">{{ is_array($b) ? $b['name'] : $b }}</option>@endforeach
@@ -327,10 +327,10 @@
                             <input type="text" x-model="form.home_address" maxlength="255" class="sk-sel w-full">
                         </label>
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.lives === 'outside'"><span>Town or city <span class="text-rose-600" aria-hidden="true">*</span></span>
-                            <input type="text" x-model="form.home_town" maxlength="120" placeholder="e.g. Bulan" class="sk-sel w-full">
+                            <input type="text" x-model="form.home_town" maxlength="120" placeholder="e.g. Guinobatan" class="sk-sel w-full">
                         </label>
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.lives === 'outside'">Province
-                            <input type="text" x-model="form.home_province" maxlength="120" placeholder="e.g. Sorsogon" class="sk-sel w-full">
+                            <input type="text" x-model="form.home_province" maxlength="120" placeholder="e.g. Albay" class="sk-sel w-full">
                         </label>
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1 sm:col-span-2" x-show="form.kind === 'unidentified' || form.kind === 'missing'">Identifying description (internal, not for publication)
                             <textarea x-model="form.description" rows="2" maxlength="2000" placeholder="Clothing, marks, height…" class="w-full text-[12px] border border-[#E3E8F1] rounded-lg px-2 py-1.5"></textarea>
@@ -342,27 +342,27 @@
                 <fieldset>
                     <legend class="text-xs font-bold uppercase tracking-[.07em] text-ink-muted mb-2">3 · Where and when</legend>
                     <div class="sk-segwrap mb-3" role="group" aria-label="Where it happened">
-                        <button type="button" class="sk-seg" :class="form.place_scope === 'pilar' && 'sk-seg-on'" :aria-pressed="form.place_scope === 'pilar'" @click="form.place_scope = 'pilar'">In Pilar</button>
-                        <button type="button" class="sk-seg" :class="form.place_scope === 'outside' && 'sk-seg-on'" :aria-pressed="form.place_scope === 'outside'" @click="form.place_scope = 'outside'">Outside Pilar</button>
+                        <button type="button" class="sk-seg" :class="form.place_scope === 'camalig' && 'sk-seg-on'" :aria-pressed="form.place_scope === 'camalig'" @click="form.place_scope = 'camalig'">In Camalig</button>
+                        <button type="button" class="sk-seg" :class="form.place_scope === 'outside' && 'sk-seg-on'" :aria-pressed="form.place_scope === 'outside'" @click="form.place_scope = 'outside'">Outside Camalig</button>
                     </div>
                     <div class="grid gap-3 sm:grid-cols-2">
-                        <label class="text-xs text-[#4B5568] flex flex-col gap-1 sm:col-span-2" x-show="!editing"><span x-text="form.place_scope === 'pilar' ? 'Incident' : 'Incident (optional: only if it belongs to one)'"></span>
+                        <label class="text-xs text-[#4B5568] flex flex-col gap-1 sm:col-span-2" x-show="!editing"><span x-text="form.place_scope === 'camalig' ? 'Incident' : 'Incident (optional: only if it belongs to one)'"></span>
                             <select x-model="form.incident" @change="incidentChosen()" class="sk-sel w-full">
-                                <option value="" x-text="form.place_scope === 'pilar' ? 'Choose the incident' : 'None'"></option>
+                                <option value="" x-text="form.place_scope === 'camalig' ? 'Choose the incident' : 'None'"></option>
                                 <template x-for="i in incidents" :key="i.ref"><option :value="i.ref" x-text="i.ref + ' · ' + i.type + ' · ' + i.barangay"></option></template>
                             </select>
                         </label>
-                        <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.place_scope === 'pilar'">Barangay where it happened
+                        <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.place_scope === 'camalig'">Barangay where it happened
                             <select x-model="form.place_barangay" class="sk-sel w-full">
                                 <option value="">Same as the incident</option>
                                 @foreach($barangays as $b)<option value="{{ is_array($b) ? $b['name'] : $b }}">{{ is_array($b) ? $b['name'] : $b }}</option>@endforeach
                             </select>
                         </label>
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.place_scope === 'outside'"><span>Town or city <span class="text-rose-600" aria-hidden="true">*</span></span>
-                            <input type="text" x-model="form.place_town" maxlength="120" placeholder="e.g. Sorsogon City" class="sk-sel w-full">
+                            <input type="text" x-model="form.place_town" maxlength="120" placeholder="e.g. Legazpi City" class="sk-sel w-full">
                         </label>
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.place_scope === 'outside'">Province
-                            <input type="text" x-model="form.place_province" maxlength="120" placeholder="e.g. Sorsogon" class="sk-sel w-full">
+                            <input type="text" x-model="form.place_province" maxlength="120" placeholder="e.g. Albay" class="sk-sel w-full">
                         </label>
                         <label class="text-xs text-[#4B5568] flex flex-col gap-1" x-show="form.kind !== 'missing'">Exact place
                             <input type="text" x-model="form.place_detail" maxlength="255" placeholder="Sitio, landmark, road…" class="sk-sel w-full">

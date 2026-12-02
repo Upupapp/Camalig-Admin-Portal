@@ -3,7 +3,7 @@
      Tulong -> Download Report (owner, 2026-11-20): the office's standard
      Summary Report - the figures, the graphs, the executive summary - for
      Tulong only, over a period, for one program or all, and from every
-     record or only those filed in Pilar or only the imported past ones.
+     record or only those filed in Camalig or only the imported past ones.
      Logic: tulongReport() in resources/js/dashboards.js. The report itself
      opens in the page's <x-admin.report-sheet> (preview, PDF, Excel, print).
      LANGUAGE (TAB 09): staff site, English only by owner ruling.

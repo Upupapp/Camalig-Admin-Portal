@@ -166,7 +166,7 @@
         aria-modal="true"
         @keydown.escape.window="showAssessmentDetail = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-2xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>
@@ -226,7 +226,7 @@
         aria-modal="true"
         @keydown.escape.window="showCreateAssessment = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl my-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <h3 class="font-semibold text-ink-body" x-text="damageFormMode === 'create' ? 'New damage assessment' : 'Edit assessment'"></h3>

@@ -12,7 +12,7 @@
 
     <div x-show="loading && !data" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
         @for ($i = 0; $i < 6; $i++)
-            <div class="surface-glass rounded-[22px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
+            <div class="surface-glass rounded-[14px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
         @endfor
     </div>
     <div x-show="failed" x-cloak>
@@ -36,7 +36,7 @@
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-[18px]">
                 <x-ui.card class="xl:col-span-4 flex flex-col gap-3">
                     <div>
-                        <h3 class="text-lg font-extrabold text-ink">Record verification</h3>
+                        <h3 class="text-[16px] font-bold text-ink">Record verification</h3>
                         <p class="text-[12.5px] text-ink-muted">How well each record is evidenced</p>
                     </div>
                     <x-ui.clay-donut rows="ladderRows" total-label="Records" empty="No resident records yet." :keep-colors="true" />
@@ -47,11 +47,11 @@
                     <x-ui.card class="flex flex-col gap-3">
                         <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                             <div>
-                                <h3 class="text-lg font-extrabold text-ink">Residents and accounts added</h3>
+                                <h3 class="text-[16px] font-bold text-ink">Residents and accounts added</h3>
                                 <p class="text-[12.5px] text-ink-muted">Each of the last twelve months</p>
                             </div>
                             <p class="flex items-center gap-3 text-[12.5px] font-semibold text-ink-body">
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#2a82e0]"></span>Residents</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#3f8060]"></span>Residents</span>
                                 <span x-show="charts.trend && charts.trend.accounts_registered" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#a78bfa]"></span>Portal accounts</span>
                             </p>
                         </div>
@@ -61,7 +61,7 @@
                     <div class="flex-1 grid gap-[18px] md:grid-cols-2">
                         <x-ui.card class="flex flex-col gap-2">
                             <div class="flex items-center justify-between gap-3">
-                                <h3 class="text-lg font-extrabold text-ink">Data quality issues</h3>
+                                <h3 class="text-[16px] font-bold text-ink">Data quality issues</h3>
                                 <a href="{{ $people }}?tab=data-quality" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                             </div>
                             <p class="flex items-baseline gap-2"><span class="text-[27.5px] font-extrabold leading-none text-rose-600 tabular-nums" x-text="num(dqTotal)"></span><span class="text-[12.5px] text-ink-muted">open, by type</span></p>
@@ -70,7 +70,7 @@
 
                         <x-ui.card class="flex flex-col gap-3" x-show="charts.demographics">
                             <div class="flex items-center justify-between gap-3">
-                                <h3 class="text-lg font-extrabold text-ink">Residents</h3>
+                                <h3 class="text-[16px] font-bold text-ink">Residents</h3>
                                 <span class="text-[12px] font-semibold text-ink-muted" x-text="plural(demo.people, 'person', 'persons')"></span>
                             </div>
                             <div x-show="demo.sex.length" role="img" :aria-label="demo.sex.map((r) => r.label + ' ' + r.value).join(', ')" class="flex gap-[3px] h-7 rounded-full overflow-hidden text-[11.5px] font-bold text-white">
@@ -96,7 +96,7 @@
                 <x-ui.card class="flex flex-col" x-show="(charts.coverage_by_barangay || []).length">
                     <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 mb-3">
                         <div>
-                            <h3 class="text-lg font-extrabold text-ink">Profiling by barangay</h3>
+                            <h3 class="text-[16px] font-bold text-ink">Profiling by barangay</h3>
                             <p class="text-[12.5px] text-ink-muted">Lowest first</p>
                         </div>
                         <a href="{{ route('admin.resident-profiling') }}" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View All</a>
@@ -106,7 +106,7 @@
 
                 <x-ui.card class="flex flex-col gap-2" x-show="lists.to_review">
                     <div class="flex items-center justify-between gap-3">
-                        <h3 class="text-lg font-extrabold text-ink">Profiles to review</h3>
+                        <h3 class="text-[16px] font-bold text-ink">Profiles to review</h3>
                         <a href="{{ $people }}?tab=registry&verification=For%20Validation" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
                     <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5 flex flex-col">
@@ -126,7 +126,7 @@
 
                 <x-ui.card class="flex flex-col gap-2" x-show="lists.dq_mine">
                     <div class="flex items-center justify-between gap-3">
-                        <h3 class="text-lg font-extrabold text-ink">Your data issues</h3>
+                        <h3 class="text-[16px] font-bold text-ink">Your data issues</h3>
                         <a href="{{ $people }}?tab=data-quality&mine=1" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
                     <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5 flex flex-col">

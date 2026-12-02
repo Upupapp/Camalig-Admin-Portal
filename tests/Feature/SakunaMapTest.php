@@ -34,21 +34,21 @@ class SakunaMapTest extends TestCase
         }
         // The API's own test for a pair: both, in range, and not 0, 0.
         $this->assertStringContainsString('!(a === 0 && b === 0)', $map);
-        // Pilar, Sorsogon, when there is nothing on the map yet.
+        // Camalig, Albay, when there is nothing on the map yet.
         $this->assertStringContainsString('export const HOME = { lat: 12.9244, lng: 123.6756 };', $map);
     }
 
     public function test_the_headers_let_the_page_use_location_and_reach_the_map_services(): void
     {
         require_once base_path('build/export_manifest.php');
-        $headers = pilar_response_headers('https://api.example.test', ['tiles' => 'https://tile.openstreetmap.org', 'geocoder' => 'https://nominatim.openstreetmap.org']);
+        $headers = camalig_response_headers('https://api.example.test', ['tiles' => 'https://tile.openstreetmap.org', 'geocoder' => 'https://nominatim.openstreetmap.org']);
 
         $this->assertStringContainsString('geolocation=(self)', $headers);
         $this->assertStringContainsString("img-src 'self' data: blob: https://api.example.test https://tile.openstreetmap.org", $headers);
         $this->assertStringContainsString("connect-src 'self' https://api.example.test https://nominatim.openstreetmap.org", $headers);
 
         // A build that turns the address search off adds no host for it.
-        $off = pilar_response_headers('https://api.example.test', ['tiles' => 'https://tile.openstreetmap.org', 'geocoder' => null]);
+        $off = camalig_response_headers('https://api.example.test', ['tiles' => 'https://tile.openstreetmap.org', 'geocoder' => null]);
         $this->assertStringContainsString("connect-src 'self' https://api.example.test;", $off);
     }
 

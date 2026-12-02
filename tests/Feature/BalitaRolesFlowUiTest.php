@@ -21,7 +21,7 @@ class BalitaRolesFlowUiTest extends TestCase
     public function test_each_role_that_runs_balita_is_told_its_part_and_its_lead(): void
     {
         $page = $this->source('resources/views/admin/communications.blade.php');
-        $rbac = $this->source('config/pilar_rbac.php');
+        $rbac = $this->source('config/camalig_rbac.php');
 
         $this->assertStringContainsString('<span x-text="roleNote"></span>', $page);
         foreach (['super_admin:', 'municipal_admin:', 'info_officer:', 'department_head:'] as $role) {

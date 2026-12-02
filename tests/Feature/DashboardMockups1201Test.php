@@ -21,14 +21,16 @@ class DashboardMockups1201Test extends TestCase
         $view = $this->source('resources/views/components/admin/dashboards/department.blade.php');
         $js = $this->source('resources/js/dashboards.js');
 
-        $this->assertStringContainsString('<section x-show="hasTulong" aria-labelledby="dept-glance"', $view);
-        foreach (['label="Applications"', 'label="People served"', 'label="Cash released"', 'label="Awaiting release"', 'Assistance by program', 'People served by age', 'Applications by stage'] as $part) {
+        // Camalig design (Dec 2026): the glance is the first row of six
+        // figures, then the stages, the programs and who was served (with
+        // the age groups) in the bento.
+        foreach (['<div x-show="hasTulong"><x-ui.stat-card class="h-full"', 'label="Applications"', 'label="People served"', 'label="Cash released"', 'label="Awaiting release"', 'Assistance by program', 'Applications by stage', 'Who was served', 'Age group'] as $part) {
             $this->assertStringContainsString($part, $view, $part);
         }
         // The tiles the glance replaced are gone for an office with Tulong, not shown twice.
         $this->assertStringNotContainsString('label="Clients served"', $view);
         $this->assertStringNotContainsString('label="Amount released"', $view);
-        $this->assertStringContainsString('<div x-show="!showPayments && !hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Received"', $view);
+        $this->assertStringContainsString('<div x-show="!hasTulong"><x-ui.stat-card class="h-full" :href="route(\'admin.document-requests\')" label="Requests received"', $view);
 
         // Tulong's own figures, never a document's.
         $this->assertStringContainsString("get tulongServices() { return (this.data?.by_service || []).filter((r) => r.type === 'tulong'); },", $js);

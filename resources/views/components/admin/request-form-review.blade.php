@@ -13,7 +13,7 @@
         <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/5 pointer-events-none"></div>
         <div class="relative flex items-center justify-between gap-3">
             <div class="min-w-0">
-                <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · Municipality of Pilar, Sorsogon</p>
+                <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · Municipality of Camalig, Albay</p>
                 <p class="text-xs font-bold uppercase tracking-wide mt-0.5">Submitted Application</p>
             </div>
             <span class="inline-flex items-center gap-1 text-[10px] font-medium text-white/70 bg-white/10 rounded-full px-2 py-1 shrink-0">
@@ -61,9 +61,9 @@
     </div>
 
     {{-- Full mobile form preview — every field the citizen actually filled
-         in on the Pilar Mobile app's own step-by-step wizard for this
+         in on the Camalig Mobile app's own step-by-step wizard for this
          specific service, ported field-for-field from that app's
-         ServiceFormSpec data (see config/pilar_service_form_specs.php).
+         ServiceFormSpec data (see config/camalig_service_form_specs.php).
          Only renders for services that have a sourced form on file; every
          other service keeps just the generic fields above, exactly
          mirroring how mobile itself falls back to a plain Purpose +

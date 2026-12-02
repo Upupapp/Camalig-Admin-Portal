@@ -13,7 +13,7 @@
     resident keeps in their Digital ID wallet (category "Government ID",
     2026-10-13) can also go Submitted/Approved -> Rejected via return, with
     the reason the resident reads; nothing else can be returned. Verifying
-    one puts the Pilar seal on it in the resident's wallet ("Verified by
+    one puts the Camalig seal on it in the resident's wallet ("Verified by
     the LGU"). It never changes the resident's identity status and never
     checks the ID with the agency that issued it, and the page says so where
     the officer decides. No Under Verification/Under
@@ -22,7 +22,7 @@
     reason) are both trimmed accordingly.
 --}}
 @php
-    $barangayOptions = config('pilar.barangays');
+    $barangayOptions = config('camalig.barangays');
 @endphp
 
 <x-layouts.admin title="Papeles" subtitle="Citizen document repository — browse by barangay, then by resident." active="papeles">
@@ -198,7 +198,7 @@
                     this.$dispatch('toast', { message: err.localised ? err.localised('en') : 'Could not archive this document.', variant: 'error' });
                 } finally { this.processingDoc = null; }
             },
-            // Read in the portal (Pilar bugs QA, 2026-10-06: staff had to
+            // Read in the portal (Camalig bugs QA, 2026-10-06: staff had to
             // download a document to see it). GET .../view needs only view, and
             // returns the same short-lived link with the file type.
             viewing: null,
@@ -235,7 +235,7 @@
 
         {{-- ═══════════════ Level 1: Barangay folder grid (page-level) ═══════════════ --}}
         <div x-show="!selectedBarangay" x-cloak>
-            <div class="surface-glass rounded-[26px] p-3 mb-4 flex items-center gap-3">
+            <div class="surface-glass rounded-[14px] p-3 mb-4 flex items-center gap-3">
                 <span class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="folder-open" class="w-5 h-5"></i></span>
                 <div>
                     <h3 class="text-sm font-semibold text-ink">Citizen Documents by Barangay</h3>
@@ -245,7 +245,7 @@
 
             {{-- Search every barangay at once: a resident by name or account
                  number, opened straight from the result. --}}
-            <div class="surface-glass rounded-[26px] p-3 mb-4" data-testid="papeles-global-search">
+            <div class="surface-glass rounded-[14px] p-3 mb-4" data-testid="papeles-global-search">
                 <div class="relative">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input id="papeles-global-search" aria-label="Find a resident in any barangay by name or account number" type="search" x-model="globalSearch" autocomplete="off"
@@ -276,7 +276,7 @@
                 <template x-for="f in visibleFolders" :key="f.name">
                     <button
                         type="button" @click="openBarangay(f.name)"
-                        class="text-left surface-glass rounded-[26px] p-4 hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-[220ms] ease-standard"
+                        class="text-left surface-glass rounded-[14px] p-4 hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-[220ms] ease-standard"
                     >
                         <div class="flex items-start justify-between mb-3">
                             <span class="w-11 h-11 rounded-xl clay-blue font-extrabold flex items-center justify-center shrink-0"><i data-lucide="folder" class="w-5 h-5"></i></span>
@@ -314,7 +314,7 @@
                 </div>
             </div>
 
-            <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-2.5">
+            <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="relative flex-1 min-w-[200px]">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -398,7 +398,7 @@
                     </div>
 
                     <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin p-6 bg-slate-50/50 space-y-4">
-                        <div class="surface-glass rounded-[26px] p-4">
+                        <div class="surface-glass rounded-[14px] p-4">
                             <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Citizen Information</h4>
                             <dl class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-3">
                                 <div><dt class="text-xs text-ink-muted">Full Name</dt><dd class="text-sm font-semibold text-ink" x-text="selectedCitizen.name"></dd></div>
@@ -409,7 +409,7 @@
                             </dl>
                         </div>
 
-                        <div class="surface-glass rounded-[26px] overflow-hidden">
+                        <div class="surface-glass rounded-[14px] overflow-hidden">
                             <h4 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] p-4 pb-0">Stored Documents</h4>
                             <ul class="divide-y divide-brand-600/[.08] mt-3">
                                 <template x-for="doc in selectedCitizenDocs" :key="doc.id">
@@ -515,7 +515,7 @@
                                 </template>
                             </dl>
                         </div>
-                        <p x-show="isWalletId(previewDoc)" x-cloak class="text-xs text-ink-muted rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">An ID the resident keeps in their Digital ID wallet. Verifying it puts the Pilar seal on it in their wallet. It does not change the resident's identity status, and it does not check the ID with the agency that issued it. "Checked by Didit" means Didit read and approved the ID; the seal is still only yours to give.</p>
+                        <p x-show="isWalletId(previewDoc)" x-cloak class="text-xs text-ink-muted rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">An ID the resident keeps in their Digital ID wallet. Verifying it puts the Camalig seal on it in their wallet. It does not change the resident's identity status, and it does not check the ID with the agency that issued it. "Checked by Didit" means Didit read and approved the ID; the seal is still only yours to give.</p>
                         <p x-show="previewDoc.status === 'Rejected' && previewDoc.review_remarks" x-cloak class="text-xs text-rose-700" x-text="'Returned: ' + (previewDoc.review_remarks || '')"></p>
                         <div class="flex items-center justify-between gap-3">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold tracking-[0.02em] ring-1 ring-inset whitespace-nowrap" :class="(statusStyles[previewDoc.status] || statusStyles['Submitted'])[0]">

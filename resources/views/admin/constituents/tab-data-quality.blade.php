@@ -323,7 +323,7 @@
          resident records, and undoing one: GET /admin/merges and
          POST /admin/merges/{id}/revert. Component mergeHistory in
          resources/js/scope-admin-records.js. ── --}}
-    <div x-data="mergeHistory" x-show="mhMay" x-cloak x-on:merges-changed.window="mhLoad()" class="surface-glass rounded-[26px] overflow-hidden">
+    <div x-data="mergeHistory" x-show="mhMay" x-cloak x-on:merges-changed.window="mhLoad()" class="surface-glass rounded-[14px] overflow-hidden">
         <div class="flex flex-wrap items-start justify-between gap-2 px-5 py-4 border-b border-brand-600/10">
             <div class="min-w-0">
                 <h3 class="text-sm font-semibold text-ink flex items-center gap-1.5"><i data-lucide="git-merge" class="w-4 h-4 text-ink-muted"></i>Merge history</h3>

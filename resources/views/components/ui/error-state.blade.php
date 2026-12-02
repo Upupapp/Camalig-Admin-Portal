@@ -40,7 +40,7 @@
     role="alert"
     aria-live="assertive"
 >
-    <div class="w-16 h-16 rounded-[22px] {{ $tone === 'neutral' ? 'bg-slate-100' : 'bg-rose-50' }} shadow-pressed-sm flex items-center justify-center mb-4" aria-hidden="true">
+    <div class="w-16 h-16 rounded-[14px] {{ $tone === 'neutral' ? 'bg-slate-100' : 'bg-rose-50' }} shadow-pressed-sm flex items-center justify-center mb-4" aria-hidden="true">
         <i data-lucide="{{ $icon }}" class="w-7 h-7 {{ $tone === 'neutral' ? 'text-slate-500' : 'text-rose-500' }}"></i>
     </div>
 

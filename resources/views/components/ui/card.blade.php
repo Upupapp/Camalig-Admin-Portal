@@ -10,7 +10,7 @@
 
 <div {{ $attributes->merge([
         // Clay design (STYLE_GUIDE §3.3): a glass container.
-        'class' => 'surface-glass rounded-[26px] '
+        'class' => 'surface-glass rounded-[14px] '
             . ($hover ? 'transition-[transform,box-shadow] duration-[220ms] ease-standard hover:-translate-y-1 hover:shadow-glass-hover focus-within:shadow-glass-hover ' : '')
             . ($padded ? 'p-5' : ''),
     ]) }}

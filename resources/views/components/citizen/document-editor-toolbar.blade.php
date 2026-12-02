@@ -121,6 +121,6 @@
 
         {{-- Cancel and Save Changes are in the window's footer, which is always
              in view; here, at the end of a toolbar that scrolls sideways, the
-             tester never found them (Pilar bugs QA, 2026-10-06). --}}
+             tester never found them (Camalig bugs QA, 2026-10-06). --}}
     </div>
 </div>

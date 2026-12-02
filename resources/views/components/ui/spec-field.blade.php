@@ -1,6 +1,6 @@
 {{-- One field of a service form spec, rendered FROM the spec. TAB 07.
 
-     config/pilar_service_form_specs.php holds 25 services / 45 steps /
+     config/camalig_service_form_specs.php holds 25 services / 45 steps /
      230 fields. Hand-writing them is what makes 28 services unmaintainable, so
      they render from the definition instead.
 

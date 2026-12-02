@@ -1,8 +1,8 @@
 {{--
-    The heading of each BDRRMC paper form, as Barangay Calongay's files
+    The heading of each BDRRMC paper form, as Barangay Ilawod's files
     print it (owner, 2026-10-27): the title lines, then the "Label: ______"
     lines where the paper has them. The barangay's own name takes
-    Calongay's place. $mode: 'edit' (filled in) or 'view' (a saved form).
+    Ilawod's place. $mode: 'edit' (filled in) or 'view' (a saved form).
     Included by bdrrmc-paper.blade.php, once per sheet.
 --}}
 @php
@@ -61,7 +61,7 @@
 <template x-if="paperKey({{ $m }}) === 'human-housing'">
     <div class="pp-heading">
         <p class="pp-center pp-10">BARANGAY DISASTER AND RISK REDUCTION MANAGEMENT COMMITTEE</p>
-        <p class="pp-center pp-10" x-text="({{ $brgy }} ? {{ $brgy }}.toUpperCase() + ', ' : '') + 'PILAR, SORSOGON'"></p>
+        <p class="pp-center pp-10" x-text="({{ $brgy }} ? {{ $brgy }}.toUpperCase() + ', ' : '') + 'CAMALIG, ALBAY'"></p>
         <p class="pp-center pp-b pp-11"><span class="pp-red">&ldquo;HUMAN, HOUSING &amp; FLOODING&rdquo;</span> CALAMITY/ DAMAGES CAPTURE AND ASSESSMENT FORM</p>
         <p class="pp-line pp-10">
             <x-admin.sakuna.paper-field label="Barangay:" :mode="$mode" type="barangay" :view="$brgy" upper class="pp-w-110" />
@@ -75,7 +75,7 @@
 <template x-if="paperKey({{ $m }}) === 'agriculture'">
     <div class="pp-heading">
         <p class="pp-center pp-b pp-12">BARANGAY DISASTER RISK REDUCTION AND MANAGEMENT COMMITTEE</p>
-        <p class="pp-center pp-10">PILAR, SORSOGON</p>
+        <p class="pp-center pp-10">CAMALIG, ALBAY</p>
         <p class="pp-center pp-10"><span class="pp-red pp-b">&ldquo;AGRICULTURAL CROPS &amp; LIVESTOCK&rdquo;</span> CALAMITY DAMAGES CAPTURED ASSESSMENT FORM</p>
         <p class="pp-line pp-10">
             <x-admin.sakuna.paper-field label="Barangay:" :mode="$mode" type="barangay" :view="$brgy" upper class="pp-w-110" />
@@ -89,7 +89,7 @@
 <template x-if="paperKey({{ $m }}) === 'fishing'">
     <div class="pp-heading">
         <p class="pp-center pp-b pp-12">BARANGAY DISASTER RISK REDUCTION AND MANAGEMENT COMMITTEE</p>
-        <p class="pp-center pp-10">PILAR, SORSOGON</p>
+        <p class="pp-center pp-10">CAMALIG, ALBAY</p>
         <p class="pp-center pp-10"><span class="pp-red pp-b">&ldquo;FISHING&rdquo;</span> CALAMITY DAMAGES CAPTURED ASSESSMENT FORM</p>
         <div class="pp-lines pp-10">
             <p class="pp-line">
@@ -106,7 +106,7 @@
 <template x-if="paperKey({{ $m }}) === 'business'">
     <div class="pp-heading">
         <p class="pp-center pp-b pp-12">BARANGAY DISASTER RISK REDUCTION AND MANAGEMENT COMMITTEE</p>
-        <p class="pp-center pp-10">PILAR, SORSOGON</p>
+        <p class="pp-center pp-10">CAMALIG, ALBAY</p>
         <p class="pp-center pp-10"><span class="pp-red pp-b">&ldquo;BUSINESS&rdquo;</span> CALAMITY DAMAGES CAPTURED ASSESSMENT FORM</p>
         <p class="pp-line pp-10">
             <x-admin.sakuna.paper-field label="Barangay:" :mode="$mode" type="barangay" :view="$brgy" upper class="pp-w-110" />
@@ -121,13 +121,13 @@
 <template x-if="paperKey({{ $m }}) === 'rds'">
     <div class="pp-heading">
         <p class="pp-center pp-10">Republic of the Philippines</p>
-        <p class="pp-center pp-10" x-text="'Barangay ' + ({{ $brgy }} || '__________') + ',Pilar,Sorsogon'"></p>
+        <p class="pp-center pp-10" x-text="'Barangay ' + ({{ $brgy }} || '__________') + ',Camalig,Albay'"></p>
         <p class="pp-center pp-b pp-10">RELIEF DISTRIBUTION SHEET (RDS)</p>
         <div class="pp-two pp-two-rds pp-10">
             <div class="pp-lines">
                 <x-admin.sakuna.paper-field label="Region:" type="static" value="V" bold />
-                <x-admin.sakuna.paper-field label="Province:" type="static" value="SORSOGON" bold />
-                <x-admin.sakuna.paper-field label="Municipality:" type="static" value="PILAR" bold />
+                <x-admin.sakuna.paper-field label="Province:" type="static" value="ALBAY" bold />
+                <x-admin.sakuna.paper-field label="Municipality:" type="static" value="CAMALIG" bold />
                 <x-admin.sakuna.paper-field label="Barangay:" :mode="$mode" type="barangay" :view="$brgy" upper class="pp-w-110" />
             </div>
             <div class="pp-lines">

@@ -55,7 +55,7 @@ class ParityCheckFixesTest extends TestCase
         // Android App Links: the app's manifest claims /citizen/announcements on
         // this site, and this file vouches for the app (2026-10-26).
         $links = json_decode($this->source('public/.well-known/assetlinks.json'), true);
-        $this->assertSame('ph.gov.pilar.pilar_mobile', $links[0]['target']['package_name']);
+        $this->assertSame('ph.gov.camalig.camalig_mobile', $links[0]['target']['package_name']);
         $this->assertSame(['delegate_permission/common.handle_all_urls'], $links[0]['relation']);
         $this->assertNotEmpty($links[0]['target']['sha256_cert_fingerprints']);
         $this->assertStringContainsString("copy(\$assetLinks, \$distDir.'/.well-known/assetlinks.json');", $this->source('export.php'));

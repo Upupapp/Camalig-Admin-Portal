@@ -30,14 +30,14 @@
                         {{-- Drawn only while the window is open: the photo and the seal are not loaded with the page. --}}
                         <template x-if="wmOpen">
                         <div class="absolute inset-0">
-                        <img src="{{ asset('images/pilar/pilar-aerial.jpg') }}" alt="Sample photo: the coast of Pilar from above" class="absolute inset-0 w-full h-full object-cover">
+                        <img src="{{ asset('images/camalig/camalig-mayon-lake.jpg') }}" alt="Sample photo: the coast of Camalig from above" class="absolute inset-0 w-full h-full object-cover">
                         <div x-show="wm.enabled && wm.mark === 'seal'" class="absolute" :style="wmBox()" aria-hidden="true">
-                            <img src="{{ asset('images/pilar/pilar-seal.png') }}" alt="" class="block w-full h-auto p-[3.1%] drop-shadow-[0_1px_4px_rgb(0_0_0/.45)]">
+                            <img src="{{ asset('images/camalig/camalig-seal.png') }}" alt="" class="block w-full h-auto p-[3.1%] drop-shadow-[0_1px_4px_rgb(0_0_0/.45)]">
                         </div>
                         <div x-show="wm.enabled && wm.mark === 'wordmark'" class="absolute @container aspect-[1053/228]" :style="wmBox()" aria-hidden="true">
-                            <img src="{{ asset('images/pilar/pilar-seal.png') }}" alt="" class="absolute left-[1.33%] top-[6.1%] h-[87.7%] w-auto drop-shadow-[0_1px_3px_rgb(0_0_0/.5)]">
-                            <span class="absolute left-[22.8%] top-[18%] whitespace-nowrap font-bold leading-none text-white text-[4.9cqw] [text-shadow:0_0_.7cqw_rgb(0_0_0/.8)]">MUNICIPALITY OF PILAR</span>
-                            <span class="absolute left-[22.8%] top-[54%] whitespace-nowrap leading-none text-white/95 text-[3.4cqw] [text-shadow:0_0_.6cqw_rgb(0_0_0/.8)]">Province of Sorsogon</span>
+                            <img src="{{ asset('images/camalig/camalig-seal.png') }}" alt="" class="absolute left-[1.33%] top-[6.1%] h-[87.7%] w-auto drop-shadow-[0_1px_3px_rgb(0_0_0/.5)]">
+                            <span class="absolute left-[22.8%] top-[18%] whitespace-nowrap font-bold leading-none text-white text-[4.9cqw] [text-shadow:0_0_.7cqw_rgb(0_0_0/.8)]">MUNICIPALITY OF CAMALIG</span>
+                            <span class="absolute left-[22.8%] top-[54%] whitespace-nowrap leading-none text-white/95 text-[3.4cqw] [text-shadow:0_0_.6cqw_rgb(0_0_0/.8)]">Province of Albay</span>
                         </div>
                         </div>
                         </template>
@@ -50,13 +50,13 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <label class="flex items-center gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-brand-100" :class="wm.mark === 'seal' ? 'border-brand-400 bg-brand-50' : 'border-slate-200 hover:bg-white/70'">
                             <input type="radio" name="wm-mark" value="seal" x-model="wm.mark" class="text-brand-600 focus:ring-brand-500">
-                            <img src="{{ asset('images/pilar/pilar-seal-64.png') }}" alt="" class="w-8 h-8">
+                            <img src="{{ asset('images/camalig/camalig-seal-64.png') }}" alt="" class="w-8 h-8">
                             <span class="text-sm font-medium text-ink">Municipal seal</span>
                         </label>
                         <label class="flex items-center gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-colors focus-within:ring-4 focus-within:ring-brand-100" :class="wm.mark === 'wordmark' ? 'border-brand-400 bg-brand-50' : 'border-slate-200 hover:bg-white/70'">
                             <input type="radio" name="wm-mark" value="wordmark" x-model="wm.mark" class="text-brand-600 focus:ring-brand-500">
-                            <img src="{{ asset('images/pilar/pilar-seal-64.png') }}" alt="" class="w-8 h-8">
-                            <span class="text-sm font-medium text-ink">Seal with “Municipality of Pilar”</span>
+                            <img src="{{ asset('images/camalig/camalig-seal-64.png') }}" alt="" class="w-8 h-8">
+                            <span class="text-sm font-medium text-ink">Seal with “Municipality of Camalig”</span>
                         </label>
                     </div>
                 </fieldset>

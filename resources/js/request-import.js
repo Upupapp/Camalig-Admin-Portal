@@ -300,7 +300,7 @@ export async function downloadTemplate(type, barangays, services) {
     const tulong = type === 'tulong';
     const headers = ['Last Name', 'First Name', 'Middle Name', 'Suffix', 'Birth Date', 'Barangay', tulong ? 'Type of Assistance' : 'Document', tulong ? 'Date Given' : 'Date Issued',
         tulong ? 'Amount' : 'Fee Paid', tulong ? 'Control No.' : 'OR No.', 'Purpose', 'Status'];
-    const brgy = barangays[0] || 'Dao';
+    const brgy = barangays[0] || 'Tumpa';
     const svc = services[0]?.name || (tulong ? 'Medical Assistance (AICS)' : 'Barangay Clearance');
     const example = [
         ['Dela Cruz', 'Juan', 'Santos', '', '1980-03-14', brgy, svc, '2025-03-10', tulong ? '5000' : '50', tulong ? 'AICS-2025-0001' : 'OR 1234567', tulong ? 'Hospital bill' : 'Employment', tulong ? 'Released' : 'Issued'],
@@ -324,5 +324,5 @@ export async function downloadTemplate(type, barangays, services) {
     const ns = XLSX.utils.aoa_to_sheet(notes);
     ns['!cols'] = [{ wch: 110 }];
     XLSX.utils.book_append_sheet(wb, ns, 'Instructions');
-    XLSX.writeFile(wb, 'Pilar ' + (tulong ? 'Tulong' : 'Dokyu') + ' records import template.xlsx', { compression: true });
+    XLSX.writeFile(wb, 'Camalig ' + (tulong ? 'Tulong' : 'Dokyu') + ' records import template.xlsx', { compression: true });
 }

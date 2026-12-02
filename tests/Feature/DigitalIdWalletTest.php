@@ -47,12 +47,12 @@ class DigitalIdWalletTest extends TestCase
         $this->assertStringContainsString("'Uploaded — Not checked'", $wallet);
         $this->assertStringContainsString("t('This ID was not checked.'", $wallet);
         $this->assertStringContainsString('en="Not available"', $wallet);
-        $this->assertStringContainsString('Pilar is not connected to the agency that issued this ID.', $wallet);
+        $this->assertStringContainsString('Camalig is not connected to the agency that issued this ID.', $wallet);
         // A returned ID shows the officer's reason; one the LGU verified carries the seal.
         $this->assertStringContainsString('doc.lgu_remarks', $wallet);
         $this->assertStringContainsString("verified_by_lgu: [this.t('Verified by the LGU', 'Beripikado ng LGU')", $wallet);
         $this->assertStringContainsString("x-show=\"d.document_status === 'verified_by_lgu'\"", $wallet);
-        $this->assertStringContainsString('IDs verified by the LGU have the Pilar seal on them.', $wallet);
+        $this->assertStringContainsString('IDs verified by the LGU have the Camalig seal on them.', $wallet);
     }
 
     public function test_an_officer_sees_the_whole_wallet_id_and_can_return_it(): void
@@ -68,7 +68,7 @@ class DigitalIdWalletTest extends TestCase
         $this->assertStringContainsString("can('verify') && isWalletId(previewDoc) && previewDoc.status !== 'Rejected'", $papeles);
         $this->assertStringContainsString('returnReason.trim().length < 5', $papeles);
         // Verify says what it does for a wallet ID.
-        $this->assertStringContainsString("Verifying it puts the Pilar seal on it in their wallet. It does not change the resident's identity status, and it does not check the ID with the agency that issued it.", $papeles);
+        $this->assertStringContainsString("Verifying it puts the Camalig seal on it in their wallet. It does not change the resident's identity status, and it does not check the ID with the agency that issued it.", $papeles);
     }
 
     public function test_adding_an_id_sends_the_type_and_photos_but_never_a_status(): void
@@ -112,14 +112,14 @@ class DigitalIdWalletTest extends TestCase
             $this->assertStringContainsString("{$kind}: { band: ", $wallet, "{$kind} has no card design");
         }
         // Every card says what it is.
-        $this->assertStringContainsString('en="Pilar wallet copy · not an official ID"', $wallet);
+        $this->assertStringContainsString('en="Camalig wallet copy · not an official ID"', $wallet);
         // Its picture is the face on the ID when one was found, else the photo.
         $this->assertStringContainsString(':style="portraitStyle(d)"', $wallet);
         $this->assertStringContainsString("String(d.portrait_box || '').split(',')", $wallet);
-        // The only seal on a card is Pilar's, for an ID the LGU verified.
+        // The only seal on a card is Camalig's, for an ID the LGU verified.
         preg_match_all('/<img[^>]+src="([^"]+)"/', $wallet, $images);
         foreach ($images[1] as $src) {
-            $this->assertTrue(str_contains($src, 'pilar-seal') || str_starts_with($src, '{{') === false, "unexpected image {$src}");
+            $this->assertTrue(str_contains($src, 'camalig-seal') || str_starts_with($src, '{{') === false, "unexpected image {$src}");
         }
     }
 

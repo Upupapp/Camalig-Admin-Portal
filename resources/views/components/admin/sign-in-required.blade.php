@@ -8,7 +8,7 @@
      this instead of an unrestricted preview of the whole Administrative Portal.
      This hides what the visitor cannot use — it is not a security boundary. --}}
 
-<div class="flex flex-col items-center justify-center text-center py-24 px-6 surface-glass rounded-[26px] animate-fade-up">
+<div class="flex flex-col items-center justify-center text-center py-24 px-6 surface-glass rounded-[14px] animate-fade-up">
     <span class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4">
         <i data-lucide="lock" class="w-6 h-6"></i>
     </span>

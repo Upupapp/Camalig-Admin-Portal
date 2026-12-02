@@ -8,10 +8,10 @@
     <svg x-ref="svg" viewBox="0 0 600 250" class="w-full h-auto overflow-visible" role="img" aria-label="{{ $label }}"></svg>
     <div
         x-show="tip" x-cloak
-        class="absolute top-1 -translate-x-1/2 surface-glass-sm rounded-xl px-3 py-2 pointer-events-none whitespace-nowrap"
+        class="absolute top-1 -translate-x-1/2 bg-white shadow-float rounded-[10px] px-3 py-2 pointer-events-none whitespace-nowrap text-center"
         :style="tip ? 'left:' + tip.left : ''"
     >
-        <p class="font-mono text-[10.5px] text-ink-muted" x-text="tip?.label"></p>
-        <p class="text-[12px] font-semibold text-ink-body" x-text="tip?.text"></p>
+        <p class="text-[11px] text-ink-muted" x-text="tip?.label"></p>
+        <p class="text-[13px] font-extrabold text-ink" x-text="tip?.text"></p>
     </div>
 </div>

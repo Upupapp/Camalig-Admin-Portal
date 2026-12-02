@@ -181,12 +181,12 @@ const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i
 
 // One feed (owner, 2026-10-21): Balita is the LGU's posts, with no greeting
 // kind; the pop-ups residents see on an occasion are kept in Banners &
-// Occasions. Any post can be scheduled. Times are Pilar's (UTC+8, no
+// Occasions. Any post can be scheduled. Times are Camalig's (UTC+8, no
 // daylight saving), whatever the officer's computer is set to.
 
-/** A Y-m-d day at an HH:MM time in Pilar, as the ISO the server takes; null without a day. */
+/** A Y-m-d day at an HH:MM time in Camalig, as the ISO the server takes; null without a day. */
 const manilaIso = (ymd, hm) => (ymd ? String(ymd).slice(0, 10) + 'T' + (hm || '00:00') + ':00+08:00' : null);
-/** An instant from the server, as the day and time it is in Pilar. */
+/** An instant from the server, as the day and time it is in Camalig. */
 function manilaParts(iso) {
     const d = iso ? new Date(iso) : null;
     if (!d || Number.isNaN(d.getTime())) return { date: '', time: '' };
@@ -418,7 +418,7 @@ function adminBalita(barangays = []) {
         },
         get audienceText() {
             if (this.ownBarangay) return 'Brgy. ' + this.ownBarangay;
-            return this.form.audience === 'Barangay' ? 'Brgy. ' + this.form.barangay : 'All of Pilar';
+            return this.form.audience === 'Barangay' ? 'Brgy. ' + this.form.barangay : 'All of Camalig';
         },
 
         // -- Writing (Facebook-like: who it is for, the words, the photos, and
@@ -771,7 +771,7 @@ const WATERMARK_GEOMETRY = {
 };
 // The sample photo's own size, so the preview is the photo as uploaded.
 // No people in the sample (a review found identifiable residents in the first one, 2026-10-29).
-const SAMPLE_PHOTO = { src: '/images/pilar/pilar-aerial.jpg', width: 2000, height: 1500 };
+const SAMPLE_PHOTO = { src: '/images/camalig/camalig-mayon-lake.jpg', width: 2000, height: 1500 };
 // backend resources/branding/watermark-wordmark.png (seal + two lines of words).
 const WORDMARK_ASPECT = 1053 / 228;
 
@@ -950,7 +950,7 @@ function clock(hm) {
     return (h % 12 || 12) + ':' + m[2] + (h < 12 ? ' AM' : ' PM');
 }
 
-// Registration and certificates (Pilar round 2, 2026-10-30; owner: "the
+// Registration and certificates (Camalig round 2, 2026-10-30; owner: "the
 // e-certifications also should be in the Event screen ... have also buttons
 // for users to register to the posted events so that the municipality will
 // have record of those who attended"). The event form sets who may register

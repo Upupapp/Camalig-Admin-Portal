@@ -17,7 +17,7 @@
 //
 // The wording comes from the document's own field_values first (what was
 // true when it was issued); what they do not carry falls back to the
-// catalog's certificate (config/pilar_tulong_types.php), with :names,
+// catalog's certificate (config/camalig_tulong_types.php), with :names,
 // :date and :venue filled in the same way the server fills them.
 //
 // An event's certificate (round 2, 2026-10-30) is drawn by the same window:
@@ -98,10 +98,10 @@ export function buildCertificate(doc, meta = {}, certByKey = {}) {
     const names = holders.join(' and ');
     const session = meta.session || {};
     const date = longDate(fv.session_date || fv.event_date || session.date);
-    const venue = fv.venue || fv.session_venue || session.venue || (isEvent ? 'Pilar, Sorsogon' : '');
+    const venue = fv.venue || fv.session_venue || session.venue || (isEvent ? 'Camalig, Albay' : '');
     const event = fv.cert_subtitle || meta.event_title || '';
     const body = fv.body || fillCertificateBody(tpl.body || (isEvent ? EVENT_BODY : 'This is to certify that :names attended the session on :date at :venue.'), { names, date, venue, event });
-    const eventOffice = /^municipality of pilar$/i.test(String(fv.office || '').trim()) ? '' : (fv.office || '');
+    const eventOffice = /^municipality of camalig$/i.test(String(fv.office || '').trim()) ? '' : (fv.office || '');
     // The names stand out in the body, as they are typed in on paper. Split,
     // never x-html: a name is the resident's own text.
     const parts = [];

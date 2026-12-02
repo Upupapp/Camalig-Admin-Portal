@@ -12,18 +12,18 @@
 @endphp
 <div x-data="appointmentsDesk()" class="flex flex-col gap-[22px]">
 
-    <div class="surface-glass rounded-[22px] px-4 py-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="surface-glass rounded-[14px] px-4 py-4 sm:px-5 flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0">
             <p class="text-[11px] font-bold uppercase tracking-[.08em] text-ink-muted">Appointments</p>
             <h3 class="text-xl font-extrabold text-ink leading-tight" x-text="section === 'bookings' ? 'Bookings' : 'Schedules and closed days'">Appointments</h3>
         </div>
         <div x-show="mayBookings && maySchedules" x-cloak class="inline-flex p-1 rounded-2xl surface-pressed-sm" role="tablist" aria-label="Appointments">
-            <button type="button" role="tab" :aria-selected="section === 'bookings'" @click="show('bookings')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[12.5px] transition-all duration-200" :class="section === 'bookings' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="calendar-check" class="w-4 h-4"></i>Bookings</button>
-            <button type="button" role="tab" :aria-selected="section === 'schedules'" @click="show('schedules')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[12.5px] transition-all duration-200" :class="section === 'schedules' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="calendar-cog" class="w-4 h-4"></i>Schedules</button>
+            <button type="button" role="tab" :aria-selected="section === 'bookings'" @click="show('bookings')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[12.5px] transition-all duration-200" :class="section === 'bookings' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="calendar-check" class="w-4 h-4"></i>Bookings</button>
+            <button type="button" role="tab" :aria-selected="section === 'schedules'" @click="show('schedules')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[12.5px] transition-all duration-200" :class="section === 'schedules' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i data-lucide="calendar-cog" class="w-4 h-4"></i>Schedules</button>
         </div>
     </div>
 
-    <div x-show="!ready" aria-busy="true" class="space-y-3"><x-ui.skeleton class="h-24 rounded-[22px]" /><x-ui.skeleton class="h-24 rounded-[22px] opacity-80" /></div>
+    <div x-show="!ready" aria-busy="true" class="space-y-3"><x-ui.skeleton class="h-24 rounded-[14px]" /><x-ui.skeleton class="h-24 rounded-[14px] opacity-80" /></div>
     <div x-show="ready && !mayBookings && !maySchedules" x-cloak class="surface-pressed rounded-2xl px-4 py-6 text-center text-[13.5px] font-bold text-ink">Appointments are not part of your role.</div>
 
     {{-- Bookings (owner, 2026-11-06): on the left one day at a time, today
@@ -53,7 +53,7 @@
             <p class="text-[12px] font-semibold text-ink-muted" x-show="todaySummary" x-text="todaySummary"></p>
         </div>
 
-        <div x-show="bLoading && !bookings.length" aria-busy="true" class="space-y-3"><x-ui.skeleton class="h-28 rounded-[22px]" /><x-ui.skeleton class="h-28 rounded-[22px] opacity-80" /></div>
+        <div x-show="bLoading && !bookings.length" aria-busy="true" class="space-y-3"><x-ui.skeleton class="h-28 rounded-[14px]" /><x-ui.skeleton class="h-28 rounded-[14px] opacity-80" /></div>
         <div x-show="bFailed" x-cloak><x-ui.error-state messageExpr="bError" retryExpr="loadBookings()" :retryable="true" /></div>
         <div x-show="!bLoading && !bFailed && !bookings.length" x-cloak class="surface-pressed rounded-2xl px-4 py-8 text-center">
             <p class="text-[13.5px] font-bold text-ink" x-text="statusFilter ? 'No ' + statusFilter.toLowerCase() + ' appointments ' + (date === today ? 'today.' : 'on this day.') : (date === today ? 'No appointments today' : 'No appointments on this day.')"></p>
@@ -62,7 +62,7 @@
 
         <ul x-show="!bFailed && bookings.length" class="flex flex-col gap-3 transition-opacity" :class="bLoading && 'opacity-60'">
             <template x-for="b in bookings" :key="b.ref">
-                <li class="surface-glass rounded-[22px] p-4 flex flex-col gap-3 sm:flex-row sm:items-start">
+                <li class="surface-glass rounded-[14px] p-4 flex flex-col gap-3 sm:flex-row sm:items-start">
                     <div class="sm:w-24 shrink-0 flex sm:flex-col items-baseline gap-x-2">
                         <p class="text-[14px] font-extrabold text-ink tabular-nums" x-text="time(b.start_time)"></p>
                         <p class="text-[11.5px] text-ink-muted tabular-nums" x-text="'to ' + time(b.end_time)"></p>
@@ -96,7 +96,7 @@
 
     {{-- Upcoming: booked and confirmed from tomorrow on, the soonest first.
          A row opens its day on the left, where its actions are. --}}
-    <aside class="surface-glass rounded-[22px] p-4 flex flex-col gap-3 min-w-0 lg:sticky lg:top-4" aria-labelledby="appt-upcoming-title" data-testid="appt-upcoming">
+    <aside class="surface-glass rounded-[14px] p-4 flex flex-col gap-3 min-w-0 lg:sticky lg:top-4" aria-labelledby="appt-upcoming-title" data-testid="appt-upcoming">
         <div class="flex items-center justify-between gap-2">
             <h4 id="appt-upcoming-title" class="text-[14px] font-extrabold text-ink flex items-center gap-2"><i data-lucide="bell-ring" class="w-4 h-4 text-brand-600"></i>Upcoming</h4>
             <button type="button" @click="loadUpcoming()" aria-label="Reload the upcoming appointments" class="{{ $iconBtn }}"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
@@ -137,7 +137,7 @@
             <x-ui.button size="sm" icon="plus" x-show="canS('create')" @click="newSchedule()">New schedule</x-ui.button>
         </div>
 
-        <div x-show="sLoading && !schedules.length" aria-busy="true" class="grid gap-4 lg:grid-cols-2"><x-ui.skeleton class="h-56 rounded-[22px]" /><x-ui.skeleton class="h-56 rounded-[22px] opacity-80" /></div>
+        <div x-show="sLoading && !schedules.length" aria-busy="true" class="grid gap-4 lg:grid-cols-2"><x-ui.skeleton class="h-56 rounded-[14px]" /><x-ui.skeleton class="h-56 rounded-[14px] opacity-80" /></div>
         <div x-show="sFailed" x-cloak><x-ui.error-state messageExpr="sError" retryExpr="loadSchedules()" :retryable="true" /></div>
         <div x-show="!sLoading && !sFailed && !schedules.length" x-cloak class="surface-pressed rounded-2xl px-4 py-8 text-center">
             <p class="text-[13.5px] font-bold text-ink">No schedules yet.</p>
@@ -150,7 +150,7 @@
              left an empty band of about 550 px on the right). --}}
         <div x-show="!sFailed && schedules.length" class="grid gap-4 items-start lg:grid-cols-2 lg:[&>article:last-of-type:nth-of-type(odd)]:col-span-2">
             <template x-for="s in schedules" :key="s.id">
-                <article class="@container surface-glass rounded-[22px] p-4 sm:p-5 flex flex-col gap-3 min-w-0">
+                <article class="@container surface-glass rounded-[14px] p-4 sm:p-5 flex flex-col gap-3 min-w-0">
                     <div class="flex flex-wrap items-start justify-between gap-2">
                         <div class="min-w-0">
                             <h4 class="text-[14.5px] font-extrabold text-ink leading-snug break-words" x-text="s.label"></h4>

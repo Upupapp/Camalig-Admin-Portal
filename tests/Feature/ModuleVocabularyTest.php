@@ -68,7 +68,7 @@ class ModuleVocabularyTest extends TestCase
     {
         foreach (['households', 'families', 'individuals'] as $collection) {
             $this->assertVocabulary(
-                $this->distinct(config('pilar_constituents.'.$collection, []), 'status'),
+                $this->distinct(config('camalig_constituents.'.$collection, []), 'status'),
                 self::RECORD_ACTIVITY,
                 $collection.'[].status'
             );
@@ -78,7 +78,7 @@ class ModuleVocabularyTest extends TestCase
     public function test_profiling_coverage_vocabulary(): void
     {
         $this->assertVocabulary(
-            $this->distinct(config('pilar_constituents.barangayCoverage', []), 'status'),
+            $this->distinct(config('camalig_constituents.barangayCoverage', []), 'status'),
             self::PROFILING_COVERAGE,
             'barangayCoverage[].status'
         );
@@ -87,13 +87,13 @@ class ModuleVocabularyTest extends TestCase
     public function test_issue_triage_vocabulary(): void
     {
         $this->assertVocabulary(
-            $this->distinct(config('pilar_constituents.dataQualityIssues', []), 'status'),
+            $this->distinct(config('camalig_constituents.dataQualityIssues', []), 'status'),
             self::ISSUE_TRIAGE,
             'dataQualityIssues[].status'
         );
 
         $incidents = [];
-        foreach (config('pilar_constituents.individuals', []) as $individual) {
+        foreach (config('camalig_constituents.individuals', []) as $individual) {
             foreach ($individual['incident_reports'] ?? [] as $report) {
                 $incidents[] = $report;
             }
@@ -113,7 +113,7 @@ class ModuleVocabularyTest extends TestCase
         // leaking into each other.
         foreach (['document_requests', 'assistance_requests', 'services'] as $collection) {
             $rows = [];
-            foreach (config('pilar_constituents.individuals', []) as $individual) {
+            foreach (config('camalig_constituents.individuals', []) as $individual) {
                 foreach ($individual[$collection] ?? [] as $row) {
                     $rows[] = $row;
                 }

@@ -113,14 +113,14 @@ class RecordsAndReportsTest extends TestCase
         // The portal's printed report: the rep-paper sheet, printed by the site's print isolation.
         $this->assertStringContainsString('<div id="dp-print-area">', $print);
         $this->assertStringContainsString('<article class="rep-paper" data-incident-report>', $print);
-        $this->assertStringContainsString("{{ asset('images/pilar/pilar-seal.png') }}", $print);
+        $this->assertStringContainsString("{{ asset('images/camalig/camalig-seal.png') }}", $print);
         $this->assertStringContainsString("document.body.classList.add('dp-printing');", $js);
         // The sections; persons only when the server sends a list.
         foreach (['<h2>Incident details</h2>', '<h2>Timeline</h2>', '<h2>Resources</h2>', '<h2>Damage</h2>', '<h2>Persons</h2>', '<h2>Notes</h2>'] as $heading) {
             $this->assertStringContainsString($heading, $print, $heading);
         }
         $this->assertStringContainsString('<template x-if="Array.isArray(report.persons)">', $print);
-        // Pilar time, and who made it.
+        // Camalig time, and who made it.
         $this->assertStringContainsString("const manilaWhen = (iso) => (iso ? new Date(iso).toLocaleString('en-US', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }) : '');", $js);
         $this->assertStringContainsString("'Generated ' + manilaWhen(r.generated_at) + ' by ' + (r.generated_by || '')", $js);
         // The server records it when it opens, and the window says so (QA 2026-11-05).

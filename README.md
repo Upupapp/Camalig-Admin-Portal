@@ -1,7 +1,7 @@
-# Pilar Admin Portal
+# Camalig Admin Portal
 
 The Administrative Portal of the LGU digital platform for the **Municipality of
-Pilar, Sorsogon** (Region V — Bicol, 49 barangays). LGU personnel use it to:
+Camalig, Albay** (Region V — Bicol, 50 barangays). LGU personnel use it to:
 
 - process document requests (Dokyu) and assistance requests (Tulong)
 - manage constituents, households and resident profiling
@@ -37,12 +37,12 @@ browser: `resources/js/api/demo/` answers every API call the pages make.
 
 - Sign in with any password. The Employee ID picks the role: `SA-001` Super
   Admin, `MA-001` Municipal Admin, `DH-001` Department Head, `DS-001` Staff
-  (all personnel are in `config/pilar_rbac.php`).
+  (all personnel are in `config/camalig_rbac.php`).
 - Changes you make (approvals, new records) are kept in this browser's
-  localStorage. To start over, run `pilarDemoReset()` in the browser console
+  localStorage. To start over, run `camaligDemoReset()` in the browser console
   and reload.
 - The demo reads config fixtures from `resources/js/api/demo/fixtures.json`;
-  after editing `config/pilar*.php`, run `php scripts/demo-fixtures.php`.
+  after editing `config/camalig*.php`, run `php scripts/demo-fixtures.php`.
 
 ### With a real backend
 
@@ -57,7 +57,7 @@ npm run build && php export.php    # writes dist/ (static HTML, no PHP at runtim
 ```
 
 In production there is no PHP: `export.php` renders every route to flat HTML
-in `dist/`, so every API call is a browser call to Pilar-Backend.
+in `dist/`, so every API call is a browser call to Camalig-Backend.
 
 ## Tests
 
@@ -70,13 +70,37 @@ There is no pre-push hook: the gate is run by hand.
 
 ## Branding
 
-- Seal: `public/images/pilar/pilar-seal.png` (transparent background; 128 and
-  64 px sizes beside it, and `public/favicon.ico`).
-- Colours come from the seal; see the `--color-seal-*` tokens in
-  `resources/css/app.css`.
-- Resident photos, ID images and barangay seals under `public/images/pilar/`
-  are **placeholders**. Scenic photos are generic stand-ins; replace them with
-  real Pilar photography.
+The Camalig design (December 2026): white cards on a soft grey-green page, a
+white sidebar, one green for actions and the active state, and amber for what
+waits on someone. No seal on cards and no multicolour stripes: a hairline
+(`--color-line`) separates what needs separating.
+
+- Type: Plus Jakarta Sans for the interface, Lora for the few display titles
+  (Verify, not found). Page titles have no line under them.
+- Colours (`resources/css/app.css` `@theme`):
+  Camalig green `#2f6a4f` (`brand-600`), deep green `#0c3b2e` (ink and
+  `navy-900`), sage `#6d9773`, pale green `#e3efe6` (`brand-100`), amber
+  `#ffba00` (`gold-400`), earth `#b46617`, page `#f3f5f3` (`canvas`),
+  line `#edf0ed`.
+- Radii: 14px for cards, 12px for inner tiles, 9–10px for controls.
+- The whole interface runs at 90% (`--ui-zoom`, owner 2026-12-02).
+- Seal: `public/images/camalig/camalig-seal.png` (128 and 64 px sizes beside
+  it, and `public/favicon.ico`); it appears on the sign-in, the sidebar and
+  printed papers only.
+- Photos in `public/images/camalig/`: Mayon over Sumlang Lake, the old stone
+  church, bamboo rafts on the lake, and a road with Mayon behind it (the
+  sign-in carousel, the loading screen and the dashboard banners).
+  Resident photos, ID images and barangay seals are placeholders.
+
+## Facts used in the sample data
+
+Camalig, Albay (PSGC 0500502000, ZIP 4502), Region V, 50 barangays (7 in the
+poblacion), 130.90 km², 72,042 people (PSA 2020). Mayor Carlos Irwin G.
+Baldo, Jr., Vice Mayor Maria Ahrdail G. Baldo (2025–2028). Patron St. John the
+Baptist (24 June), Pinangat Festival. Parts of Anoling, Quirangay, Sua and
+Tumpa lie inside Mayon's 6-km permanent danger zone. All of it is in
+`config/camalig.php`, with the sources noted there; barangay populations other
+than Ilawod and Tumpa are placeholders and say so.
 
 ## Stack
 

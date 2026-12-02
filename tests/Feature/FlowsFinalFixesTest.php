@@ -75,5 +75,4 @@ class FlowsFinalFixesTest extends TestCase
         $this->assertStringContainsString("(h.linked === 1 ? ' linked to a resident · ' : ' linked to residents · ')", $modal);
         $this->assertStringContainsString("=== 1 ? ' record archived' : ' records archived')", $modal);
     }
-
 }

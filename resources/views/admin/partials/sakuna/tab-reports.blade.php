@@ -169,7 +169,7 @@
                          said to be weekly, never 'Per day' (QA 2026-11-18). --}}
                     <span class="sk-csub" x-text="(summary.incidents.trend || []).length > 1 && new Date(summary.incidents.trend[1].label + 'T00:00:00Z') - new Date(summary.incidents.trend[0].label + 'T00:00:00Z') > 864e5 ? 'Per week' : 'Per day'">Per day</span></div>
                 <div class="px-3.5 pb-3.5 pt-1.5">
-                    <x-ui.clay-trend data="{ labels: reportTrendLabels(), bars: true, series: [{ label: 'Incidents', values: reportTrendData(), color: '#2a82e0', fill: '#2a82e0', fillOpacity: 0.18 }] }" label="Incidents reported in the period" />
+                    <x-ui.clay-trend data="{ labels: reportTrendLabels(), bars: true, series: [{ label: 'Incidents', values: reportTrendData(), color: '#3f8060', fill: '#3f8060', fillOpacity: 0.18 }] }" label="Incidents reported in the period" />
                 </div>
             </section>
             <section class="sk-card">

@@ -1,15 +1,15 @@
 @php
-    $barangays = config('pilar.barangays');
+    $barangays = config('camalig.barangays');
     // Lookup tables only. The cases come from the API after paint
     // (GET /admin/tulong/requests). This page used to render a fixture queue
     // with synthesized requirements and form answers, so staff never saw a
     // request a resident had filed.
     $__fixtures = require base_path('resources/data/admin/assistance-requests.php');
     $requests = [];
-    $validationGuide = config('pilar_validation_guide');
+    $validationGuide = config('camalig_validation_guide');
     $typeToServiceGuideKey = $__fixtures['typeToServiceGuideKey'];
     $tulongClassification = $__fixtures['tulongClassification'];
-    $formSpecs = config('pilar_service_form_specs');
+    $formSpecs = config('camalig_service_form_specs');
     $formSpecsByType = collect($formSpecs)
         ->map(fn ($spec) => ($spec['alias'] ?? null) ? ($formSpecs[$spec['alias']] ?? null) : $spec)
         ->filter()
@@ -18,9 +18,9 @@
     // the API returns), so a request filed from the portal is labelled by the
     // form it was actually filed on. One filed from the app answers the app's
     // own form spec instead; formStepsFor() tells them apart by the answers.
-    $wizardFieldsByKey = collect(config('pilar_municipal_documents.documents'))
-        ->concat(collect(config('pilar_barangay_documents'))->first()['documents'] ?? [])
-        ->concat(config('pilar_tulong_types.types'))
+    $wizardFieldsByKey = collect(config('camalig_municipal_documents.documents'))
+        ->concat(collect(config('camalig_barangay_documents'))->first()['documents'] ?? [])
+        ->concat(config('camalig_tulong_types.types'))
         ->filter(fn ($d) => ! empty($d['key']) && ! empty($d['fields']))
         ->mapWithKeys(fn ($d) => [$d['key'] => collect($d['fields'])
             ->map(fn ($f) => ['key' => $f['key'], 'label' => $f['label'] ?? $f['key'], 'type' => $f['type'] ?? 'text'])
@@ -29,13 +29,13 @@
     // Service key -> this catalog's name, for the lookups below that are keyed
     // by name: the backend's display name differs for some services (TUPAD,
     // ERPAT), its key does not.
-    $catalogNameByKey = collect(config('pilar_municipal_documents.documents'))
-        ->concat(collect(config('pilar_barangay_documents'))->first()['documents'] ?? [])
-        ->concat(config('pilar_tulong_types.types'))
+    $catalogNameByKey = collect(config('camalig_municipal_documents.documents'))
+        ->concat(collect(config('camalig_barangay_documents'))->first()['documents'] ?? [])
+        ->concat(config('camalig_tulong_types.types'))
         ->filter(fn ($d) => ! empty($d['key']))
         ->pluck('name', 'key')
         ->all();
-    $referencePdfByType = collect(config('pilar_tulong_types.types'))
+    $referencePdfByType = collect(config('camalig_tulong_types.types'))
         ->filter(fn ($d) => !empty($d['reference_pdf']))
         ->pluck('reference_pdf', 'name')
         ->map(fn ($path) => asset($path));
@@ -49,17 +49,17 @@
     // disbursement -> release), not a document-preparation workflow, and
     // this file previously just copied Dokyu's lifecycle wholesale.
     //
-    // Read from config/pilar_tulong_lifecycle.php rather than hand-typed
+    // Read from config/camalig_tulong_lifecycle.php rather than hand-typed
     // here: config/ is what consuming codebases vendor, and they cannot read
     // this Blade file. The eleven names lived only here and in a .txt file,
     // which left the backend lane unable to vendor the vocabulary at all.
-    $allTulongStatuses = config('pilar_tulong_lifecycle.all');
+    $allTulongStatuses = config('camalig_tulong_lifecycle.all');
     // Per-type metadata (requirements, process labels, and — new —
     // processingKind, which the Assistance Processing/Release sections use
     // to decide which fields actually apply to a given assistance type;
-    // see config/pilar_tulong_types.php's own header comment on that
+    // see config/camalig_tulong_types.php's own header comment on that
     // field) keyed by name for a direct client-side lookup.
-    $tulongTypesByName = collect(config('pilar_tulong_types.types'))->keyBy('name');
+    $tulongTypesByName = collect(config('camalig_tulong_types.types'))->keyBy('name');
 @endphp
 
 <x-layouts.admin title="Tulong" subtitle="Review and manage citizen assistance requests." active="assistance-requests">
@@ -139,7 +139,7 @@
             previewDoc: null,
             // Tulong runs its own case lifecycle on the server (backend finding
             // B-044, closed 2026-10-04): the eleven statuses of
-            // config/pilar_tulong_lifecycle.php, each move a real endpoint.
+            // config/camalig_tulong_lifecycle.php, each move a real endpoint.
             // The detail's case.next lists the moves the server will accept
             // from where the case stands, so the buttons follow it.
             requests: [],
@@ -160,7 +160,7 @@
             standardReasons: @js($validationGuide['standard_reasons']),
             decisionOutcomes: @js($validationGuide['decision_outcomes']),
             // What Assistance Processing/Release actually need to ask for
-            // depends on the type — see config/pilar_tulong_types.php's
+            // depends on the type — see config/camalig_tulong_types.php's
             // processingKind field. Falls back to 'general' for any type
             // missing one rather than guessing from the name.
             get processingKind() {
@@ -870,7 +870,7 @@
                 } finally { req._busy = false; }
             },
             // Plain-language read on what to do next, shown in the System
-            // Advice panel beside the stepper — mirrors the Pilar Mobile
+            // Advice panel beside the stepper — mirrors the Camalig Mobile
             // app's own VerificationStatusPanel pattern (icon + title +
             // explanation) so the admin isn't left to infer it from the raw
             // requirement statuses alone. Copy here is Tulong's own
@@ -912,14 +912,14 @@
             // Proceed to Assessment only once every requirement is accepted:
             // a pending, replaced, flagged or rejected one holds the case. The
             // server refuses it the same way (SCREENING_NOT_FINISHED), so this
-            // button is a convenience, not the rule (Pilar QA, 2026-10-07).
+            // button is a convenience, not the rule (Camalig QA, 2026-10-07).
             get screeningDone() {
                 return (this.selected?.requirements || []).every(q => q.status === 'Approved');
             },
             get hasReleaseProof() {
                 return !!(this.selected && (this.selected._proofFile || this.releaseNote.trim() || this.selected.release_evidence));
             },
-            // Tulong's main line, as config/pilar_tulong_lifecycle.php
+            // Tulong's main line, as config/camalig_tulong_lifecycle.php
             // declares it (tests/Feature/TulongLifecycleTest.php pins the two).
             statusOrder: ['Submitted', 'Initial Screening', 'Assessment', 'For Approval', 'Assistance Processing', 'Ready for Release', 'Completed'],
             terminalStatuses: ['Completed', 'Rejected', 'Cancelled'],
@@ -1039,7 +1039,7 @@
                 </div>
                 <div id="dp-print-area" class="doc-paper p-8 text-[11.5px] leading-snug text-black" data-intake-sheet>
                     <div class="text-center">
-                        <p>Republic of the Philippines · Province of Sorsogon · Municipality of Pilar</p>
+                        <p>Republic of the Philippines · Province of Albay · Municipality of Camalig</p>
                         <p class="font-bold">MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE</p>
                         <p class="text-base font-bold mt-1">General Intake Sheet</p>
                     </div>
@@ -1047,7 +1047,7 @@
                     <p class="font-bold mt-3 border-b border-black">I. Client's Identifying Information</p>
                     <table class="w-full mt-1"><tbody>
                         <tr><td class="w-1/3 py-0.5">Name</td><td class="font-semibold" x-text="selected.citizen"></td></tr>
-                        <tr><td class="py-0.5">Present address</td><td x-text="[selected.form_data?.applicant_address, selected.barangay ? 'Brgy. ' + selected.barangay : '', 'Pilar, Sorsogon'].filter(Boolean).join(', ')"></td></tr>
+                        <tr><td class="py-0.5">Present address</td><td x-text="[selected.form_data?.applicant_address, selected.barangay ? 'Brgy. ' + selected.barangay : '', 'Camalig, Albay'].filter(Boolean).join(', ')"></td></tr>
                         <tr><td class="py-0.5">Contact no.</td><td x-text="selected.form_data?.applicant_mobile || '________________'"></td></tr>
                         <tr><td class="py-0.5">Mode of admission</td><td x-text="[selected.case?.intake?.mode_of_admission, selected.case?.intake?.referring_party].filter(Boolean).join(' · ') || '________________'"></td></tr>
                     </tbody></table>
@@ -1153,7 +1153,7 @@
             <x-ui.stat-card layout="compact" @click="pickTab('all')" class="cursor-pointer" label="All Cases" value="0" valueBind="requests.length" icon="wallet" color="brand" sublabel="Every status" :delay="160" />
         </div>
 
-        <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+        <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
             <div class="flex flex-wrap items-center gap-2">
                 <div class="relative flex-1 min-w-[200px]">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -1356,7 +1356,7 @@
                     <div class="sm:w-44 shrink-0">
                         <p class="text-xs text-ink-muted mb-3 font-mono" x-text="selected.ref"></p>
                         <div class="flex flex-col">
-                            @foreach(config('pilar_tulong_lifecycle.main_sequence') as $i => $step)
+                            @foreach(config('camalig_tulong_lifecycle.main_sequence') as $i => $step)
                                 <div class="flex items-start gap-3">
                                     <div class="flex flex-col items-center shrink-0">
                                         <span
@@ -1812,7 +1812,7 @@
                     </div>
 
                     {{-- RIGHT — System Advice, isolated (never scrolls). Mirrors
-                         the Pilar Mobile app's own VerificationStatusPanel
+                         the Camalig Mobile app's own VerificationStatusPanel
                          pattern: icon + title + plain-language explanation,
                          so the admin always has a read on what to do next
                          regardless of how far they've scrolled the middle
@@ -1970,7 +1970,7 @@
                         </a>
                         {{-- A PDF is read here: PDF.js draws its pages from the file's data, so the
                              file is never opened on the portal's origin and runs nothing
-                             (Pilar bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
+                             (Camalig bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
                         <div x-data="pdfPreview" x-effect="show(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-show="!previewDoc?.preview_asset && previewKind(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-cloak class="rounded-xl border border-slate-200 bg-slate-100 max-h-[calc(60vh/var(--ui-zoom))] overflow-y-auto p-2 mb-3">
                             <p x-show="loading" class="text-xs text-ink-muted text-center py-8">Opening the document…</p>
                             <p x-show="failed" x-cloak class="text-xs text-rose-600 text-center py-8">This file could not be shown here. Use Download the file.</p>

@@ -31,7 +31,7 @@ class FullWidthPagesTest extends TestCase
         // account read "No open requests" forever beside one stretched tile).
         $this->assertStringContainsString('<div x-show="hasCounts" x-cloak class="md:col-span-2 xl:col-span-8">', $dash);
         // A row of one card spans the page: Needs your action alone takes the whole row.
-        $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'md:col-span-2 xl:col-span-4 xl:row-span-2' : 'md:col-span-2 xl:col-span-12'\" />", $dash);
+        // (Camalig design, Dec 2026: beside the trend it takes the trend's height.)
+        $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'md:col-span-2 xl:col-span-4' : 'md:col-span-2 xl:col-span-12'\" />", $dash);
     }
-
 }

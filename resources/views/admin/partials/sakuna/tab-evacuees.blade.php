@@ -211,7 +211,7 @@
 <div x-show="showTransferForm" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm" @click.self="showTransferForm = false"
      x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
      x-trap="showTransferForm" role="dialog" aria-modal="true" @keydown.escape.window="showTransferForm = false">
-    <div class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+    <div class="bg-white rounded-[14px] shadow-float w-full max-w-md p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-11 h-11 rounded-2xl bg-blue-100 flex items-center justify-center flex-shrink-0"><i data-lucide="arrow-right-left" class="w-5 h-5 text-blue-600"></i></div>
             <div>
@@ -244,7 +244,7 @@
         aria-modal="true"
         @keydown.escape.window="showCheckoutConfirm = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-md p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-11 h-11 rounded-2xl bg-amber-100 flex items-center justify-center flex-shrink-0">
                 <i data-lucide="log-out" class="w-5 h-5 text-amber-600"></i>
@@ -276,7 +276,7 @@
         aria-modal="true"
         @keydown.escape.window="showEvacueeDetail = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-2xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div class="flex items-center gap-3">
@@ -438,7 +438,7 @@
         aria-modal="true"
         @keydown.escape.window="showEvacueeReg = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-2xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>
@@ -583,7 +583,7 @@
          with blank space under it. Print still makes the exact A4 page. --}}
     <div class="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-navy-950/60 backdrop-blur-sm" @click.self="facedCard = null"
          x-trap="facedCard" role="dialog" aria-modal="true" aria-labelledby="faced-title" @keydown.escape.window="facedCard = null">
-        <div class="bg-white rounded-[24px] shadow-float w-full max-w-[1000px] max-h-full flex flex-col overflow-hidden">
+        <div class="bg-white rounded-[14px] shadow-float w-full max-w-[1000px] max-h-full flex flex-col overflow-hidden">
             <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-brand-600/10 shrink-0">
                 <div class="min-w-0">
                     <h3 id="faced-title" class="font-semibold text-ink-body leading-tight">Family Assistance Card in Emergencies and Disasters</h3>
@@ -602,7 +602,7 @@
                         <p>Serial No. <span class="font-mono font-semibold" x-text="facedCard.faced?.serial || '__________'"></span></p>
                     </div>
                     <div class="text-center">
-                        <p>Republic of the Philippines · Municipality of Pilar</p>
+                        <p>Republic of the Philippines · Municipality of Camalig</p>
                         <p class="font-bold">MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE</p>
                         <p class="text-[14px] font-bold mt-1 leading-tight">FAMILY ASSISTANCE CARD IN EMERGENCIES AND DISASTERS (FACED)</p>
                     </div>

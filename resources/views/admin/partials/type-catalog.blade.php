@@ -110,7 +110,7 @@
                     </template>
                 </tbody>
             </x-ui.table>
-            <div x-show="!shown.length" class="surface-glass rounded-[26px] mt-3">
+            <div x-show="!shown.length" class="surface-glass rounded-[14px] mt-3">
                 <x-ui.empty-state icon="search-x" title="No {{ $words['many'] }} match" description="Change the search or the filters." />
             </div>
         </div>
@@ -148,7 +148,7 @@
 
                 <nav aria-label="{{ $words['One'] }} sections" class="flex gap-1 overflow-x-auto scrollbar-thin surface-pressed-sm rounded-2xl p-1">
                     @foreach([['details', 'info', 'Details'], ['fee', 'banknote', 'Fee & time'], ['documents', 'file-check', 'Required documents'], ['steps', 'workflow', 'Workflow'], ['form', 'text-cursor-input', 'Request form'], ['history', 'history', 'History']] as [$sectionKey, $sectionIcon, $sectionLabel])
-                        <button type="button" @click="showSection('{{ $sectionKey }}')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap transition-colors" :class="section === '{{ $sectionKey }}' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'" :aria-current="section === '{{ $sectionKey }}' ? 'true' : null"><i data-lucide="{{ $sectionIcon }}" class="w-3.5 h-3.5"></i>{{ $sectionLabel }}</button>
+                        <button type="button" @click="showSection('{{ $sectionKey }}')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap transition-colors" :class="section === '{{ $sectionKey }}' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'" :aria-current="section === '{{ $sectionKey }}' ? 'true' : null"><i data-lucide="{{ $sectionIcon }}" class="w-3.5 h-3.5"></i>{{ $sectionLabel }}</button>
                     @endforeach
                 </nav>
 

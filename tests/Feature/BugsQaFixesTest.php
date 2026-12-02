@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * "Pilar bugs QA" (2026-10-06): what a tester found on the staff site and
+ * "Camalig bugs QA" (2026-10-06): what a tester found on the staff site and
  * the resident site, pinned so it cannot come back. Each test is named for
  * what they saw.
  */

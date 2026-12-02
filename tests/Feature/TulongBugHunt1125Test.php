@@ -43,7 +43,7 @@ class TulongBugHunt1125Test extends TestCase
 
     public function test_a_case_is_cancelled_from_every_open_stage(): void
     {
-        $transitions = config('pilar_tulong_lifecycle.transitions');
+        $transitions = config('camalig_tulong_lifecycle.transitions');
         foreach (['Submitted', 'Initial Screening', 'Needs Requirements', 'Assessment', 'For Approval', 'Returned for Reassessment', 'Assistance Processing', 'Ready for Release'] as $from) {
             $this->assertContains('Cancelled', $transitions[$from], $from);
         }
@@ -61,5 +61,4 @@ class TulongBugHunt1125Test extends TestCase
         $this->assertStringContainsString('completed: this.k.served_tulong ?? 0,', $dash);
         $this->assertStringContainsString('const weight = (t) => Number(t.avg_days_count ?? t.released) || 0;', $this->source('resources/views/admin/reports.blade.php'));
     }
-
 }

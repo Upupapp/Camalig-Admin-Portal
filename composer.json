@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "upupapp/pilar-admin-portal",
+    "name": "upupapp/camalig-admin-portal",
     "type": "project",
-    "description": "Pilar, Sorsogon LGU Administrative Portal (frontend).",
+    "description": "Camalig, Albay LGU Administrative Portal (frontend).",
     "keywords": [
         "laravel",
         "framework"

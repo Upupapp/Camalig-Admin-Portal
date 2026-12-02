@@ -1,7 +1,7 @@
 {{-- ============================================================
      FILE: payment-receipt.blade.php
      Shared "Official Payment Receipt" — identical design to the receipt a
-     citizen sees and downloads on the Pilar Mobile app (same seal
+     citizen sees and downloads on the Camalig Mobile app (same seal
      header, PAID pill, field order, and payment-mode badge colors), so the
      same transaction reads the same way everywhere it's shown: the
      dedicated Payments page, and a document/assistance request's own
@@ -11,7 +11,7 @@
 
      [recordExpr] is a raw Alpine/JS expression (not a Blade variable) that
      resolves, in the including page's own x-data scope, to a payment
-     record shaped like one row of config/pilar_payments.php: citizen,
+     record shaped like one row of config/camalig_payments.php: citizen,
      item, ref, amount, method ('GCash'|'PayMaya'|'Payment in Center'),
      date, receipt (the official receipt number the Treasurer issued, or null
      until one is). Renders nothing when that record or its receipt is
@@ -45,8 +45,8 @@
         <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
             <div class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 px-5 py-6 text-white text-center overflow-hidden">
                 <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/5 pointer-events-none"></div>
-                <img src="{{ asset('images/pilar/pilar-seal.png') }}" alt="Municipality of Pilar Seal" class="w-14 h-14 rounded-full ring-2 ring-white/30 object-cover mx-auto relative z-10">
-                <p class="text-sm font-bold mt-2.5 relative z-10">Municipality of Pilar, Sorsogon</p>
+                <img src="{{ asset('images/camalig/camalig-seal.png') }}" alt="Municipality of Camalig Seal" class="w-14 h-14 rounded-full ring-2 ring-white/30 object-cover mx-auto relative z-10">
+                <p class="text-sm font-bold mt-2.5 relative z-10">Municipality of Camalig, Albay</p>
                 <p class="text-[11px] font-bold text-gold-300 tracking-widest uppercase mt-0.5 relative z-10">Official Payment Receipt</p>
             </div>
             <div class="px-5 py-5">
@@ -74,7 +74,7 @@
                         <dt class="text-xs text-slate-500">Mode of Payment</dt>
                         <dd class="flex items-center justify-end gap-1.5 text-right">
                             {{-- Official GCash/PayMaya brand marks — same source
-                                 assets as the Pilar Mobile app's own receipt
+                                 assets as the Camalig Mobile app's own receipt
                                  (assets/images/gcash_logo.svg, Maya_logo.svg.webp),
                                  explicitly size-capped so their own wide/tall
                                  source dimensions never drive this row's layout.

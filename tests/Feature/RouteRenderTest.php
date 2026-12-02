@@ -59,7 +59,7 @@ class RouteRenderTest extends TestCase
     {
         require_once base_path('build/export_manifest.php');
 
-        return array_keys(pilar_export_routes($this->app->make('router')->getRoutes()));
+        return array_keys(camalig_export_routes($this->app->make('router')->getRoutes()));
     }
 
     public function test_the_vite_manifest_is_present_before_any_route_is_judged(): void

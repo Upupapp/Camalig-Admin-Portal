@@ -1,5 +1,5 @@
 /**
- * Pilar Web Platform - accessibility gate (2026-10-17).
+ * Camalig Web Platform - accessibility gate (2026-10-17).
  *
  * Every page of the BUILT site (dist/, as the gate exports it), opened in
  * headless Chrome, checked two ways:
@@ -65,8 +65,8 @@ const TYPES = {
 
 const RESIDENT = {
   account_no: 'PLR-RES-2026-9999', first_name: 'Audit', middle_name: null, last_name: 'Resident', suffix: null,
-  name: 'Audit Resident', email: 'audit@pilar.test', mobile: '09170000000', barangay: 'Dao',
-  purok: null, address: 'Dao, Pilar', birthdate: '1990-01-01', sex: 'Female', civil_status: 'Single',
+  name: 'Audit Resident', email: 'audit@camalig.test', mobile: '09170000000', barangay: 'Tumpa',
+  purok: null, address: 'Tumpa, Camalig', birthdate: '1990-01-01', sex: 'Female', civil_status: 'Single',
   occupation: 'Teacher', resident_since: '2010', status: 'Approved', access_level: 'Verified',
   full_service_access: true, identity_status: 'Verified', capabilities: {}, profile_completeness: 80,
   identity_locked: true, photo: null,
@@ -80,9 +80,9 @@ function apiAnswer(method, url, admin) {
   if (p === '/auth/me') return { data: admin };
   if (p === '/citizen/profile') return { data: RESIDENT };
   if (p === '/citizen/verification/id') return { data: { identity: { status: 'Verified', reasons: [] }, id_types: [], can_submit: false, submission: null, capture: 'hosted', session: null } };
-  if (p === '/hotlines') return { data: [{ office: 'MDRRMO Pilar', position: 'Disaster Response Hotline', contact: '(056) 333-1090' }] };
-  if (p === '/directory') return { data: [{ office: 'Office of the Mayor', official_name: 'Hon. Sample Mayor', contact: '(056) 333-1000', email: 'mayor@pilar.test' }] };
-  if (p === '/barangays') return { data: [{ name: 'Dao', punong_barangay: 'Hon. Sample Captain', barangay_secretary: 'Sample Secretary', contact: '09170000001', seal_path: null, history: null, officials_roster: [] }] };
+  if (p === '/hotlines') return { data: [{ office: 'MDRRMO Camalig', position: 'Disaster Response Hotline', contact: '(052) 484-1931' }] };
+  if (p === '/directory') return { data: [{ office: 'Office of the Mayor', official_name: 'Hon. Sample Mayor', contact: '(052) 484-1931', email: 'mayor@camalig.test' }] };
+  if (p === '/barangays') return { data: [{ name: 'Tumpa', punong_barangay: 'Hon. Sample Captain', barangay_secretary: 'Sample Secretary', contact: '09170000001', seal_path: null, history: null, officials_roster: [] }] };
   if (/^\/(statuses|portal-settings|site-content\/[^/]+|settings\/[^/]+)$/.test(p)) return { data: {} };
   return { data: [], meta: PAGE };
 }
@@ -166,8 +166,8 @@ async function main() {
     '$a = require "bootstrap/app.php";',
     '$a->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();',
     'require "build/export_manifest.php";',
-    '$routes = array_keys(pilar_export_routes(app("router")->getRoutes()));',
-    '$admin = collect(config("pilar_rbac.accounts"))->firstWhere("id", "SA-001");',
+    '$routes = array_keys(camalig_export_routes(app("router")->getRoutes()));',
+    '$admin = collect(config("camalig_rbac.accounts"))->firstWhere("id", "SA-001");',
     'echo json_encode(["routes" => $routes, "admin" => $admin]);',
   ].join(' ')], { cwd: REPO, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
   if (dump.status !== 0) { console.error('Could not read the routes:\n' + dump.stderr); process.exit(1); }
@@ -177,7 +177,7 @@ async function main() {
   if (!pages.length) { console.error('No page matches ' + (ONLY || 'the route list') + '.'); process.exit(1); }
   const axeSource = fs.readFileSync(AXE, 'utf8');
 
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pilar-a11y-'));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'camalig-a11y-'));
   const chrome = spawn(chromeBin, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--remote-debugging-port=' + CDP_PORT, '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore' });
   let version = null;
@@ -238,10 +238,10 @@ async function main() {
   // reduced motion, so nothing is caught mid-animation.
   await S('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await S('Page.addScriptToEvaluateOnNewDocument', { source: `try {
-    localStorage.setItem('pilar_token', 'a11y-gate');
-    localStorage.setItem('pilar_session', ${JSON.stringify(JSON.stringify({ ...admin, roleKey: admin.roleKey || 'super_admin' }))});
-    localStorage.setItem('pilar_citizen_session', ${JSON.stringify(JSON.stringify({ id: RESIDENT.account_no, firstName: 'Audit', lastName: 'Resident', fullName: 'Audit Resident', barangay: 'Dao', status: 'Approved', accessLevel: 'Verified', fullServiceAccess: true, identityStatus: 'Verified', identityLocked: true }))});
-    localStorage.setItem('pilar_shown_alerts', '[]');
+    localStorage.setItem('camalig_token', 'a11y-gate');
+    localStorage.setItem('camalig_session', ${JSON.stringify(JSON.stringify({ ...admin, roleKey: admin.roleKey || 'super_admin' }))});
+    localStorage.setItem('camalig_citizen_session', ${JSON.stringify(JSON.stringify({ id: RESIDENT.account_no, firstName: 'Audit', lastName: 'Resident', fullName: 'Audit Resident', barangay: 'Tumpa', status: 'Approved', accessLevel: 'Verified', fullServiceAccess: true, identityStatus: 'Verified', identityLocked: true }))});
+    localStorage.setItem('camalig_shown_alerts', '[]');
   } catch (e) {}` });
 
   const key = async (k, shift = false) => {
@@ -365,7 +365,7 @@ async function main() {
   for (const [id, v] of Object.entries(byRule).sort((a, b) => b[1].pages - a[1].pages)) console.log('  ' + v.impact.padEnd(9) + id.padEnd(32) + v.pages + ' / ' + v.nodes + '  ' + v.help);
   console.log('');
   console.log('pages checked: ' + results.length + ', failing: ' + failed + ' (serious/critical axe violations, keyboard problems or errors)');
-  fs.writeFileSync(path.join(os.tmpdir(), 'pilar-a11y.json'), JSON.stringify(results, null, 2));
+  fs.writeFileSync(path.join(os.tmpdir(), 'camalig-a11y.json'), JSON.stringify(results, null, 2));
 
   ws.close();
   chrome.kill();

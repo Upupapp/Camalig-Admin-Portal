@@ -34,7 +34,7 @@ window.Alpine = Alpine;
 // same reason html2pdf is: inline Alpine expressions call it
 // directly. Do NOT add a per-page fetch() -- base URL, auth header, request id,
 // timeout, cancellation and the 401/403/422/5xx mapping all live in there.
-window.PilarApi = api;
+window.CamaligApi = api;
 // TAB 11: html2pdf.js is loaded ON DEMAND, not on every page. It was a static
 // import, so the login screen shipped a PDF engine (html2pdf bundles jsPDF and
 // html2canvas) it can never use. The loader caches its promise, so concurrent
@@ -62,7 +62,7 @@ window.tablePdf = (rows, options) => tablePdfLoad().then((m) => m.tablePdf(rows,
 window.reportPdf = (sections, options) => tablePdfLoad().then((m) => m.reportPdf(sections, options));
 window.rowsFromCsv = (csv) => tablePdfLoad().then((m) => m.rowsFromCsv(csv));
 
-// Reading an uploaded PDF inside the portal (Pilar bugs QA, 2026-10-06:
+// Reading an uploaded PDF inside the portal (Camalig bugs QA, 2026-10-06:
 // staff had to download every document to read it). The backend serves
 // uploads as downloads only ("never serve an uploaded file inline from the
 // application origin", the backend master command's file-upload section), and
@@ -98,7 +98,7 @@ window.previewKind = (url, mime) => {
     return m ? image(m[1]) : null;
 };
 
-// An uploaded photo, shown in the portal (Pilar bugs QA follow-up,
+// An uploaded photo, shown in the portal (Camalig bugs QA follow-up,
 // 2026-10-06: the eye icon showed "cannot be shown here" for every image).
 // The API sends each file as a download (octet-stream, nosniff) from its own
 // origin, so the page reads the bytes and shows them as the raster type the
@@ -112,7 +112,7 @@ window.imageBlobUrl = async (url, type) => {
 // An <img> source for a photo that may be the API's file (a download, which a
 // plain <img> will not draw) or one just taken here (data: or blob:, drawn as
 // is). The reopened proof of release was blank for exactly that reason
-// (Pilar QA, 2026-10-07).
+// (Camalig QA, 2026-10-07).
 window.viewableImage = async (url, mime) => {
     if (!url) return '';
     if (/^(data|blob):/.test(url)) return url;
@@ -211,7 +211,7 @@ window.closesOnEscape = (layer) => openLayers[openLayers.length - 1] === layer
     && ![...document.querySelectorAll('[data-modal-overlay]')].some((o) => o.getClientRects().length > 0);
 
 // "Take Photo" for Proof of Release. A desktop browser ignores <input capture>,
-// so the button opened the file picker like "Upload Photo" (Pilar bugs QA,
+// so the button opened the file picker like "Upload Photo" (Camalig bugs QA,
 // 2026-10-06). On a computer this opens the webcam in a dialog and resolves
 // with the captured JPEG, or null when cancelled. It resolves undefined when
 // the caller should fall back to the file input instead: on a phone (whose
@@ -633,7 +633,7 @@ window.fileNotice = fileNotice;
 // 'office': a step the office or the hall does (an interview, a thumbmark
 // taken at the hall, 'None'); 'optional': the line says it is conditional;
 // otherwise 'required'. The resident could not tell which they owed
-// (Pilar bugs QA, 2026-10-06).
+// (Camalig bugs QA, 2026-10-06).
 function reqKind(label) {
     const l = String(label || '');
     if (/interview|case study|case assessment|details of the record being requested|thumbmark|to be taken at|^\s*none\b/i.test(l)) return 'office';
@@ -672,15 +672,15 @@ window.ageFromBirthDate = (iso, today = new Date()) => {
     return age >= 0 ? age : null;
 };
 
-// A path the API hands back unprefixed (`images/pilar/...`), because the
+// A path the API hands back unprefixed (`images/camalig/...`), because the
 // file it names is one of THIS site's own bundled static assets (public/...),
 // not something the backend hosts. An <img> given that raw string resolves it
 // against the current page instead of the site root and 404s — only visible
 // once a row actually carries a path, which is why it went unnoticed: of the
-// 49 barangays only Calongay has ever had a seal file (B-finding
+// 50 barangays only Ilawod has ever had a seal file (B-finding
 // 2026-10-05). Already-absolute values (http(s):// or a leading /) pass through.
 // A Philippine mobile number, as every citizen form takes it: 11 digits,
-// 09XXXXXXXXX, numbers only (Pilar QA, 2026-10-07: contact fields took
+// 09XXXXXXXXX, numbers only (Camalig QA, 2026-10-07: contact fields took
 // letters and any length). The API checks the same rule (PhilippineMobile).
 window.phMobile = {
     // What may stay in the box as it is typed: digits, at most 11.
@@ -734,12 +734,12 @@ function writeJson(key, value) {
 // beside the sign-in: in localStorage only when the sign-in is ("Remember me"
 // ticked), else for the tab only, so it goes when the tab closes on a shared
 // or internet-cafe computer. It used to stay in localStorage for good (sweep
-// 2026-11-18). 'pilar_token' is api/client.js's TOKEN_KEY.
-const CITIZEN_CACHE_KEY = 'pilar_citizen_session';
+// 2026-11-18). 'camalig_token' is api/client.js's TOKEN_KEY.
+const CITIZEN_CACHE_KEY = 'camalig_citizen_session';
 function citizenCacheStorage() {
     try {
-        if (localStorage.getItem('pilar_token')) return localStorage;
-        if (sessionStorage.getItem('pilar_token')) return sessionStorage;
+        if (localStorage.getItem('camalig_token')) return localStorage;
+        if (sessionStorage.getItem('camalig_token')) return sessionStorage;
     } catch { /* storage blocked */ }
     return null;
 }
@@ -837,10 +837,10 @@ document.addEventListener('alpine:init', () => {
     // Filipino with a Filipino voice (live test 2026-10-07, UX-6).
     const applyDocumentLang = (lang) => { document.documentElement.lang = lang === 'en' ? 'en' : 'fil'; };
     Alpine.store('lang', {
-        current: staffSite ? 'en' : (localStorage.getItem('pilar_lang') || 'fil'),
+        current: staffSite ? 'en' : (localStorage.getItem('camalig_lang') || 'fil'),
         set(lang) {
             this.current = lang;
-            localStorage.setItem('pilar_lang', lang);
+            localStorage.setItem('camalig_lang', lang);
             applyDocumentLang(lang);
         },
     });
@@ -851,7 +851,7 @@ document.addEventListener('alpine:init', () => {
     api.get('/portal-settings')
         .then((res) => {
             const lang = res?.data?.default_language;
-            if (!staffSite && (lang === 'en' || lang === 'fil') && !localStorage.getItem('pilar_lang')) { Alpine.store('lang').current = lang; applyDocumentLang(lang); }
+            if (!staffSite && (lang === 'en' || lang === 'fil') && !localStorage.getItem('camalig_lang')) { Alpine.store('lang').current = lang; applyDocumentLang(lang); }
             applyBranding(res?.data?.branding ?? null, true);
         })
         .catch(() => {});
@@ -869,7 +869,7 @@ document.addEventListener('alpine:init', () => {
     // enforces every permission triple, and a check here must never be
     // presented as protection.
     Alpine.store('session', {
-        account: withPermissionMap(readJson('pilar_session')),
+        account: withPermissionMap(readJson('camalig_session')),
         booting: false,
 
         setAccount(raw) {
@@ -891,7 +891,7 @@ document.addEventListener('alpine:init', () => {
                 // asks for the officer's own before anything else (PR-8).
                 mustChangePassword: !!raw.must_change_password,
             };
-            writeJson('pilar_session', this.account);
+            writeJson('camalig_session', this.account);
         },
 
         /** Step 1 (and, if MFA is required, step 2) of personnel sign-in. */
@@ -943,7 +943,7 @@ document.addEventListener('alpine:init', () => {
 
         clear() {
             this.account = null;
-            writeJson('pilar_session', null);
+            writeJson('camalig_session', null);
             // Sakuna's last copies (kept for a weak connection) leave with the person.
             try { Object.keys(sessionStorage).filter((k) => k.startsWith('sakuna-copy:')).forEach((k) => sessionStorage.removeItem(k)); } catch { /* storage blocked */ }
         },
@@ -1031,7 +1031,7 @@ document.addEventListener('alpine:init', () => {
         },
         // Report-download gate: true if the account has 'export' on any
         // Reports & Analytics submodule (rep_population/assistance/document/
-        // financial). Matches config/pilar_rbac.php's 'reports' grant —
+        // financial). Matches config/camalig_rbac.php's 'reports' grant —
         // Super Admin, Municipal Admin, Department Head, and Records Officer
         // get it via the 'full'/'view_export' preset; Information Officer
         // (view-only) and everyone else without the reports module do not.
@@ -1156,15 +1156,15 @@ document.addEventListener('alpine:init', () => {
         const name = branding?.municipality_name;
         if (name) {
             document.querySelectorAll('[data-brand-name]').forEach((el) => { el.textContent = name + ' LGU'; });
-            document.title = document.title.replace(/Pilar LGU/g, name + ' LGU');
+            document.title = document.title.replace(/Camalig LGU/g, name + ' LGU');
         }
         if (remember) {
-            try { localStorage.setItem('pilar_branding', JSON.stringify(branding)); } catch { /* applied for this page only */ }
+            try { localStorage.setItem('camalig_branding', JSON.stringify(branding)); } catch { /* applied for this page only */ }
         }
     }
-    try { applyBranding(JSON.parse(localStorage.getItem('pilar_branding') || 'null')); } catch { /* nothing remembered */ }
+    try { applyBranding(JSON.parse(localStorage.getItem('camalig_branding') || 'null')); } catch { /* nothing remembered */ }
     document.addEventListener('DOMContentLoaded', () => {
-        try { applyBranding(JSON.parse(localStorage.getItem('pilar_branding') || 'null')); } catch { /* nothing remembered */ }
+        try { applyBranding(JSON.parse(localStorage.getItem('camalig_branding') || 'null')); } catch { /* nothing remembered */ }
     });
 
     // The bell, the pop-ups and the Notifications pages: resources/js/notifications.js.
@@ -1313,7 +1313,7 @@ document.addEventListener('alpine:init', () => {
             } else {
                 if (!Alpine.store('citizenSession').account) return;
                 // Still open, in each type's own vocabulary (Tulong's is
-                // config/pilar_tulong_lifecycle.php, not the fifteen).
+                // config/camalig_tulong_lifecycle.php, not the fifteen).
                 const open = {
                     dokyu: 'Submitted,Under Verification,Under Review,Resubmitted,Approved,Mark to Release',
                     tulong: 'Submitted,Initial Screening,Needs Requirements,Assessment,For Approval,Returned for Reassessment,Assistance Processing,Ready for Release',
@@ -1325,12 +1325,12 @@ document.addEventListener('alpine:init', () => {
     });
 
     // Per-barangay directory (see components/layouts/citizen.blade.php, which
-    // injects window.__barangayCatalog from config/pilar_barangay_documents.php).
+    // injects window.__barangayCatalog from config/camalig_barangay_documents.php).
     // `.mine` lets any Citizen Portal page show the signed-in resident's own
     // barangay seal/officials/contact without re-declaring the catalog per view.
     // The per-barangay directory (seal, officials, contact, history), read
     // from GET /barangays instead of a window.__barangayCatalog the layout
-    // used to inject from config/pilar_barangay_documents.php
+    // used to inject from config/camalig_barangay_documents.php
     // (production-readiness programme, 2026-09-25). Public and unauthenticated
     // — a resident chooses their barangay before they have an account (see
     // auth/citizen-register.blade.php). `officials` here is the two-name
@@ -1489,7 +1489,7 @@ document.addEventListener('alpine:init', () => {
         return el;
     };
     // Chart palette, largest slice first (§3.13).
-    const CLAY_PALETTE = ['#1766c4', '#55a3f0', '#f9b233', '#001b44', '#b9c7e8', '#2a82e0', '#d9860a', '#12397a', '#8cc5f8', '#7a4a00'];
+    const CLAY_PALETTE = ['#2f6a4f', '#6d9773', '#ffba00', '#0c3b2e', '#c3dbc8', '#3f8060', '#b46617', '#1f5240', '#a5c9ae', '#8a4a12'];
 
     // <x-ui.clay-donut rows="..."> -- rounded arcs with even ~10px gaps, a 16°
     // minimum slice (the legend keeps the exact share), the hovered slice pops
@@ -1764,7 +1764,7 @@ document.addEventListener('alpine:init', () => {
                     const on = this.hover === i, dim = this.hover !== null && !on;
                     p.el.style.transform = on ? `translate(${(Math.cos(p.mid) * 7).toFixed(1)}px,${(Math.sin(p.mid) * 7).toFixed(1)}px)` : 'none';
                     p.el.style.opacity = dim ? '.35' : '1';
-                    p.el.style.filter = on ? 'drop-shadow(0 8px 12px rgba(0,27,68,.32))' : 'drop-shadow(0 2px 3px rgba(0,27,68,.16))';
+                    p.el.style.filter = on ? 'drop-shadow(0 8px 12px rgba(12,59,46,.32))' : 'drop-shadow(0 2px 3px rgba(12,59,46,.16))';
                 });
             },
             init() {
@@ -1835,8 +1835,8 @@ document.addEventListener('alpine:init', () => {
                 svg.append(defs);
                 for (let t = 0; t <= 4; t++) {
                     const v = step * t, yy = y(v);
-                    svg.append(svgEl('line', { x1: left, x2: W - right, y1: yy, y2: yy, stroke: 'rgba(23,102,196,.12)', 'stroke-dasharray': '4 6' }));
-                    const label = svgEl('text', { x: left - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#7d89a8' });
+                    svg.append(svgEl('line', { x1: left, x2: W - right, y1: yy, y2: yy, stroke: t ? '#edf0ed' : '#c3dbc8', 'stroke-dasharray': t ? '3 5' : '0' }));
+                    const label = svgEl('text', { x: left - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: '#66716b' });
                     label.textContent = String(v);
                     svg.append(label);
                 }
@@ -1845,7 +1845,7 @@ document.addEventListener('alpine:init', () => {
                 const every = Math.max(1, Math.ceil((n * 46) / (W - left - right)));
                 data.labels.forEach((m, i) => {
                     if ((n - 1 - i) % every) return;
-                    const label = svgEl('text', { x: x(i), y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: '#7d89a8', 'font-family': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' });
+                    const label = svgEl('text', { x: x(i), y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: '#66716b' });
                     label.textContent = trendMonth(m);
                     svg.append(label);
                 });
@@ -1860,10 +1860,10 @@ document.addEventListener('alpine:init', () => {
                     svg.append(svgEl('path', { d: line(s.values) + `L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z`, fill: `url(#${id}-${k})` }));
                 });
                 if (!data.bars) data.series.forEach((s) => {
-                    svg.append(svgEl('path', { d: line(s.values), fill: 'none', stroke: s.color, 'stroke-width': data.straight ? 2.5 : 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+                    svg.append(svgEl('path', { d: line(s.values), fill: 'none', stroke: s.color, 'stroke-width': data.straight ? 2.5 : (s.dash ? 2.5 : 3), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...(s.dash ? { 'stroke-dasharray': s.dash } : {}) }));
                     if (data.straight) s.values.forEach((v, i) => { if (v > 0) svg.append(svgEl('circle', { cx: x(i), cy: y(v), r: 3.5, fill: '#fff', stroke: s.color, 'stroke-width': 2 })); });
                 });
-                guide = svgEl('line', { y1: top, y2: H - bottom, stroke: 'rgba(0,27,68,.28)', 'stroke-dasharray': '4 4', visibility: 'hidden' });
+                guide = svgEl('line', { y1: top, y2: H - bottom, stroke: 'rgba(12,59,46,.28)', 'stroke-dasharray': '4 4', visibility: 'hidden' });
                 svg.append(guide);
                 data.series.forEach((s) => {
                     const dot = svgEl('circle', { r: 6.5, fill: s.color, stroke: '#fff', 'stroke-width': 3, visibility: 'hidden' });

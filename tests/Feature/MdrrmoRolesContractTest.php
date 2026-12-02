@@ -73,7 +73,7 @@ class MdrrmoRolesContractTest extends TestCase
 
     public function test_both_mdrrmo_roles_are_in_the_contract_with_their_staging_grants(): void
     {
-        $roles = collect(config('pilar_rbac.roles'))->keyBy('key');
+        $roles = collect(config('camalig_rbac.roles'))->keyBy('key');
         $keys = $roles->keys()->all();
         $this->assertSame(array_search('mio_staff', $keys) + 1, array_search('mdrrmo_head', $keys), 'right after MIO Staff');
         $this->assertSame(array_search('mdrrmo_head', $keys) + 1, array_search('mdrrmo_staff', $keys));
@@ -87,7 +87,7 @@ class MdrrmoRolesContractTest extends TestCase
 
         // Every grant is a submodule and action the contract declares.
         $declared = [];
-        foreach (config('pilar_rbac.permission_modules') as $module) {
+        foreach (config('camalig_rbac.permission_modules') as $module) {
             foreach ($module['submodules'] as $sub) {
                 $declared[$sub['key']] = $sub['perms'];
             }
@@ -102,13 +102,13 @@ class MdrrmoRolesContractTest extends TestCase
 
     public function test_only_the_owners_list_reads_missing_persons(): void
     {
-        $viewers = collect(config('pilar_rbac.roles'))
+        $viewers = collect(config('camalig_rbac.roles'))
             ->filter(fn ($role) => in_array('view', $role['permissions']['sakuna_missing'] ?? [], true))
             ->pluck('key')->sort()->values()->all();
 
         $this->assertSame(['info_officer', 'mdrrmo_head', 'mdrrmo_staff', 'municipal_admin', 'super_admin'], $viewers);
 
-        $roles = collect(config('pilar_rbac.roles'))->keyBy('key');
+        $roles = collect(config('camalig_rbac.roles'))->keyBy('key');
         foreach (['department_head', 'department_staff', 'front_desk'] as $key) {
             $this->assertArrayNotHasKey('sakuna_missing', $roles[$key]['permissions'], $key);
         }

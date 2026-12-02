@@ -16,7 +16,7 @@ use Tests\TestCase;
  * none of these names there, and was blocked on modelling thirteen assistance
  * programs.
  *
- * config/pilar_tulong_lifecycle.php now declares the set. This test is what
+ * config/camalig_tulong_lifecycle.php now declares the set. This test is what
  * stops the declaration, the spec and the two steppers drifting apart — a
  * config file nothing checks is a second source of truth, which is worse than
  * the single hand-typed one it replaced.
@@ -32,7 +32,7 @@ class TulongLifecycleTest extends TestCase
 
     private function all(): array
     {
-        return config('pilar_tulong_lifecycle.all', []);
+        return config('camalig_tulong_lifecycle.all', []);
     }
 
     /** @return string[] the quoted entries of a `name: [ ... ]` JS array in a Blade file */
@@ -70,7 +70,7 @@ class TulongLifecycleTest extends TestCase
         $this->assertCount(
             11,
             $this->all(),
-            'pilar_tulong_lifecycle.all should hold the eleven case statuses of '
+            'camalig_tulong_lifecycle.all should hold the eleven case statuses of '
             .'PROCESS_TAB_FLOW.txt PART 2.'
         );
     }
@@ -78,9 +78,9 @@ class TulongLifecycleTest extends TestCase
     public function test_all_is_exactly_the_union_of_its_parts(): void
     {
         $union = array_values(array_unique(array_merge(
-            config('pilar_tulong_lifecycle.main_sequence', []),
-            config('pilar_tulong_lifecycle.side_states', []),
-            config('pilar_tulong_lifecycle.terminal', []),
+            config('camalig_tulong_lifecycle.main_sequence', []),
+            config('camalig_tulong_lifecycle.side_states', []),
+            config('camalig_tulong_lifecycle.terminal', []),
         )));
 
         sort($union);
@@ -103,7 +103,7 @@ class TulongLifecycleTest extends TestCase
         $expected = array_values(array_diff($this->all(), self::LIFECYCLE));
         sort($expected);
 
-        $declared = config('pilar_tulong_lifecycle.tulong_only', []);
+        $declared = config('camalig_tulong_lifecycle.tulong_only', []);
         sort($declared);
 
         $this->assertSame($expected, $declared,
@@ -140,7 +140,7 @@ class TulongLifecycleTest extends TestCase
     {
         $all = $this->all();
 
-        foreach (config('pilar_tulong_lifecycle.transitions', []) as $from => $targets) {
+        foreach (config('camalig_tulong_lifecycle.transitions', []) as $from => $targets) {
             $this->assertContains($from, $all, "Transition source '{$from}' is not a declared Tulong status.");
 
             foreach ($targets as $to) {
@@ -149,8 +149,8 @@ class TulongLifecycleTest extends TestCase
         }
 
         // Terminal states are terminal: none of them may have outbound moves.
-        foreach (config('pilar_tulong_lifecycle.terminal', []) as $terminal) {
-            $this->assertArrayNotHasKey($terminal, config('pilar_tulong_lifecycle.transitions', []),
+        foreach (config('camalig_tulong_lifecycle.terminal', []) as $terminal) {
+            $this->assertArrayNotHasKey($terminal, config('camalig_tulong_lifecycle.transitions', []),
                 "'{$terminal}' is declared terminal but has outbound transitions."
             );
         }
@@ -161,7 +161,7 @@ class TulongLifecycleTest extends TestCase
         // A declared status that no transition can reach is either a dead value
         // or a missing edge; both are things a backend modelling this machine
         // would implement wrongly and never see fail.
-        $transitions = config('pilar_tulong_lifecycle.transitions', []);
+        $transitions = config('camalig_tulong_lifecycle.transitions', []);
         $seen = ['Submitted' => true];
         $queue = ['Submitted'];
 
@@ -237,7 +237,7 @@ class TulongLifecycleTest extends TestCase
      */
     public function test_the_reason_and_evidence_rules_are_declared(): void
     {
-        $reasons = config('pilar_tulong_lifecycle.requires_reason');
+        $reasons = config('camalig_tulong_lifecycle.requires_reason');
 
         foreach (['Rejected', 'Cancelled', 'Returned for Reassessment'] as $state) {
             $this->assertContains($state, $reasons, sprintf(
@@ -249,7 +249,7 @@ class TulongLifecycleTest extends TestCase
 
         $this->assertSame(
             ['Ready for Release' => 'Completed'],
-            config('pilar_tulong_lifecycle.blocked_until_release_evidence'),
+            config('camalig_tulong_lifecycle.blocked_until_release_evidence'),
             'Confirm Release must stay blocked until proof of release is captured.'
         );
     }

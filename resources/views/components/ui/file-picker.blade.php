@@ -4,7 +4,7 @@
     $gridCols = ['2' => 'grid-cols-2', '3' => 'grid-cols-3', '4' => 'grid-cols-4'][(string) $columns] ?? 'grid-cols-3';
 @endphp
 
-<div x-data="{ pickerQuery: '' }" class="surface-glass rounded-[26px] overflow-hidden">
+<div x-data="{ pickerQuery: '' }" class="surface-glass rounded-[14px] overflow-hidden">
     @if($search)
         <div class="relative border-b border-brand-600/10 p-2.5">
             <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none"></i>

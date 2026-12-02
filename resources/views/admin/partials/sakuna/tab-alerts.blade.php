@@ -256,7 +256,7 @@
         aria-labelledby="alert-detail-title"
         @keydown.escape.window="showAlertDetail = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl my-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>
@@ -318,7 +318,7 @@
         aria-modal="true"
         aria-labelledby="cancel-alert-title"
         @keydown.escape.window="showCancelAlert = false">
-    <div class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+    <div class="bg-white rounded-[14px] shadow-float w-full max-w-md p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-11 h-11 rounded-2xl bg-rose-100 flex items-center justify-center flex-shrink-0"><i data-lucide="octagon-x" class="w-5 h-5 text-rose-600"></i></div>
             <div>
@@ -354,7 +354,7 @@
         aria-modal="true"
         aria-labelledby="publish-alert-title"
         @keydown.escape.window="if (showPublishConfirm && !publishSaving) showPublishConfirm = false">
-    <div class="bg-white rounded-[28px] shadow-float w-full max-w-lg max-h-[calc(90vh/var(--ui-zoom))] overflow-y-auto p-6">
+    <div class="bg-white rounded-[14px] shadow-float w-full max-w-lg max-h-[calc(90vh/var(--ui-zoom))] overflow-y-auto p-6">
         <div class="flex items-center gap-3 mb-4">
             <div class="w-11 h-11 rounded-2xl bg-brand-50 flex items-center justify-center flex-shrink-0"><i data-lucide="send" class="w-5 h-5 text-brand-600"></i></div>
             <div class="min-w-0">
@@ -407,7 +407,7 @@
         aria-labelledby="alert-form-title"
         @keydown.escape.window="if (!showCreateAlert) return; if (alertDiscardAsk) alertDiscardAsk = false; else closeAlertForm()">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-2xl my-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-2xl my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>

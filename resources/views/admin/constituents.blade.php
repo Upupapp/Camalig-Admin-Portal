@@ -1,8 +1,8 @@
 @php
     // All four Constituents tabs now load from the real API in loadRegistry()
-    // below -- nothing in this file reads config('pilar_constituents')
+    // below -- nothing in this file reads config('camalig_constituents')
     // any more.
-    $barangayOptions = config('pilar.barangays');
+    $barangayOptions = config('camalig.barangays');
     $tab  = $tab  ?? 'registry';
     $view = $view ?? 'individuals';
 @endphp
@@ -1059,7 +1059,7 @@
         <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
             <div>
                 <h2 class="text-lg font-bold text-ink">Constituent Registry</h2>
-                <p class="text-xs text-ink-muted mt-0.5">Municipality of Pilar · 49 barangays · <span x-text="isMunicipalScope?'Municipality-wide view':'Brgy. '+$store.session.account?.scope+' view'"></span></p>
+                <p class="text-xs text-ink-muted mt-0.5">Municipality of Camalig · 50 barangays · <span x-text="isMunicipalScope?'Municipality-wide view':'Brgy. '+$store.session.account?.scope+' view'"></span></p>
             </div>
             <div class="flex items-center gap-2 relative" x-show="can('const_resident','create') || can('const_family','create') || can('const_household','create')">
                 <button @click="showAddMenu=!showAddMenu" @click.outside="showAddMenu=false"
@@ -1111,17 +1111,17 @@
         <div class="flex flex-wrap items-center gap-1.5 surface-pressed-sm rounded-2xl p-1 w-fit max-w-full mb-5">
             <button @click="tab='registry';clearFilters()"
                     class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap"
-                    :class="tab==='registry'     ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'">
+                    :class="tab==='registry'     ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'">
                 <i data-lucide="users" class="w-3.5 h-3.5"></i>Registry
             </button>
             <button @click="tab='profiling';clearFilters()"
                     class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap"
-                    :class="tab==='profiling'    ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'">
+                    :class="tab==='profiling'    ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'">
                 <i data-lucide="user-round-search" class="w-3.5 h-3.5"></i>Profiling Coverage
             </button>
             <button @click="tab='data-quality';clearFilters()"
                     class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 relative whitespace-nowrap"
-                    :class="tab==='data-quality' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'">
+                    :class="tab==='data-quality' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'">
                 <i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i>Data Quality
                 {{-- The same colours on the active tab: it is white now, and white
                      text on it hid the count (live test 2026-10-13). --}}
@@ -1130,13 +1130,13 @@
             <button x-show="can('const_resident','view')" @click="tab='occupations';clearFilters()"
                     x-on:livelihood-review-count.window="lvReviewCount = $event.detail"
                     class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 relative whitespace-nowrap"
-                    :class="tab==='occupations' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'">
+                    :class="tab==='occupations' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'">
                 <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>Occupations
                 <span x-show="lvReviewCount > 0" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700" x-text="lvReviewCount"></span>
             </button>
             <button @click="tab='citizen-verification';clearFilters()"
                     class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 relative whitespace-nowrap"
-                    :class="tab==='citizen-verification' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'">
+                    :class="tab==='citizen-verification' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'">
                 <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>To Verify
                 <span
                     :title="verificationQueueBreakdown"
@@ -1164,7 +1164,7 @@
         {{-- ── Registry tab ────────────────────────────────────────── --}}
         <div x-show="tab === 'registry'">
             {{-- Unified toolbar: view switcher on top, search/filters/actions below --}}
-            <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+            <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
                 <div class="flex flex-wrap items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit max-w-full">
                     <button @click="view='individuals';clearFilters()"
                             class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap"

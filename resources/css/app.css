@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lora:ital,wght@0,500..700;1,500..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=Lora:ital,wght@0,500..700;1,500..700&display=swap');
 @import 'tailwindcss';
 @import './sakuna-ui.css';
 
@@ -16,12 +16,12 @@
   universal status colours (badge.blade.php) are unchanged.
 */
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
     --font-display: 'Lora', ui-serif, Georgia, serif;
 
     /*
       Typography scale — hierarchy discipline ported from the same reference
-      audit as the motion tokens (sizes/weights/line-heights only; Pilar
+      audit as the motion tokens (sizes/weights/line-heights only; Camalig
       keeps its own Inter/Lora font identity, nothing here changes that).
       Consumed via the .type-* classes in @layer components below, since
       Tailwind's own `text-*` namespace is already claimed for color+size.
@@ -68,75 +68,78 @@
     --size-icon-lg: 36px;
     --size-icon-hero: 56px;
 
-    /* The Pilar seal, sampled from the seal itself: navy ring, sea blue,
-       sky, rice gold, palm green and the red of the lower band. navy-*,
-       brand-* and gold-* below are scales built on these. */
-    --color-seal-navy: #002967;
-    --color-seal-sea: #1766c4;
-    --color-seal-sky: #bde0fc;
-    --color-seal-gold: #f9b233;
-    --color-seal-green: #2e8b3a;
-    --color-seal-red: #d90102;
+    /* Camalig green (redesign, December 2026): one green accent used in
+       tints on white cards over a light grey page. navy-* is the deep green
+       of headings and the darkest fills, brand-* the accent scale, gold-*
+       the seal's yellow for badges and the ochre for warm accents. The
+       seal-* names stay so older references keep resolving. */
+    --color-seal-navy: #0c3b2e;
+    --color-seal-sea: #2f6a4f;
+    --color-seal-sky: #e3efe6;
+    --color-seal-gold: #ffba00;
+    --color-seal-green: #6d9773;
+    --color-seal-red: #b46617;
 
-    --color-navy-950: #00122e;
-    --color-navy-900: #001b44;
-    --color-navy-800: #002456;
-    --color-navy-700: #002967;
-    --color-navy-600: #12397a;
+    --color-navy-950: #061f18;
+    --color-navy-900: #0c3b2e;
+    --color-navy-800: #103f31;
+    --color-navy-700: #164a39;
+    --color-navy-600: #1f5240;
 
-    --color-brand-50: #eef6ff;
-    --color-brand-100: #d9ecfe;
-    --color-brand-200: #bde0fc;
-    --color-brand-300: #8cc5f8;
-    --color-brand-400: #55a3f0;
-    --color-brand-500: #2a82e0;
-    --color-brand-600: #1766c4;
-    --color-brand-700: #13509d;
-    --color-brand-800: #12437f;
-    --color-brand-900: #0f3766;
+    --color-brand-50: #f3f8f4;
+    --color-brand-100: #e3efe6;
+    --color-brand-200: #c9dfcf;
+    --color-brand-300: #a5c9ae;
+    --color-brand-400: #6d9773;
+    --color-brand-500: #3f8060;
+    --color-brand-600: #2f6a4f;
+    --color-brand-700: #245a42;
+    --color-brand-800: #1c4a36;
+    --color-brand-900: #0c3b2e;
 
-    /* §1.1 The seal yellow. Every gold-* use (button and stat-card gold,
-       page-intro gold, blobs) picks it up. */
-    --color-gold-50: #fff8eb;
-    --color-gold-100: #feecc7;   /* light tile background */
-    --color-gold-200: #fdd98e;
-    --color-gold-300: #fcc55a;   /* clay gradient start */
-    --color-gold-400: #f9b233;   /* seal yellow: dots, text on navy */
-    --color-gold-500: #f29d12;   /* clay gradient end */
-    --color-gold-600: #d9860a;   /* lines, strokes */
-    --color-gold-700: #7a4a00;   /* text and icons on gold-100 */
+    /* The seal's yellow and Camalig's ochre. */
+    --color-gold-50: #fff9e6;
+    --color-gold-100: #fff1cc;   /* light tile background */
+    --color-gold-200: #ffe199;
+    --color-gold-300: #ffd04d;
+    --color-gold-400: #ffba00;   /* badges, dots */
+    --color-gold-500: #e0a100;
+    --color-gold-600: #b46617;   /* ochre: lines, the Tulong series */
+    --color-gold-700: #8a4a12;   /* text and icons on gold-100 */
 
-    /* §1.2 Surfaces and ink. Text contrast floor (4.5:1): body #3A4664,
-       muted #5F6B8A; faint #7D89A8 only for 12px+ non-essential meta. */
-    --color-canvas: #e8f1fc;     /* page background */
-    --color-well: #e2ecf9;       /* pressed surfaces */
-    --color-track: #dae6f5;      /* progress and meter tracks */
-    --color-ink: #001b44;        /* headings (= navy-900) */
-    --color-ink-body: #3a4664;
-    --color-ink-muted: #545f7d; /* 5.2:1 on the page surfaces (WCAG AA), was #5f6b8a at 4.35:1 (2026-10-17) */
-    --color-ink-faint: #7d89a8;
-    --color-sidebar-text: #c3cfea;
-    --color-sidebar-muted: #a9b8dd;
-    --color-sidebar-label: #8e9dc4;
+    /* Surfaces and ink: white cards on #f3f5f3, deep green headings. */
+    --color-canvas: #f3f5f3;     /* page background */
+    --color-well: #f3f8f4;       /* pressed surfaces, wells, tiles */
+    --color-track: #e3efe6;      /* progress and meter tracks */
+    --color-ink: #0c3b2e;        /* headings */
+    --color-ink-body: #3f4a44;
+    --color-ink-muted: #5f6a64;  /* 5.6:1 on white, 4.8:1 on brand-100 (WCAG AA) */
+    --color-ink-faint: #636d67;  /* 5.4:1 on white, 4.6:1 on brand-100 */
+    --color-line: #edf0ed;       /* hairlines and dividers */
+    --color-sidebar-text: #3f4a44;
+    --color-sidebar-muted: #66716b;
+    --color-sidebar-label: #66716b;
 
-    /* §1.3 Shadows. Glass for containers, pressed for wells, clay for
-       anything pressable, float for modals/dropdowns/toasts. */
-    --shadow-glass: 0 1px 2px rgb(0 27 68 / .04), 0 4px 14px rgb(23 102 196 / .06);
-    --shadow-glass-hover: 0 2px 4px rgb(0 27 68 / .05), 0 10px 24px rgb(23 102 196 / .09);
-    --shadow-glass-sm: 0 1px 2px rgb(0 27 68 / .04), 0 3px 10px rgb(23 102 196 / .06);
-    --shadow-pressed: inset 0 1px 2px rgb(23 102 196 / .06);
-    --shadow-pressed-sm: inset 0 1px 1px rgb(23 102 196 / .05);
-    --shadow-pressed-dark: inset 0 1px 2px rgb(0 27 68 / .25);
-    --shadow-clay-blue: 0 1px 3px rgb(23 102 196 / .18);
-    --shadow-clay-gold: 0 1px 3px rgb(185 110 0 / .16);
-    --shadow-clay-light: 0 1px 2px rgb(23 102 196 / .08);
-    --shadow-clay-navy: 0 1px 3px rgb(0 27 68 / .18);
-    --shadow-clay-rose: 0 1px 3px rgb(225 29 72 / .18);
-    --shadow-float: 0 12px 32px rgb(0 27 68 / .16);
-    /* The old names stay, pointing at the new look, so pages not yet swept
-       keep working. */
-    --shadow-card: var(--shadow-glass-sm);
-    --shadow-card-hover: var(--shadow-glass);
+    /* Corners: 14px cards, 12px controls and tiles. */
+    --radius-2xl: 12px;
+    --radius-3xl: 14px;
+
+    /* Shadows: flat white cards (no glass); a soft float for menus,
+       dropdowns, toasts and windows only. */
+    --shadow-glass: none;
+    --shadow-glass-hover: 0 6px 18px rgb(12 59 46 / .08);
+    --shadow-glass-sm: none;
+    --shadow-pressed: none;
+    --shadow-pressed-sm: none;
+    --shadow-pressed-dark: inset 0 1px 2px rgb(6 31 24 / .25);
+    --shadow-clay-blue: none;
+    --shadow-clay-gold: none;
+    --shadow-clay-light: none;
+    --shadow-clay-navy: none;
+    --shadow-clay-rose: none;
+    --shadow-float: 0 16px 40px rgb(12 59 46 / .14);
+    --shadow-card: none;
+    --shadow-card-hover: var(--shadow-glass-hover);
 
     /*
       Motion tokens — interaction-quality reference ported from an external
@@ -347,9 +350,9 @@
        v4 a class in this layer takes no variant prefix (no hover:surface-*):
        write the hover state with plain utilities. */
     /* .card-skeleton is a glass card too (§3.10). */
-    .surface-glass, .card-skeleton { background: rgb(255 255 255 / .58); backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgb(255 255 255 / .85); box-shadow: var(--shadow-glass); }
+    .surface-glass, .card-skeleton { background: #ffffff; border: 0; box-shadow: none; }
     /* .glass-panel, the older glass panel, is this surface now. */
-    .surface-glass-sm, .glass-panel { background: rgb(255 255 255 / .60); backdrop-filter: blur(16px); border: 1px solid rgb(255 255 255 / .90); box-shadow: var(--shadow-glass-sm); }
+    .surface-glass-sm, .glass-panel { background: #ffffff; border: 0; box-shadow: none; }
     .surface-pressed { background: var(--color-well); box-shadow: var(--shadow-pressed); }
     .surface-pressed-sm { background: var(--color-well); box-shadow: var(--shadow-pressed-sm); }
     .clay-blue { background: var(--color-brand-600); color: #fff; box-shadow: var(--shadow-clay-blue); }
@@ -363,54 +366,54 @@
        and the glass cards and wells inside blended into it (owner, 2026-10-08:
        "the colors look off"). Inside a window, glass is plain white and the
        pressed well a lighter one. */
-    .modal-panel { background: #f5f7fc; }
+    .modal-panel { background: #f3f5f3; }
     .modal-panel .surface-glass, .modal-panel .surface-glass-sm, .modal-panel .glass-panel {
         background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
-        border-color: rgb(23 102 196 / .08);
-        box-shadow: 0 1px 2px rgb(0 27 68 / .04), 0 6px 16px rgb(23 102 196 / .06);
+        border-color: transparent;
+        box-shadow: none;
     }
     .modal-panel .surface-pressed, .modal-panel .surface-pressed-sm {
-        background: #edf1fa;
-        box-shadow: inset 0 1px 2px rgb(23 102 196 / .06);
+        background: #f3f8f4;
+        box-shadow: none;
     }
     /* A choice in a list (a document, a programme, a category): white, one
        clear blue selected state, the icon turning solid blue with a check. */
     .choice-card {
         position: relative; display: flex; align-items: center; gap: .875rem; width: 100%;
-        text-align: left; cursor: pointer; background: #fff; border: 1px solid rgb(23 102 196 / .10);
-        border-radius: 18px; padding: .875rem 1rem;
-        box-shadow: 0 1px 2px rgb(0 27 68 / .04), 0 4px 12px rgb(23 102 196 / .05);
+        text-align: left; cursor: pointer; background: #fff; border: 1px solid #dfe6e1;
+        border-radius: 12px; padding: .875rem 1rem;
+        box-shadow: none;
         transition: border-color .18s, box-shadow .18s, transform .18s, background-color .18s;
     }
-    .choice-card:hover { border-color: rgb(47 98 245 / .45); box-shadow: 0 2px 4px rgb(0 27 68 / .05), 0 6px 16px rgb(23 102 196 / .07); transform: translateY(-1px); }
+    .choice-card:hover { border-color: #b9d3c1; background: #f3f8f4; }
     .choice-card:focus-visible, .choice-card:has(input:focus-visible) { outline: none; box-shadow: 0 0 0 4px var(--color-brand-100); }
-    .choice-card.is-selected { border-color: var(--color-brand-500); background: #f3f7ff; box-shadow: 0 0 0 3px rgb(47 98 245 / .14); transform: none; }
-    .choice-icon { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; background: var(--color-brand-50); color: var(--color-brand-600); transition: background .18s, color .18s, box-shadow .18s; }
+    .choice-card.is-selected { border-color: var(--color-brand-600); background: #f3f8f4; box-shadow: 0 0 0 3px rgb(47 106 79 / .14); transform: none; }
+    .choice-icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; background: var(--color-brand-50); color: var(--color-brand-600); transition: background .18s, color .18s, box-shadow .18s; }
     .choice-card.is-selected .choice-icon { background: var(--color-brand-600); color: #fff; box-shadow: var(--shadow-clay-blue); }
     /* The sidebar (redesign 2026-12): light frosted glass like the cards, ink text. */
-    .sidebar-glass { background: rgb(255 255 255 / .74); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 1px 2px rgb(0 27 68 / .04), 0 4px 14px rgb(23 102 196 / .06); }
+    .sidebar-glass { background: #ffffff; border: 0; box-shadow: none; }
     .sidebar-well { background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .06); box-shadow: inset 0 1px 2px rgb(0 0 0 / .18); }
     /* The page canvas (redesign 2026-12): a plain light blue-white; the layered
        curves on it are <x-ui.canvas-sheets>, not a background image, so they can
        sit behind the frosted cards and show through them softly. */
-    .canvas-washed { background: #edf3fb; }
+    .canvas-washed { background: #f3f5f3; }
     /* The greeting banner (design handoff README "Greeting banner"): a deep blue
        sweep with a top sheen, a blue glow at the top and the seal's yellow glow
        at the bottom right. Its children sit above the two glows. */
-    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 32px; color: #fff; border: 1px solid rgb(255 255 255 / .18); background-color: var(--color-navy-900); background-image: var(--photo-hero-layers); background-size: cover; background-position: center 58%; background-blend-mode: normal, color, normal; box-shadow: 0 10px 28px rgb(24 54 168 / .22); }
+    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 14px; color: var(--color-ink); background: #ffffff; }
     .hero-banner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: none; pointer-events: none; }
-    .hero-banner::after { content: ''; position: absolute; right: -90px; bottom: -170px; width: 360px; height: 360px; z-index: -1; border-radius: 9999px; background: radial-gradient(circle, rgb(249 178 51 / .16), transparent 68%); pointer-events: none; }
-    /* Pilar town photo (the church and Mayon), toned to the seal blues:
+    .hero-banner::after { content: none; }
+    /* Camalig town photo (the church and Mayon), toned to the seal blues:
        a navy fade from the left keeps white text readable, a "color" layer
        turns the sunset blue while keeping the photo's detail. Used by the
        dashboard banner and the dark headers of windows and panels. */
     .photo-hero { position: relative; overflow: hidden; color: #fff; background-color: var(--color-navy-900); background-image: var(--photo-hero-layers); background-size: cover; background-position: center 58%; background-blend-mode: normal, color, normal; }
     /* No blur support, or the person prefers less transparency: solid. */
     @supports not (backdrop-filter: blur(1px)) {
-        .surface-glass, .surface-glass-sm, .glass-panel, .card-skeleton { background: #f3f6fc; }
+        .surface-glass, .surface-glass-sm, .glass-panel, .card-skeleton { background: #ffffff; }
     }
     @media (prefers-reduced-transparency: reduce) {
-        .surface-glass, .surface-glass-sm, .glass-panel, .card-skeleton, .sidebar-glass { backdrop-filter: none; background: #f3f6fc; }
+        .surface-glass, .surface-glass-sm, .glass-panel, .card-skeleton, .sidebar-glass { backdrop-filter: none; background: #ffffff; }
         .sidebar-glass { background: #ffffff; }
     }
     .btn-shine {
@@ -453,9 +456,9 @@
     .slab-diag::before { background: radial-gradient(140px 80px at 10% 0%, rgb(255 255 255 / .05), transparent 70%); }
 
     /* tones — all text is white; every sub colour passes 4.5:1 on the solid part of the gradient (lifted 2026-11-04) */
-    .slab-brand  { --slab-1:#2a82e0; --slab-2:#7C9FFF; --slab-text:#fff;    --slab-sub:#FDFEFF; --slab-shadow: rgb(23 102 196 / .30); }
+    .slab-brand  { --slab-1:#2a82e0; --slab-2:#7C9FFF; --slab-text:#fff;    --slab-sub:#FDFEFF; --slab-shadow: rgb(47 106 79 / .30); }
     .slab-sky    { --slab-1:#1565D0; --slab-2:#7CC4FF; --slab-text:#fff;    --slab-sub:#F2F8FF; --slab-shadow: rgb(21 101 208 / .30); }
-    .slab-deep   { --slab-1:#13509d; --slab-2:#5B7FE6; --slab-text:#fff;    --slab-sub:#D6DEFA; --slab-shadow: rgb(24 54 168 / .32); }
+    .slab-deep   { --slab-1:#245a42; --slab-2:#5B7FE6; --slab-text:#fff;    --slab-sub:#D6DEFA; --slab-shadow: rgb(12 59 46 / .32); }
     .slab-navy   { --slab-1:#142B66; --slab-2:#3F63C0; --slab-text:#fff;    --slab-sub:#BFCBEB; --slab-shadow: rgb(20 43 102 / .35); }
     .slab-violet { --slab-1:#5B4FE0; --slab-2:#A39CF4; --slab-text:#fff;    --slab-sub:#F0EEFF; --slab-shadow: rgb(91 79 224 / .30); }
     .slab-teal   { --slab-1:#0A6F8F; --slab-2:#4FBAD6; --slab-text:#fff;    --slab-sub:#E2F6FB; --slab-shadow: rgb(10 111 143 / .30); }
@@ -468,20 +471,21 @@
        --k-main: icon and dot; --k-tint: the wash; --k-ink: the label. Every
        --k-ink passes 4.5:1 on its own --k-tint. */
     .kpi-e {
-      background: linear-gradient(160deg, #ffffff -40%, var(--k-tint) 100%);
-      border: 1px solid color-mix(in srgb, var(--k-main) 18%, transparent);
-      box-shadow: 0 1px 2px rgb(0 27 68 / .04);
+        background: #ffffff;
+        border: 0;
+        box-shadow: none;
     }
-    .kpi-e:hover { box-shadow: 0 2px 4px rgb(0 27 68 / .05), 0 8px 20px -8px color-mix(in srgb, var(--k-main) 35%, transparent); }
-    .kpi-brand  { --k-main:#1766c4; --k-tint:#dbeafe; --k-ink:#0f4c93; }
-    .kpi-sky    { --k-main:#0369a1; --k-tint:#e0f2fe; --k-ink:#075985; }
-    .kpi-deep   { --k-main:#4338ca; --k-tint:#e0e7ff; --k-ink:#3730a3; }
-    .kpi-navy   { --k-main:#1b3478; --k-tint:#e1e7f3; --k-ink:#142b66; }
-    .kpi-violet { --k-main:#6d28d9; --k-tint:#ede9fe; --k-ink:#5b21b6; }
-    .kpi-teal   { --k-main:#0f766e; --k-tint:#ccfbf1; --k-ink:#115e59; }
-    .kpi-gold   { --k-main:#a16207; --k-tint:#fef3c7; --k-ink:#854d0e; }
-    .kpi-amber  { --k-main:#c2410c; --k-tint:#ffedd5; --k-ink:#9a3412; }
-    .kpi-rose   { --k-main:#be123c; --k-tint:#ffe4e6; --k-ink:#9f1239; }
+    .kpi-e:hover { box-shadow: var(--shadow-glass-hover); }
+    .kpi-e.kpi-hl { background: var(--color-brand-100); }
+    .kpi-brand  { --k-main:#2f6a4f; --k-tint:#e3efe6; --k-ink:#0c3b2e; }
+    .kpi-sky    { --k-main:#0a6f8f; --k-tint:#ddf1f6; --k-ink:#0c3b2e; }
+    .kpi-deep   { --k-main:#4f46e5; --k-tint:#eceafe; --k-ink:#0c3b2e; }
+    .kpi-navy   { --k-main:#0c3b2e; --k-tint:#e3efe6; --k-ink:#0c3b2e; }
+    .kpi-violet { --k-main:#7c3aed; --k-tint:#f0ebfe; --k-ink:#0c3b2e; }
+    .kpi-teal   { --k-main:#0f766e; --k-tint:#dcf5f1; --k-ink:#0c3b2e; }
+    .kpi-gold   { --k-main:#b46617; --k-tint:#fff1cc; --k-ink:#0c3b2e; }
+    .kpi-amber  { --k-main:#c2410c; --k-tint:#ffedd5; --k-ink:#0c3b2e; }
+    .kpi-rose   { --k-main:#be123c; --k-tint:#ffe4e6; --k-ink:#0c3b2e; }
     @media (prefers-reduced-motion: reduce) { .kpi-e { transition: none; } }
 
     /* frosted-glass materials for the objects */
@@ -765,7 +769,7 @@ body.dp-printing *:has(#dp-print-area) > *:not(:has(#dp-print-area)):not(#dp-pri
     font-size: 10pt;
     line-height: 1.35;
     border-radius: 6px;
-    box-shadow: 0 1px 3px rgb(0 27 68 / 0.12), 0 8px 24px rgb(0 27 68 / 0.08);
+    box-shadow: 0 1px 3px rgb(12 59 46 / 0.12), 0 8px 24px rgb(12 59 46 / 0.08);
     page: rep-portrait;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
@@ -1192,7 +1196,7 @@ body.dp-printing #dp-print-area:has(.rep-paper) {
     font-family: Georgia, 'Times New Roman', serif;
     overflow: hidden;
     border-radius: 4px;
-    box-shadow: 0 1px 3px rgb(0 27 68 / 0.12), 0 8px 24px rgb(0 27 68 / 0.08);
+    box-shadow: 0 1px 3px rgb(12 59 46 / 0.12), 0 8px 24px rgb(12 59 46 / 0.08);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
 }
@@ -1469,12 +1473,12 @@ body.dp-printing .doc-field-input {
 }
 
 /* Document Templates (document-editor-template-sidebar.blade.php /
-   applyTemplate() in document-requests.blade.php). Calongay's official
+   applyTemplate() in document-requests.blade.php). Ilawod's official
    letterhead is a real full-page composition (dark/bright blue corner
    geometry, a diagonal grid-line accent, mirrored top-right/bottom-left) —
    traced from the actual reference document and rendered as a plain <img>
    (document-template-artwork.blade.php), not recreated as CSS shapes here.
-   Mercedes has no real full-page reference available yet, so it deliberately
+   Pariaan has no real full-page reference available yet, so it deliberately
    stays plain paper rather than shipping another fabricated approximation.
    (.doc-paper's own print-color-adjust, set further up in this file,
    exists only for the one thing here that's still a genuine CSS
@@ -1935,7 +1939,7 @@ select:not([multiple]):not([size]):not(.appearance-none):not(.doc-toolbar-select
     max-width: 940px;
     min-height: 0;
     border-radius: 6px;
-    box-shadow: 0 1px 3px rgb(0 27 68 / .12), 0 0 0 1px rgb(0 27 68 / .05);
+    box-shadow: 0 1px 3px rgb(12 59 46 / .12), 0 0 0 1px rgb(12 59 46 / .05);
 }
 .faced-sheet .faced-h {
     margin-top: 14px;
@@ -2002,19 +2006,17 @@ body.dp-printing .doc-paper.faced-sheet {
     margin: 0;
 }
 
-/* Pilar seal stripe: the seal's bands in order (sky, sea, palm, rice, red). */
+/* Was the seal's multicolour stripe; now a plain hairline (owner, Dec 2026). */
 .seal-stripe {
-    background: linear-gradient(90deg,
-        var(--color-seal-sky) 0 18%, var(--color-seal-sea) 18% 40%,
-        var(--color-seal-green) 40% 62%, var(--color-seal-gold) 62% 82%,
-        var(--color-seal-red) 82% 100%);
+    background: var(--color-line);
+    height: 1px !important;
 }
 
 :root {
     --photo-hero-layers:
-        linear-gradient(100deg, rgb(0 18 46 / .92) 0%, rgb(0 27 68 / .80) 34%, rgb(0 41 103 / .48) 68%, rgb(23 102 196 / .22) 100%),
-        linear-gradient(rgb(23 102 196), rgb(0 41 103)),
-        url('/images/pilar/pilar-town-mayon.jpg');
+        linear-gradient(100deg, rgb(6 31 24 / .92) 0%, rgb(12 59 46 / .80) 34%, rgb(22 74 57 / .48) 68%, rgb(47 106 79 / .22) 100%),
+        linear-gradient(rgb(47 106 79), rgb(12 59 46)),
+        url('/images/camalig/camalig-mayon-lake.jpg');
 }
 
 /* The option list of every <select> (resources/js/select-menu.js). */
@@ -2024,7 +2026,7 @@ body.dp-printing .doc-paper.faced-sheet {
     background: rgb(255 255 255 / .97);
     backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid rgb(255 255 255 / .9);
-    box-shadow: 0 18px 44px rgb(0 27 68 / .18), 0 2px 6px rgb(0 27 68 / .06), 0 0 0 1px rgb(23 102 196 / .08);
+    box-shadow: 0 18px 44px rgb(12 59 46 / .18), 0 2px 6px rgb(12 59 46 / .06), 0 0 0 1px rgb(47 106 79 / .08);
     opacity: 0; transform: translateY(-4px) scale(.985); transform-origin: top center;
     transition: opacity 140ms var(--ease-enter), transform 180ms var(--ease-emphasized);
     scrollbar-width: thin; scrollbar-color: var(--color-track) transparent;
@@ -2058,12 +2060,12 @@ body.dp-printing .doc-paper.faced-sheet {
     background: var(--color-well); color: var(--color-ink-muted);
 }
 .pselect-option.is-active .pselect-count,
-.pselect-option[aria-selected="true"] .pselect-count { background: #fff; color: var(--color-brand-700); box-shadow: 0 0 0 1px rgb(23 102 196 / .12); }
+.pselect-option[aria-selected="true"] .pselect-count { background: #fff; color: var(--color-brand-700); box-shadow: 0 0 0 1px rgb(47 106 79 / .12); }
 /* Counts sit flush right; the check shows only on a chosen row without a count. */
 .pselect-check { display: none; width: 16px; height: 16px; flex-shrink: 0; color: var(--color-brand-600); }
 .pselect-option[aria-selected="true"]:not(.has-count) .pselect-check { display: block; }
 /* The box itself while its list is open: a soft ring, the chevron turned. */
-select[aria-expanded="true"] { box-shadow: 0 0 0 3px rgb(23 102 196 / .16), 0 1px 2px rgb(0 27 68 / .06) !important; }
+select[aria-expanded="true"] { box-shadow: 0 0 0 3px rgb(47 106 79 / .16), 0 1px 2px rgb(12 59 46 / .06) !important; }
 select ~ .lucide-chevron-down, select ~ span svg { transition: rotate 180ms var(--ease-standard); }
 select[aria-expanded="true"] ~ .lucide-chevron-down, select[aria-expanded="true"] ~ span svg { rotate: 180deg; }
 @media (prefers-reduced-motion: reduce) { .pselect-panel, .pselect-panel.is-above { transition: none; transform: none; } }
@@ -2074,44 +2076,124 @@ select[aria-expanded="true"] ~ .lucide-chevron-down, select[aria-expanded="true"
 
 
 /*
-  The loading screen before the sign-in (redesign 2026-12, <x-ui.splash>).
-  .splash also fades itself out after 4 s with CSS alone (the script keeps it 3 s), so the page is
+  The loading screen before the sign-in (Camalig design, Dec 2026,
+  <x-ui.splash>): Mayon across Sumlang Lake, the portal's name over a light
+  scrim at the top and a white loading line at the bottom. .splash also fades
+  itself out after 4 s with CSS alone (the script keeps it 3 s), so the page is
   never left covered if the script does not run.
 */
-@keyframes splash-seal-in { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
-@keyframes splash-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes splash-ripple { 0% { opacity: 0; transform: scale(.9); } 15% { opacity: .5; } 100% { opacity: 0; transform: scale(1.75); } }
-@keyframes splash-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+@keyframes splash-run { 0% { transform: translateX(-100%); } 100% { transform: translateX(330%); } }
 @keyframes splash-away { to { opacity: 0; visibility: hidden; } }
 .splash { animation: splash-away .4s ease-in 4s forwards; }
 .splash-seen .splash { display: none; }
-.splash-seal { animation: splash-seal-in .7s cubic-bezier(.2,.7,.2,1) both; }
-.splash-rise { animation: splash-rise .6s ease-out both; }
-.splash-ripple { fill: none; stroke: #1766c4; stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: splash-ripple 3.6s ease-out infinite both; }
-.splash-bar { animation: splash-slide 1.5s cubic-bezier(.45,0,.25,1) infinite; }
+.splash-run { animation: splash-run 1.6s cubic-bezier(.45,0,.3,1) infinite; }
 @media (prefers-reduced-motion: reduce) {
-    .splash-seal, .splash-rise, .splash-ripple, .splash-bar { animation: none; }
-    .splash-ripple { opacity: .15; }
+    .splash-run { animation: none; transform: none; width: 100% !important; }
 }
 
 /*
-  The sign-in form (redesign 2026-12): white fields with a thin border, a blue
-  focus ring and a navy button. Unlayered on purpose, so it wins over the
-  pressed-well utilities the shared <x-ui.input> carries elsewhere.
+  The sign-in (Camalig design, Dec 2026): each field is one bordered box with
+  an icon cell, the input on a pale well and (for the password) an eye button.
+  The whole box takes the focus ring.
 */
-.signin input[type="text"], .signin input[type="password"], .signin input[type="search"], .signin input:not([type]) {
-    min-height: 50px; border-radius: 12px; background: #fff; border: 1px solid #cfd9e6; box-shadow: none;
+.signin-field {
+    display: flex; align-items: stretch; height: 62px; border-radius: 12px; overflow: hidden;
+    border: 1px solid #d9e1dc; background: #fff; transition: border-color .15s, box-shadow .15s;
 }
-.signin input[type="text"]:focus, .signin input[type="password"]:focus, .signin input[type="search"]:focus, .signin input:not([type]):focus {
-    border-color: #1766c4; box-shadow: 0 0 0 4px rgb(23 102 196 / .12); background: #fff;
+.signin-field:focus-within { border-color: var(--color-brand-600); box-shadow: 0 0 0 4px rgb(47 106 79 / .12); }
+.signin-field > .signin-icon { width: 56px; flex-shrink: 0; display: grid; place-items: center; color: var(--color-ink-muted); }
+.signin-field > input {
+    flex: 1; min-width: 0; margin: 6px 0; padding: 0 14px; border: 0; border-radius: 8px; outline: none; box-shadow: none;
+    background: var(--color-brand-50); font: 500 15px/1 var(--font-sans); color: var(--color-ink);
 }
-.signin label { color: var(--color-ink); font-weight: 600; font-size: 13px; }
+.signin-field > input::placeholder { color: var(--color-ink-faint); }
+.signin-field > input:focus { box-shadow: none; }
+.signin-field > input:focus-visible { background: #fff; box-shadow: inset 0 0 0 2px rgb(47 106 79 / .45); }
+.signin-field > .signin-eye {
+    width: 56px; flex-shrink: 0; display: grid; place-items: center; border: 0; background: transparent;
+    color: var(--color-ink-muted); cursor: pointer;
+}
+.signin-field > .signin-eye:hover { color: var(--color-brand-600); }
+.signin-dot { position: relative; display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+.signin-dot::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 999px; background: rgb(255 255 255 / .55); transition: width .3s, background-color .3s; }
+.signin-dot[aria-current="true"]::before { width: 26px; background: #fff; }
+.signin-dot:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.signin-slide { transition: opacity .9s ease; }
+@media (prefers-reduced-motion: reduce) { .signin-slide, .signin-dot::before { transition: none; } }
+
+/*
+  Dashboard toolbars (Camalig design, Dec 2026): labelled pickers on a pale
+  well, the period as one segmented control and the filters as a row of
+  small white pickers under a hairline. Native selects, styled.
+*/
+.dash-tb { display: grid; gap: 12px; align-items: end; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); }
+.dash-tb.is-two { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); }
+.dash-fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dash-fl { font-size: 12px; font-weight: 600; color: var(--color-ink-muted); }
+.dash-dd, .dash-fc {
+    appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; cursor: pointer; box-sizing: border-box;
+    background-repeat: no-repeat; background-size: 16px 16px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366716b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    font-family: var(--font-sans); color: var(--color-ink); outline: none; transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.dash-dd { height: 42px; padding: 0 36px 0 12px; border-radius: 10px; border: 1px solid #e3efe6; background-color: #f3f8f4; background-position: right 12px center; font-size: 13.5px; font-weight: 600; }
+.dash-dd:hover { border-color: #c7dccd; }
+.dash-fc { height: 38px; padding: 0 30px 0 12px; border-radius: 10px; border: 1px solid #dfe6e1; background-color: #fff; background-position: right 10px center; font-size: 13px; font-weight: 600; color: var(--color-ink-body); }
+.dash-fc:hover { border-color: #b9d3c1; background-color: #f3f8f4; }
+.dash-dd:focus-visible, .dash-fc:focus-visible { border-color: var(--color-brand-600); box-shadow: 0 0 0 4px rgb(47 106 79 / .12); }
+.dash-seg { display: flex; height: 42px; padding: 4px; border-radius: 10px; border: 1px solid #e3efe6; background: #f3f8f4; box-sizing: border-box; }
+.dash-seg > button { flex: 1; min-width: 0; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; font: 600 13px var(--font-sans); color: var(--color-ink-muted); cursor: pointer; white-space: nowrap; }
+.dash-seg > button:hover { color: var(--color-ink); }
+.dash-seg > button[aria-pressed="true"] { background: #fff; color: var(--color-brand-600); font-weight: 700; box-shadow: 0 1px 2px rgb(10 34 26 / .1); }
+.dash-tf { display: grid; gap: 8px; align-items: center; padding-top: 14px; border-top: 1px solid var(--color-line); grid-template-columns: auto minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)) auto; }
+.dash-clr { height: 38px; padding: 0 6px 0 8px; border: 0; background: transparent; font: 600 13px var(--font-sans); color: var(--color-ink-muted); cursor: pointer; white-space: nowrap; }
+.dash-clr:hover { color: var(--color-brand-600); }
+@media (max-width: 1180px) {
+    .dash-tb { grid-template-columns: 1fr 1fr; }
+    .dash-tb > .is-wide { grid-column: 1 / -1; }
+    .dash-tf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dash-tf > .is-label { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+    .dash-tb { grid-template-columns: 1fr; }
+    .dash-tf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* (Targets are 28px: the 90% zoom renders them at 25px, above the 24px minimum.) */
+/* Stage tiles (<x-admin.dashboards.stage-board>): 4 or 5 a row, fewer as the card narrows. */
+.stage-grid { flex: 1; display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stage-grid.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@container (max-width: 560px) { .stage-grid.is-five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 460px) { .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 380px) { .stage-grid.is-five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* The dashboards' bento grid: 12 columns, two-row cards fill the gaps beside them. */
+.dash-bento { display: grid; gap: 18px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; }
+@media (max-width: 1180px) { .dash-bento > * { grid-column: span 6 !important; grid-row: auto !important; } .dash-bento > .is-full { grid-column: 1 / -1 !important; } }
+@media (max-width: 720px) { .dash-bento > * { grid-column: 1 / -1 !important; } }
+.dash-kpis { display: grid; gap: 16px; grid-template-columns: repeat(var(--kpis, 6), minmax(0, 1fr)); }
+@media (max-width: 1180px) { .dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Tables on the dashboards and module pages: a pale green header band, sentence case. */
+.dash-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; color: #33443a; }
+.dash-tbl th { text-align: left; font-size: 12px; font-weight: 600; color: var(--color-ink-body); padding: 11px 12px; background: #e3efe6; white-space: nowrap; }
+.dash-tbl th:first-child { border-radius: 8px 0 0 8px; }
+.dash-tbl th:last-child { border-radius: 0 8px 8px 0; }
+.dash-tbl td { padding: 11px 12px; border-bottom: 1px solid rgb(47 106 79 / .08); vertical-align: middle; }
+.dash-tbl tr:last-child td { border-bottom: 0; }
+
+/* Module tables (Camalig design, Dec 2026): the header band pale green and
+   in sentence case, 12px, instead of small grey capitals. The tables mark
+   their header row with bg-well/70; this restyles them all in one place. */
+tr.bg-well\/70 { background: #e3efe6; }
+tr.bg-well\/70 > th { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-ink-body); }
 
 /* Needs your action (redesign 2026-12): beside the trend and the donuts the
    list takes their height instead of setting it; a long list scrolls. */
 @media (width >= 80rem) {
-    .action-list.xl\:row-span-2, .fit-row { contain: size; }
-    .fit-row { min-height: 340px; }
+    .action-list.xl\:col-span-4 { contain: size; min-height: 360px; }
+    .fit-row { contain: size; min-height: 340px; }
 }
 
 /* The portal's default scale (owner, 2026-12-02): the whole interface at 90%,

@@ -14,7 +14,7 @@
 
     <div x-show="loading && !data" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
         @for ($i = 0; $i < 6; $i++)
-            <div class="surface-glass rounded-[22px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
+            <div class="surface-glass rounded-[14px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
         @endfor
     </div>
     <div x-show="failed" x-cloak>
@@ -47,9 +47,9 @@
             {{-- The redesign (2026-12): the period's most liked post on its photo,
                  what waits on you, and the review queue (or what came back). --}}
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-[18px] xl:auto-rows-[460px]">
-                <a :href="topPosts.length ? '{{ $comms }}?tab=balita&post=' + topPosts[0].id : '{{ $comms }}?tab=balita'" class="group md:col-span-2 xl:col-span-4 relative isolate overflow-hidden rounded-[26px] min-h-[360px] p-6 flex flex-col justify-between text-white shadow-[0_18px_40px_-18px_rgb(0_27_68/.55)]">
-                    <img src="{{ asset('images/pilar/pilar-town-mayon.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 -z-20 w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.03]">
-                    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(0_27_68/.10)_0%,rgb(0_27_68/.30)_45%,rgb(0_27_68/.90)_100%)]"></div>
+                <a :href="topPosts.length ? '{{ $comms }}?tab=balita&post=' + topPosts[0].id : '{{ $comms }}?tab=balita'" class="group md:col-span-2 xl:col-span-4 relative isolate overflow-hidden rounded-[14px] min-h-[360px] p-6 flex flex-col justify-between text-white shadow-[0_18px_40px_-18px_rgb(12_59_46/.55)]">
+                    <img src="{{ asset('images/camalig/camalig-mayon-lake.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 -z-20 w-full h-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.03]">
+                    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(12_59_46/.10)_0%,rgb(12_59_46/.30)_45%,rgb(12_59_46/.90)_100%)]"></div>
                     <div class="flex items-center justify-between gap-2">
                         <span class="shrink-0 whitespace-nowrap rounded-full bg-gold-400 px-3 py-1 text-[11.5px] font-extrabold text-navy-900">Most liked</span>
                         <span x-show="topPosts.length" class="min-w-0 truncate rounded-full bg-navy-900/60 px-3 py-1 text-[11.5px] font-semibold" x-text="topPosts.length ? [topPosts[0].office, shortDate(topPosts[0].published_at)].filter(Boolean).join(' · ') : ''"></span>
@@ -71,7 +71,7 @@
                 {{-- Editor: the queue, oldest first; the Municipal Administrator's second looks first. --}}
                 <x-ui.card class="fit-row xl:col-span-4 flex flex-col" x-show="editor">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
-                        <h3 class="text-lg font-extrabold text-ink">Waiting for your review</h3>
+                        <h3 class="text-[16px] font-bold text-ink">Waiting for your review</h3>
                         <span class="text-[12px] font-semibold text-ink-muted">Oldest first</span>
                     </div>
                     <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5 flex flex-col justify-between">
@@ -95,7 +95,7 @@
 
                 {{-- Writer: what came back, with the reviewer's remarks. --}}
                 <x-ui.card class="fit-row xl:col-span-4 flex flex-col" x-show="!editor">
-                    <h3 class="text-lg font-extrabold text-ink mb-3">Sent back to you</h3>
+                    <h3 class="text-[16px] font-bold text-ink mb-3">Sent back to you</h3>
                     <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin -mr-1.5 pr-1.5 flex flex-col justify-between">
                         <template x-for="(r, i) in sentBack" :key="r.kind + r.id">
                             <div class="py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
@@ -115,19 +115,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-[18px]">
                 <x-ui.card class="flex flex-col md:col-span-2 xl:col-span-5">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
-                        <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Written and published' : 'Your posts each month'"></h3>
+                        <h3 class="text-[16px] font-bold text-ink" x-text="editor ? 'Written and published' : 'Your posts each month'"></h3>
                         <p x-show="hasTrend" class="flex items-center gap-3 text-[12.5px] font-semibold text-ink-body">
                             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#bcdcfb]"></span>Written</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#1766c4]"></span>Published</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#2f6a4f]"></span>Published</span>
                         </p>
                     </div>
-                    <x-ui.clay-columns x-show="hasTrend" :initials="true" data="{ labels: trend.labels.map((l) => /^\d{4}-\d{2}/.test(String(l)) ? new Date(String(l).slice(0, 7) + '-01T00:00:00').toLocaleDateString('en-US', { month: 'short' }) : l), series: trend.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#1766c4' : '#bcdcfb' })) }" label="Posts written and published in each of the last twelve months" />
+                    <x-ui.clay-columns x-show="hasTrend" :initials="true" data="{ labels: trend.labels.map((l) => /^\d{4}-\d{2}/.test(String(l)) ? new Date(String(l).slice(0, 7) + '-01T00:00:00').toLocaleDateString('en-US', { month: 'short' }) : l), series: trend.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#2f6a4f' : '#bcdcfb' })) }" label="Posts written and published in each of the last twelve months" />
                     <p x-show="!hasTrend" class="my-auto py-10 text-center text-sm text-ink-muted" x-text="editor ? 'No posts written in the last twelve months.' : 'You have not written a post in the last twelve months.'"></p>
                 </x-ui.card>
 
                 <x-ui.card class="flex flex-col xl:col-span-4">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
-                        <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Posts by status' : 'Your posts by status'"></h3>
+                        <h3 class="text-[16px] font-bold text-ink" x-text="editor ? 'Posts by status' : 'Your posts by status'"></h3>
                         <a href="{{ $comms }}?tab=balita" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">Open Balita</a>
                     </div>
                     <p class="-mt-3 mb-3 text-[11.5px] text-ink-muted">Every post, any date</p>
@@ -137,14 +137,14 @@
 
                 <x-ui.card class="flex flex-col xl:col-span-3" x-show="editor">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
-                        <h3 class="text-lg font-extrabold text-ink">Published by office</h3>
+                        <h3 class="text-[16px] font-bold text-ink">Published by office</h3>
                         <span class="text-[12px] font-semibold text-ink-muted">In the period</span>
                     </div>
                     <x-ui.clay-bars rows="officeRows.slice(0, 7)" empty="Nothing published in this period." />
                 </x-ui.card>
 
                 <x-ui.card class="flex flex-col xl:col-span-3" x-show="!editor">
-                    <h3 class="text-lg font-extrabold text-ink mb-3">Waiting for review</h3>
+                    <h3 class="text-[16px] font-bold text-ink mb-3">Waiting for review</h3>
                     <div class="flex-1 flex flex-col justify-between">
                         <template x-for="(r, i) in myWaiting" :key="r.kind + r.id">
                             <div class="flex items-center justify-between gap-3 py-2.5" :class="i && 'border-t border-brand-600/[.09]'">
@@ -163,7 +163,7 @@
             <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
                 <x-ui.card class="xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Top posts' : 'Top posts in Balita'"></h3>
+                        <h3 class="text-[16px] font-bold text-ink" x-text="editor ? 'Top posts' : 'Top posts in Balita'"></h3>
                         <span class="text-[12px] font-semibold text-ink-muted">Most likes and comments in the period</span>
                     </div>
                     <div class="overflow-x-auto">

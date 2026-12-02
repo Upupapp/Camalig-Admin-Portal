@@ -8,35 +8,28 @@
      onto a forged paper is caught by the name not matching the paper. The
      control number alone (sequential, guessable) shows no name.
      Logic in resources/js/scope-citizen.js (verifyPage). --}}
-<x-layouts.guest title="Verify a Document" image="pilar-aerial.jpg">
-    <div x-data="verifyPage()">
-        <div class="lg:hidden flex items-center gap-3 mb-6">
-            <img src="{{ asset('images/pilar/pilar-seal-128.png') }}" class="w-11 h-11 rounded-full ring-2 ring-slate-200 object-cover" alt="Municipal Seal">
-            <div>
-                <p class="font-semibold text-ink leading-tight">Municipality of Pilar</p>
-                <p class="text-xs text-ink-muted">Province of Sorsogon</p>
-            </div>
-        </div>
+<x-layouts.guest title="Verify a Document" image="camalig-mayon-lake.jpg">
+    <div x-data="verifyPage()" class="flex flex-col gap-4">
+        <section class="bg-white rounded-[14px] p-6 sm:p-7">
+        <h1 class="font-display text-[28px] font-bold text-ink"><x-ui.t fil="Suriin ang Dokumento" en="Verify a Document" /></h1>
+        <p class="mt-1.5 text-[14px] leading-[1.55] text-[#4f6157]"><x-ui.t fil="Ilagay ang verification code o control number na nakalimbag sa dokumento, o i-scan ang QR code nito." en="Enter the verification code or control number printed on the document, or scan its QR code." /></p>
 
-        <h1 class="text-2xl font-semibold text-ink flex items-center gap-2.5"><i data-lucide="shield-check" class="w-6 h-6 text-brand-600"></i><x-ui.t fil="Suriin ang Dokumento" en="Verify a Document" /></h1>
-        <p class="text-ink-muted text-sm mt-1.5"><x-ui.t fil="Ilagay ang verification code o control number na nakalimbag sa dokumento, o i-scan ang QR code nito." en="Enter the verification code or control number printed on the document, or scan its QR code." /></p>
-
-        <form class="mt-6" @submit.prevent="check()">
-            <label for="verify-code" class="block text-sm font-semibold text-ink-body mb-1.5"><x-ui.t fil="Verification code o control number" en="Verification code or control number" /></label>
-            <input id="verify-code" type="text" x-model="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120"
-                placeholder="ABCD-EFGH-IJKL"
-                class="w-full min-h-[48px] rounded-2xl border-0 surface-pressed py-3 px-4 font-mono text-base tracking-wide text-ink placeholder:text-ink-faint placeholder:font-sans focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard">
-            <p class="text-xs text-ink-muted mt-1.5"><x-ui.t fil="Hal. ang code sa tabi ng QR code (ABCD-EFGH-IJKL), o ang control number (BRGYCL-2026-000123)." en="E.g. the code beside the QR code (ABCD-EFGH-IJKL), or the control number (BRGYCL-2026-000123)." /></p>
-            <x-ui.button type="submit" size="lg" class="w-full mt-4" x-bind:disabled="!code.trim() || state === 'loading'" x-bind:aria-busy="state === 'loading'">
-                <span class="inline-flex items-center gap-2">
+        <form class="mt-[18px]" @submit.prevent="check()">
+            <label for="verify-code" class="block text-[13px] font-semibold text-ink-body mb-1.5"><x-ui.t fil="Verification code o control number" en="Verification code or control number" /></label>
+            <div class="flex flex-wrap gap-2">
+                <input id="verify-code" type="text" x-model="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120"
+                    placeholder="ABCD-EFGH-IJKL"
+                    class="flex-[1_1_260px] min-w-0 h-12 rounded-xl border border-brand-600/20 bg-white px-4 font-mono text-[16px] font-semibold tracking-[.08em] text-ink placeholder:text-ink-faint placeholder:font-sans placeholder:tracking-normal focus:border-brand-600 focus:ring-4 focus:ring-brand-100 outline-none transition-colors">
+                <button type="submit" class="h-12 px-[22px] inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[14px] font-bold transition-colors disabled:opacity-50 disabled:pointer-events-none" :disabled="!code.trim() || state === 'loading'" :aria-busy="state === 'loading'">
                     <span x-show="state === 'loading'" x-cloak><i data-lucide="loader-circle" class="w-[18px] h-[18px] animate-spin"></i></span>
-                    <span x-show="state !== 'loading'"><i data-lucide="scan-line" class="w-[18px] h-[18px]"></i></span>
-                    <span x-text="state === 'loading' ? t('Checking…', 'Sinusuri…') : t('Verify', 'Suriin')"></span>
-                </span>
-            </x-ui.button>
+                    <span x-text="state === 'loading' ? t('Checking…', 'Sinusuri…') : t('Verify', 'Suriin')">Verify</span>
+                </button>
+            </div>
+            <p class="text-[12px] text-[#4f6157] mt-2"><x-ui.t fil="Hal. ang code sa tabi ng QR code (ABCD-EFGH-IJKL), o ang control number (BRGYCL-2026-000123)." en="E.g. the code beside the QR code (ABCD-EFGH-IJKL), or the control number (BRGYCL-2026-000123)." /></p>
         </form>
+        </section>
 
-        <div class="mt-6" aria-live="polite">
+        <div aria-live="polite" x-show="state !== 'idle'" x-cloak class="bg-white rounded-[14px] p-5 sm:p-6">
             <div x-show="state === 'loading'" class="space-y-2.5" aria-busy="true">
                 <x-ui.skeleton class="h-20 rounded-2xl" />
                 <x-ui.skeleton class="h-32 rounded-2xl opacity-70" />
@@ -59,8 +52,8 @@
                         <p class="text-base font-bold text-ink leading-snug" x-show="state === 'valid'"><x-ui.t fil="Tunay at may bisa ang dokumentong ito." en="This document is genuine and valid." /></p>
                         <p class="text-base font-bold text-ink leading-snug" x-show="state === 'expired'"><x-ui.t fil="Tunay ang dokumento, pero lipas na ang bisa nito." en="This document is genuine, but it has expired." /></p>
                         <p class="text-base font-bold text-ink leading-snug" x-show="state === 'revoked'"><x-ui.t fil="Binawi na ang dokumentong ito at wala na itong bisa." en="This document has been revoked and is no longer valid." /></p>
-                        <p class="text-sm text-ink-body mt-1" x-show="state === 'valid'"><x-ui.t fil="Inilabas ito ng LGU Pilar at hindi binawi." en="It was issued by LGU Pilar and has not been revoked." /></p>
-                        <p class="text-sm text-ink-body mt-1" x-show="state === 'expired'"><x-ui.t fil="Inilabas ito ng LGU Pilar, pero lumipas na ang petsa ng bisa nito. Humiling ng bago sa opisina kung kailangan." en="It was issued by LGU Pilar, but its valid-until date has passed. Ask the office for a new one if needed." /></p>
+                        <p class="text-sm text-ink-body mt-1" x-show="state === 'valid'"><x-ui.t fil="Inilabas ito ng LGU Camalig at hindi binawi." en="It was issued by LGU Camalig and has not been revoked." /></p>
+                        <p class="text-sm text-ink-body mt-1" x-show="state === 'expired'"><x-ui.t fil="Inilabas ito ng LGU Camalig, pero lumipas na ang petsa ng bisa nito. Humiling ng bago sa opisina kung kailangan." en="It was issued by LGU Camalig, but its valid-until date has passed. Ask the office for a new one if needed." /></p>
                         <p class="text-sm text-rose-800 mt-1" x-show="state === 'revoked'"><span class="font-semibold"><x-ui.t fil="Dahilan:" en="Reason:" /></span> <span x-text="result?.revoked_reason || t('Not stated.', 'Hindi nakasaad.')"></span></p>
                     </div>
                 </div>
@@ -86,7 +79,7 @@
                     <p><x-ui.t fil="Para sa privacy, hindi ipinapakita ang pangalan kapag control number lang ang inilagay. Para makita kung kanino ito inisyu, i-scan ang QR code o ilagay ang 12-character na verification code sa tabi nito." en="For privacy, the name is not shown when only the control number is entered. To see who it was issued to, scan the QR code or enter the 12-character verification code beside it." /></p>
                 </div>
 
-                <dl class="mt-3 rounded-2xl surface-pressed-sm divide-y divide-brand-600/[.08] text-sm">
+                <dl class="mt-3 rounded-xl bg-[#f7faf8] divide-y divide-brand-600/[.08] text-sm">
                     <div class="flex items-start justify-between gap-3 px-4 py-2.5">
                         <dt class="text-ink-muted shrink-0"><x-ui.t fil="Dokumento" en="Document" /></dt>
                         <dd class="font-semibold text-ink text-right break-words min-w-0" x-text="documentName"></dd>
@@ -121,7 +114,7 @@
                         <dd class="text-ink text-right"><x-ui.t fil="Muling inilimbag (reprint)" en="Reprint" /></dd>
                     </div>
                 </dl>
-                <p class="text-xs text-ink-muted mt-3 flex items-start gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0 mt-px"></i><x-ui.t fil="Walang ibang personal na detalye (address, kaarawan) ang ipinapakita rito. Ang QR at verification code ay nakalimbag lamang sa papel." en="No other personal details (address, birth date) are shown here. The QR and verification code are printed on the paper only." /></p>
+                <p class="text-xs text-ink-muted mt-3 flex items-start gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0 mt-px"></i><x-ui.t fil="Walang ibang personal na detalye (address, kaarawan) ang ipinapakita rito. Ang QR at verification code ay nakalimbag lamang sa papel. May tanong? Tawagan ang Camalig Municipal Hall sa (052) 484-1931." en="No other personal details (address, birth date) are shown here. The QR and verification code are printed on the paper only. Questions? Call the Camalig Municipal Hall at (052) 484-1931." /></p>
                 <details x-show="result?.content_sha256" class="mt-2 text-xs text-ink-muted">
                     <summary class="cursor-pointer select-none font-medium"><x-ui.t fil="Teknikal na detalye" en="Technical details" /></summary>
                     <p class="mt-1.5"><x-ui.t fil="SHA-256 ng nilalaman ng dokumento:" en="SHA-256 of the document's content:" /></p>
@@ -135,7 +128,7 @@
                 <div class="min-w-0">
                     <p class="text-[10.5px] font-extrabold uppercase tracking-[.08em] text-slate-600"><x-ui.t fil="Hindi natagpuan" en="Not found" /></p>
                     <p class="text-base font-bold text-ink leading-snug"><x-ui.t fil="Walang dokumentong tumutugma sa code na ito." en="No document matches this code." /></p>
-                    <p class="text-sm text-ink-body mt-1"><x-ui.t fil="Suriin kung tama ang pagkaka-type. Kung galing ito sa QR code, maaaring hindi ito dokumento ng LGU Pilar. Itanong sa opisinang naglabas nito kung may duda." en="Check that it is typed correctly. If it came from a QR code, it may not be an LGU Pilar document. Ask the issuing office if in doubt." /></p>
+                    <p class="text-sm text-ink-body mt-1"><x-ui.t fil="Suriin kung tama ang pagkaka-type. Kung galing ito sa QR code, maaaring hindi ito dokumento ng LGU Camalig. Itanong sa opisinang naglabas nito kung may duda." en="Check that it is typed correctly. If it came from a QR code, it may not be an LGU Camalig document. Ask the issuing office if in doubt." /></p>
                     <p x-show="checked && !fromQr" class="text-xs text-ink-muted mt-1.5"><x-ui.t fil="Sinuri:" en="Checked:" /> <span class="font-mono" x-text="checked"></span></p>
                 </div>
             </div>
@@ -230,18 +223,18 @@
             </button>
         </div>
 
-        <details class="mt-6 rounded-2xl border border-slate-200 bg-white/60 p-3.5 text-sm text-ink-body" data-testid="verify-safety">
+        <details class="rounded-[14px] bg-white p-4 text-sm text-ink-body" data-testid="verify-safety">
             <summary class="cursor-pointer select-none font-semibold text-ink flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-brand-600"></i><x-ui.t fil="Paano makaiwas sa pekeng dokumento" en="How to avoid a fake document" /></summary>
             <ul class="mt-2 space-y-1.5 text-[12.5px] list-disc pl-5">
                 <li><x-ui.t fil="Laging ihambing ang pangalan, layunin at petsa rito sa nakasulat sa papel. Ang isang code ay para sa iisang tao at iisang dokumento lang." en="Always compare the name, purpose and dates here with what is on the paper. One code belongs to one person and one document only." /></li>
-                <li><x-ui.t fil="Tingnan ang address sa itaas ng browser: dapat ito ang opisyal na website ng LGU Pilar, hindi kahawig lang." en="Check the address at the top of the browser: it must be LGU Pilar's official website, not a look-alike." /></li>
+                <li><x-ui.t fil="Tingnan ang address sa itaas ng browser: dapat ito ang opisyal na website ng LGU Camalig, hindi kahawig lang." en="Check the address at the top of the browser: it must be LGU Camalig's official website, not a look-alike." /></li>
                 <li><x-ui.t fil="Kung ang may-ari mismo ang nagbigay ng link, i-type mo na lang ang code dito sa halip na buksan ang link." en="If the holder sent you a link, type the code here yourself instead of opening the link." /></li>
                 <li><x-ui.t fil="May-ari ka ba at nawala o nakopya ang iyong dokumento? Pumunta sa opisinang naglabas: babawiin nila ang luma at bibigyan ka ng bagong kopya na may bagong code." en="Are you the holder and your document was lost or copied? Go to the issuing office: they will revoke the old one and give you a new copy with a new code." /></li>
             </ul>
         </details>
 
-        <p class="text-center text-sm text-ink-muted mt-8">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-brand-600 font-medium hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><x-ui.t fil="Bumalik sa Pilar LGU Portal" en="Back to the Pilar LGU Portal" /></a>
+        <p class="text-center text-sm text-ink-muted mt-2">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-brand-600 font-medium hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><x-ui.t fil="Bumalik sa Camalig LGU Portal" en="Back to the Camalig LGU Portal" /></a>
         </p>
     </div>
 </x-layouts.guest>

@@ -10,7 +10,7 @@
  * A render-time data file rather than a config file: config files are loaded in
  * filename order during bootstrap and cannot call config() on one another, and
  * several of these call config()/asset()/route(). See
- * config/pilar_citizen_avatars.php's header for the original note.
+ * config/camalig_citizen_avatars.php's header for the original note.
  *
  * Required by the view as:
  *     $__fixtures = require base_path('resources/data/citizen/document-requests.php');
@@ -19,7 +19,7 @@
 return [
     'requests' => [
         ['ref' => 'DR-2026-2098', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall', 'purpose' => 'Proof of Residency, Local Employment', 'submitted' => 'Aug 20, 2026', 'status' => 'Mark to Release',
-            'previewType' => 'barangay', 'docKey' => 'brgy_clearance', 'certTitle' => 'BARANGAY CLEARANCE', 'certSubtitle' => null, 'barangay' => 'Bantayan',
+            'previewType' => 'barangay', 'docKey' => 'brgy_clearance', 'certTitle' => 'BARANGAY CLEARANCE', 'certSubtitle' => null, 'barangay' => 'Baligang',
             'formSnapshot' => [
                 'requester_name' => 'Cristy Pareja Bonghanoy',
                 'age' => '34',

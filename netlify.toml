@@ -20,7 +20,7 @@
   FILESYSTEM_DISK    = "local"
 
   VITE_DEMO_MODE     = "true"
-  VITE_API_BASE_URL  = ""   # set to the deployed Pilar-Backend URL, e.g. https://api.example.gov.ph/api/v1
+  VITE_API_BASE_URL  = ""   # set to the deployed Camalig-Backend URL, e.g. https://api.example.gov.ph/api/v1
   VITE_API_TIMEOUT_MS = "15000"
 
 [[redirects]]

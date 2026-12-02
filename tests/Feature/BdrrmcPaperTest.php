@@ -5,8 +5,8 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * The six BDRRMC capture forms follow Barangay Calongay's paper files
- * (public/documents/email documents/CALONGAY BDRRMC), owner decisions of
+ * The six BDRRMC capture forms follow Barangay Ilawod's paper files
+ * (the barangay BDRRMC forms the LGU emailed), owner decisions of
  * 2026-10-27: the paper's wording (two spelling corrections only), A4 in the
  * file's orientation, the files' rows, column groups, highlights, TOTAL rows
  * and signature lines; the recorded headcount as a note, not a column; one
@@ -47,7 +47,7 @@ class BdrrmcPaperTest extends TestCase
         $this->assertStringContainsString('Dromic form 1.2', $this->heading());
         $this->assertStringContainsString('PROFILE OF EVACUEES INSIDE THE EVACUATION CENTER', $this->heading());
         $this->assertStringContainsString('CALAMITY DAMAGES CAPTURED ASSESSMENT FORM', $this->heading());
-        $this->assertStringContainsString("'Barangay ' + ({$this->brgy()} || '__________') + ',Pilar,Sorsogon'", $this->heading());
+        $this->assertStringContainsString("'Barangay ' + ({$this->brgy()} || '__________') + ',Camalig,Albay'", $this->heading());
         $this->assertStringContainsString('RELIEF DISTRIBUTION SHEET (RDS)', $this->heading());
         $this->assertStringContainsString('*Levels of flood height: (1) Ankle; (2) knee; (3) waist; (4) chest; (5) head', $this->source('resources/views/admin/partials/sakuna/bdrrmc-paper.blade.php'));
         $this->assertStringContainsString('Note: List should be by families (Family Head and Dependents)', $this->source('resources/views/admin/partials/sakuna/bdrrmc-paper.blade.php'));

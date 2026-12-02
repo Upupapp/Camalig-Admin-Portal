@@ -3,7 +3,7 @@
      checked by its real type; the preview shows the crop the carousel makes
      on a computer (3:1, at most 240 px tall) and in the app (about 2.3:1). --}}
 <div
-    x-data="adminBanners(@js(config('pilar_occasions')), @js(config('pilar.barangays')), @js(config('pilar_occasions.image.max_bytes')))"
+    x-data="adminBanners(@js(config('camalig_occasions')), @js(config('camalig.barangays')), @js(config('camalig_occasions.image.max_bytes')))"
     x-init="$store.session.whenReady().then(() => tabAllowed('banners') && load())"
     @banner-new.window="openAdd($event.detail?.returnTo || null)"
     @banners-view-shown.window="$event.detail === 'banners' && load()"
@@ -19,7 +19,7 @@
         <x-ui.stat-card layout="compact" label="Drafts" valueBind="banners.filter(b => b.status === 'Draft').length" icon="pencil-line" color="purple" :delay="120" />
     </div>
 
-    <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+    <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
         <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 min-w-[200px]">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -42,7 +42,7 @@
 
     <div class="space-y-3">
         <template x-for="(b, idx) in filtered" :key="b.id">
-            <div class="surface-glass rounded-[26px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col sm:flex-row">
+            <div class="surface-glass rounded-[14px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col sm:flex-row">
                 <div class="relative w-full sm:w-64 aspect-[3/1] sm:aspect-auto sm:h-auto shrink-0 bg-gradient-to-br overflow-hidden" :class="b.theme">
                     <img x-show="b.image && b.image.url" :src="b.image ? b.image.url : ''" :alt="b.alt_text || b.title" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
@@ -110,7 +110,7 @@
             <div class="space-y-4 min-w-0">
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1" for="banner-title">Title <span class="text-rose-500">*</span></label>
-                    <input id="banner-title" type="text" x-model="form.title" maxlength="160" placeholder="e.g. Fiesta ng Pilar 2026" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body placeholder:text-ink-faint focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
+                    <input id="banner-title" type="text" x-model="form.title" maxlength="160" placeholder="e.g. Fiesta ng Camalig 2026" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body placeholder:text-ink-faint focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1" for="banner-subtitle">Subtitle</label>
@@ -158,7 +158,7 @@
                         <input id="banner-end" type="date" x-model="form.end_date" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                     </div>
                 </div>
-                <p class="text-[10px] text-ink-muted -mt-2">Dates are Pilar's. Empty: from now on, or with no end. Status follows review: Draft, Waiting for review, Approved, Published, Archived.</p>
+                <p class="text-[10px] text-ink-muted -mt-2">Dates are Camalig's. Empty: from now on, or with no end. Status follows review: Draft, Waiting for review, Approved, Published, Archived.</p>
 
                 <fieldset>
                     <legend class="block text-xs font-medium text-slate-700 mb-1.5">Audience</legend>
@@ -203,7 +203,7 @@
                         <button type="button" @click="previewDevice = 'mobile'" :aria-pressed="previewDevice === 'mobile'" class="px-2.5 py-1 text-[10.5px] font-medium rounded-lg inline-flex items-center gap-1" :class="previewDevice === 'mobile' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted'"><i data-lucide="smartphone" class="w-3 h-3"></i>App</button>
                     </div>
                 </div>
-                <div :class="previewDevice === 'mobile' ? 'mx-auto w-[280px] rounded-[28px] border-[6px] border-navy-900 bg-slate-50 p-2.5' : ''">
+                <div :class="previewDevice === 'mobile' ? 'mx-auto w-[280px] rounded-[14px] border-[6px] border-navy-900 bg-slate-50 p-2.5' : ''">
                     <div class="relative rounded-2xl overflow-hidden shadow-card w-full" :style="previewDevice === 'mobile' ? 'aspect-ratio: 390 / 172' : 'aspect-ratio: 21 / 7'">
                         <img x-show="image.url" :src="image.url || ''" :alt="form.alt_text || form.title" class="absolute inset-0 w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-r" :class="(form.theme || 'from-brand-600 to-navy-800') + (image.url ? ' opacity-85 banner-photo-fade' : '')"></div>

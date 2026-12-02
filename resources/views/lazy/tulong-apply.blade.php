@@ -32,7 +32,7 @@
             <label for="ap-person-q" class="{{ $apUi['label'] }}">Search residents and citizen accounts</label>
             <div class="relative">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                <input id="ap-person-q" type="search" x-model="pq" @input.debounce.300ms="pSearch()" autocomplete="off" placeholder="Name, RES- or PLR- number (at least 2 letters)" class="{{ $apUi['input'] }} pl-9">
+                <input id="ap-person-q" type="search" x-model="pq" @input.debounce.300ms="pSearch()" autocomplete="off" placeholder="Name, RES- or CML- number (at least 2 letters)" class="{{ $apUi['input'] }} pl-9">
             </div>
             <p class="sr-only" aria-live="polite" x-text="pLoading ? 'Searching' : (pSearched ? pResults.length + ' found' : '')"></p>
             <p x-show="pLoading" class="mt-2 text-xs text-ink-muted">Searching…</p>
@@ -229,7 +229,7 @@
             </div>
             <div x-show="apChannel === 'referral'" x-cloak class="mt-2">
                 <label for="ap-referred-by" class="{{ $apUi['label'] }}">Referred by *</label>
-                <input id="ap-referred-by" type="text" x-model="apReferredBy" maxlength="150" placeholder="e.g. PNP Pilar, Brgy. Dao BCPC, a school" class="{{ $apUi['input'] }}">
+                <input id="ap-referred-by" type="text" x-model="apReferredBy" maxlength="150" placeholder="e.g. PNP Camalig, Brgy. Tumpa BCPC, a school" class="{{ $apUi['input'] }}">
             </div>
         </fieldset>
 
@@ -279,7 +279,7 @@
 
         <fieldset :disabled="apBusy || !!apFiled" class="space-y-4 min-w-0">
         <div class="rounded-xl border border-brand-100 bg-brand-50/50 p-3">
-            <p class="text-xs text-slate-700 leading-relaxed">Read to the person: "The Municipality of Pilar collects your personal information only to process this request and to keep the record of the assistance given, under the Data Privacy Act of 2012 (RA 10173). It is kept by the office handling your request and shared only as the law allows."</p>
+            <p class="text-xs text-slate-700 leading-relaxed">Read to the person: "The Municipality of Camalig collects your personal information only to process this request and to keep the record of the assistance given, under the Data Privacy Act of 2012 (RA 10173). It is kept by the office handling your request and shared only as the law allows."</p>
             <label class="mt-2 flex items-start gap-2 text-xs font-semibold text-ink">
                 <input type="checkbox" x-model="apConsent" class="mt-0.5 rounded text-brand-600 focus:ring-brand-200">
                 <span>The person heard this and agrees *</span>

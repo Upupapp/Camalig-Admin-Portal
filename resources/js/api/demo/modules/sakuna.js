@@ -2,17 +2,18 @@
 // /admin/sakuna/* endpoint the module's tabs call, and the public
 // /sakuna/centers, /hotlines and /alerts the resident pages read.
 //
-// The story: Typhoon Ambo (fictional) made landfall over Pilar about 30 hours
-// ago. Its incidents are still being worked: storm surge on the bay front
-// (Dao, Binanuahan, San Antonio (Sapa)), the Putiao River over its banks and
-// landslides on the Mabanate and San Jose roads. Seven evacuation centres
-// (public schools and barangay halls) are open with about seventy families
-// inside, relief is going out and the damage reports are coming in. The
-// history holds a few recent, fictional incidents and the real past events
-// in config/pilar.php hazard_history (Typhoon Tisoy 2019, the Lungib fire
-// 2023, STS Kristine 2024, the January 2025 shear-line rains, the Banuyo
-// fire 2025). Map points sit at each barangay's PSGC centre plus a small
-// jitter. Hotlines are only published numbers. Every person is fictional.
+// The story (fictional): about 30 hours ago a night of heavy rain over Mayon
+// Volcano sent lahar down the river channels on Camalig's side of the
+// volcano. Its incidents are still being worked: lahar in the river-channel
+// puroks of Anoling, Quirangay, Sua and Tumpa (the barangays with parts inside
+// the 6-km permanent danger zone), a creek over its banks in Cotmon and
+// landslides on the Gotob and Barangay 7 (Pob.) roads. Seven evacuation
+// centres are open with about seventy families inside, relief is going out
+// and the damage reports are coming in. The history holds a few recent,
+// fictional incidents and the past events on record in config/camalig.php
+// hazard_history (the June 2023 Mayon unrest, the October 2026 evacuation).
+// Map points are approximate barangay placements plus a small jitter.
+// Hotlines are only published numbers. Every person is fictional.
 // Data is seeded once with fixed seeds and kept in this browser (core.js);
 // every write updates its collection and persists it.
 import {
@@ -23,13 +24,13 @@ import {
 /* ---------- basics ---------- */
 
 const SEED = 41729;
-const EVENT = 'Typhoon Ambo';
-const OP1 = 'Typhoon Ambo Relief Operation 1';
-const OP2 = 'Typhoon Ambo Relief Operation 2';
-const OP_PAST = 'Banuyo Flash Flood Relief';
+const EVENT = 'Mayon Lahar Alert';
+const OP1 = 'Mayon Lahar Relief Operation 1';
+const OP2 = 'Mayon Lahar Relief Operation 2';
+const OP_PAST = 'Barangay 1 (Pob.) Flash Flood Relief';
 const YEAR = new Date().getFullYear();
-const TOWN = 'Pilar';
-const PROVINCE = 'Sorsogon';
+const TOWN = 'Camalig';
+const PROVINCE = 'Albay';
 
 const pad = (n, w = 2) => String(n).padStart(w, '0');
 const hoursAgo = (h) => new Date(Date.now() - h * 3600e3).toISOString();
@@ -77,12 +78,12 @@ function listOf(rows, query, omit = []) {
 
 /* ---------- who is signed in ---------- */
 
-const ACCOUNTS = fixtures.pilar_rbac?.accounts || [];
+const ACCOUNTS = fixtures.camalig_rbac?.accounts || [];
 
 function me() {
     let id = null;
     try {
-        id = localStorage.getItem('pilar_demo_v1:signed_in') || sessionStorage.getItem('pilar_demo_v1:signed_in');
+        id = localStorage.getItem('camalig_demo_v1:signed_in') || sessionStorage.getItem('camalig_demo_v1:signed_in');
     } catch {
         id = null;
     }
@@ -106,10 +107,10 @@ const ASSIGNEES = ACCOUNTS.map((a, i) => ({ a, id: i + 1 }))
 const STAFF = ASSIGNEES.length ? ASSIGNEES.map((p) => p.name) : ['MDRRMO Duty Officer'];
 const nameOf = (id) => (id === null || id === undefined || id === '' ? null : ASSIGNEES.find((p) => p.id === Number(id))?.name ?? null);
 
-/* ---------- places (all on land in Pilar) ---------- */
+/* ---------- places (all on land in Camalig) ---------- */
 
-// Each barangay's centre (PSGC / PhilAtlas, config/pilar.php barangay_profiles).
-const PROFILES = fixtures.pilar?.barangay_profiles || {};
+// Each barangay's centre (PSGC / PhilAtlas, config/camalig.php barangay_profiles).
+const PROFILES = fixtures.camalig?.barangay_profiles || {};
 /** A point in the barangay: its centre plus a small jitter (spread 0.006 = up to ±0.003°). */
 function pinNear(barangay, r, spread = 0.006) {
     const p = PROFILES[barangay];
@@ -117,11 +118,14 @@ function pinNear(barangay, r, spread = 0.006) {
     return { lat: +(p.lat + (r() - 0.5) * spread).toFixed(6), lng: +(p.lng + (r() - 0.5) * spread).toFixed(6) };
 }
 const populationOf = (barangay) => Number(PROFILES[barangay]?.population_2020) || 0;
-// Bay-front barangays (storm surge and coastal wash-out; fishing and
-// prawn / mud-crab culture), and the upland ones with landslide-prone roads.
-const SHORE = ['Dao', 'Binanuahan', 'Banuyo', 'Marifosque', 'San Antonio (Sapa)', 'Guiron'];
-const COASTAL = new Set([...SHORE, 'San Rafael', 'Inapugan', 'Lungib', 'Bantayan', 'Dapdap', 'Pangpang']);
-const LANDSLIDE = ['Santa Fe', 'San Jose', 'Mabanate'];
+// The barangays on the river channels from Mayon (lahar; the four have parts
+// inside the 6-km permanent danger zone, config/camalig.php pdz_barangays),
+// the farming barangays nearest the volcano (ashfall and lahar on the
+// fields), and the upland ones with landslide-prone roads.
+const PDZ = fixtures.camalig?.pdz_barangays?.length ? fixtures.camalig.pdz_barangays : ['Anoling', 'Quirangay', 'Sua', 'Tumpa'];
+const SHORE = PDZ;
+const NEAR_MAYON = new Set([...PDZ, 'Tagaytay', 'Salugan', 'Cabagñan', 'Bariw', 'Ligban', 'Comun']);
+const LANDSLIDE = ['Quitinday', 'Barangay 7 (Pob.)', 'Gotob'];
 /** A barangay picked in proportion to its population. */
 function byPopulation(r) {
     const all = BARANGAYS.reduce((n, b) => n + populationOf(b), 0);
@@ -191,14 +195,14 @@ function makeHousehold(r) {
 }
 
 /** A household member as an evacuee: needs, sector, schooling and livelihood. */
-function enrich(r, m, coastal, ids) {
+function enrich(r, m, nearMayon, ids) {
     const sector = m.age >= 60 ? 'Older person'
         : m.age < 18 ? 'Child (under 18)'
             : (m.relation === 'Spouse' && m.sex === 'Female' && m.age < 40 && r() < 0.18 ? 'Pregnant' : (r() < 0.04 ? 'PWD' : null));
     let code = null;
     if (m.age >= 5 && m.age < 18) code = 'D-1';
     else if (m.age >= 65) code = 'D-4';
-    else if (m.age >= 18 && (m.relation === 'Head' || m.sex === 'Male')) code = coastal ? pick(r, ['C-2', 'C-2', 'B-3-1', 'B-5-5']) : pick(r, ['C-1', 'C-1', 'B-4-1', 'B-3-1']);
+    else if (m.age >= 18 && (m.relation === 'Head' || m.sex === 'Male')) code = nearMayon ? pick(r, ['C-1', 'C-1', 'C-1', 'B-3-1']) : pick(r, ['C-1', 'C-1', 'B-4-1', 'B-3-1']);
     else if (m.age >= 18) code = pick(r, ['D-2', 'D-2', 'B-2', 'B-1-1']);
     const needs = [];
     if (m.age <= 2) needs.push('Milk', 'Diapers');
@@ -234,36 +238,32 @@ const PATH = {
 };
 const STEP_NOTES = { validate: 'Confirmed with the barangay.', dispatch: 'Response team on the way.', resolve: 'Cleared; responders back at base.', close: 'Report complete.' };
 
-// The first twelve belong to the current typhoon (h: hours ago); the next five
+// The first twelve belong to the current lahar alert (h: hours ago); the next five
 // are recent, smaller incidents (d: days ago); the rest are past events on
-// record for Pilar (config/pilar.php hazard_history), at their real dates.
+// record for Camalig (config/camalig.php hazard_history), at their real dates.
 const INCIDENT_SPECS = [
-    { h: 30, title: 'Storm surge floods the bay-front puroks of Dao', type: 'Flood', severity: 'Critical', escalatedFrom: 'High', barangay: 'Dao', sitio: 'Purok 1 (bay front)', source: 'MDRRMO Hotline', status: 'Processing', description: 'Surge water up to chest level along the bay front. About 40 houses flooded; families are moving to Pilar I Central School. Two boats and a rescue team on site.' },
-    { h: 28, title: 'Waves wash out houses along the Binanuahan shoreline', type: 'Flood', severity: 'High', barangay: 'Binanuahan', sitio: 'Purok 2 (bay front)', source: 'Barangay', status: 'Processing', description: 'Big waves reached the houses along the bay; several houses made of light materials were washed out. Residents are moving to Binanuahan Elementary School.' },
-    { h: 26, title: 'Family of five stranded on a rooftop', type: 'Rescue Request', severity: 'Critical', barangay: 'San Antonio (Sapa)', sitio: 'Purok 4', source: 'Mobile App', status: 'Completed', citizen: true, description: 'Caller says the sea water is still rising around the house and there are two small children with them.' },
-    { h: 22, title: 'Landslide blocks the Mabanate barangay road', type: 'Landslide', severity: 'High', barangay: 'Mabanate', sitio: 'Purok 6 (upland)', source: 'Field Responder', status: 'Assigned', description: 'Soil and boulders cover about 30 metres of the barangay road; the road is impassable. Houses below the slope were evacuated; one resident is not yet accounted for.' },
-    { h: 20, title: 'Slope failure and fallen trees close the San Jose road', type: 'Landslide', severity: 'Medium', barangay: 'San Jose', sitio: 'Purok 3', source: 'Police', status: 'Under Verification', description: 'Soil and two coconut trees are blocking both lanes of the barangay road. Chainsaw and clearing team requested.' },
-    { h: 18, title: 'Power line down near the chapel', type: 'Downed Power Line', severity: 'High', barangay: 'Lumbang', sitio: 'Purok 2', source: 'Citizen Portal', status: 'Submitted', citizen: true, description: 'A live wire is lying on the flooded street in front of the chapel. Children were seen playing nearby. SORECO II informed.' },
-    { h: 15, title: 'Fisherman not back since the storm', type: 'Missing Person', severity: 'High', barangay: 'Guiron', sitio: 'Purok 5', source: 'Barangay', status: 'Processing', description: 'Left before dawn two days ago in a small banca to fish in Pilar Bay and has not returned. Coast Guard informed.' },
-    { h: 12, title: 'Putiao River overflows its banks', type: 'Flood', severity: 'High', barangay: 'Putiao', sitio: 'Purok 2 (riverbank)', source: 'Barangay', status: 'Processing', description: 'The river passed the red (peak) marker this morning. Houses along the riverbank are flooded knee- to waist-deep; families are moving to Pilar II Central School.' },
-    { h: 9, title: 'Rice fields under water a week before harvest', type: 'Agricultural Damage', severity: 'Medium', barangay: 'San Rafael', sitio: '', source: 'Manual Encoding', status: 'Submitted', unpinned: true, description: 'Farmers report about 35 hectares of palay submerged. The Office of the Municipal Agriculturist will assess.' },
-    { h: 6, title: 'Older evacuee with chest pain at the high school', type: 'Medical Emergency', severity: 'High', barangay: 'Marifosque', sitio: 'Pilar National Comprehensive High School', source: 'Health Office', status: 'Processing', description: 'A 74-year-old woman complained of chest pain. The RHU nurse is with her; an ambulance will bring her to the provincial hospital.' },
-    { h: 4, title: 'No electricity in the upland barangays', type: 'Power Interruption', severity: 'Low', barangay: 'Sacnangan', sitio: '', source: 'Mobile App', status: 'Submitted', unpinned: true, citizen: true, description: 'Power has been out since the typhoon passed. Residents ask when SORECO II will restore it.' },
-    { h: 3, title: 'Flooded house along the bay front', type: 'Flood', severity: 'Low', barangay: 'Dao', sitio: 'Purok 1 (bay front)', source: 'Mobile App', status: 'Rejected', citizen: true, rejectNote: 'Same place and time as the Dao storm surge report, which is already being handled.', description: 'Water inside our house, please help.' },
+    { h: 30, title: 'Lahar flows into the river-channel puroks of Anoling', type: 'Flood', severity: 'Critical', escalatedFrom: 'High', barangay: 'Anoling', sitio: 'Purok 3 (river channel)', source: 'MDRRMO Hotline', status: 'Processing', description: 'Lahar and muddy water up to waist level along the river channel. About 40 houses affected; families are moving to the Camalig Bungkaras Evacuation Center. Two trucks and a rescue team on site.' },
+    { h: 28, title: 'Lahar deposits cut the Quirangay barangay road', type: 'Road Obstruction', severity: 'High', barangay: 'Quirangay', sitio: 'Purok 2 (river crossing)', source: 'Barangay', status: 'Processing', description: 'Sand, boulders and uprooted trees cover the barangay road at the river crossing. Houses beside the channel were buried to the windows; residents are moving to the Quirangay Barangay Hall.' },
+    { h: 26, title: 'Family of five stranded on a rooftop', type: 'Rescue Request', severity: 'Critical', barangay: 'Sua', sitio: 'Purok 4 (river channel)', source: 'Mobile App', status: 'Completed', citizen: true, description: 'Caller says the muddy water is still rising around the house and there are two small children with them.' },
+    { h: 22, title: 'Landslide blocks the Gotob barangay road', type: 'Landslide', severity: 'High', barangay: 'Gotob', sitio: 'Purok 6 (upland)', source: 'Field Responder', status: 'Assigned', description: 'Soil and boulders cover about 30 metres of the barangay road; the road is impassable. Houses below the slope were evacuated; one resident is not yet accounted for.' },
+    { h: 20, title: 'Slope failure and fallen trees close the Barangay 7 (Pob.) road', type: 'Landslide', severity: 'Medium', barangay: 'Barangay 7 (Pob.)', sitio: 'Purok 3', source: 'Police', status: 'Under Verification', description: 'Soil and two coconut trees are blocking both lanes of the barangay road. Chainsaw and clearing team requested.' },
+    { h: 18, title: 'Power line down near the chapel', type: 'Downed Power Line', severity: 'High', barangay: 'Tagaytay', sitio: 'Purok 2', source: 'Citizen Portal', status: 'Submitted', citizen: true, description: 'A live wire is lying on the flooded street in front of the chapel. Children were seen playing nearby. ALECO informed.' },
+    { h: 15, title: 'Farmer not back from the upper slopes', type: 'Missing Person', severity: 'High', barangay: 'Tumpa', sitio: 'Purok 5', source: 'Barangay', status: 'Processing', description: 'Went up to his abaca farm on the slopes before the rain and has not come back. His family last heard from him two days ago. The search waits for the danger-zone clearance.' },
+    { h: 12, title: 'Creek overflows its banks in Cotmon', type: 'Flood', severity: 'High', barangay: 'Cotmon', sitio: 'Purok 2 (creekside)', source: 'Barangay', status: 'Processing', description: 'The creek passed the red (peak) marker this morning. Houses along the creek are flooded knee- to waist-deep; families are moving to the Cotmon Barangay Hall.' },
+    { h: 9, title: 'Rice fields buried in lahar sand a week before harvest', type: 'Agricultural Damage', severity: 'Medium', barangay: 'Tagaytay', sitio: '', source: 'Manual Encoding', status: 'Submitted', unpinned: true, description: 'Farmers report about 35 hectares of palay covered by sand and mud. The Office of the Municipal Agriculturist will assess.' },
+    { h: 6, title: 'Older evacuee with chest pain at the evacuation center', type: 'Medical Emergency', severity: 'High', barangay: 'Ilawod', sitio: 'Camalig Bungkaras Evacuation Center', source: 'Health Office', status: 'Processing', description: 'A 74-year-old woman complained of chest pain. The RHU nurse is with her; an ambulance will bring her to the provincial hospital.' },
+    { h: 4, title: 'No electricity in the upland barangays', type: 'Power Interruption', severity: 'Low', barangay: 'Barangay 5 (Pob.)', sitio: '', source: 'Mobile App', status: 'Submitted', unpinned: true, citizen: true, description: 'Power has been out since the heavy rain. Residents ask when ALECO will restore it.' },
+    { h: 3, title: 'Muddy water inside our house', type: 'Flood', severity: 'Low', barangay: 'Anoling', sitio: 'Purok 3 (river channel)', source: 'Mobile App', status: 'Rejected', citizen: true, rejectNote: 'Same place and time as the Anoling lahar report, which is already being handled.', description: 'Water inside our house, please help.' },
     { d: 9, title: 'Motorcycle and tricycle collision on the national highway', type: 'Vehicular Accident', severity: 'High', barangay: 'Del Rosario', sitio: 'Purok 6', source: 'Police', status: 'Archived', description: 'Two vehicles collided at the curve near the barangay hall. Three persons hurt and brought to the hospital.' },
-    { d: 18, title: 'House fire in Purok 2', type: 'Fire', severity: 'High', barangay: 'Santa Fe', sitio: 'Purok 2', source: 'Fire', status: 'Archived', description: 'One house fully burned and the house next to it partly. The fire was out after 40 minutes. One resident with burns.' },
-    { d: 26, title: 'Flash flood after a night of heavy rain', type: 'Flood', severity: 'Medium', barangay: 'Banuyo', sitio: 'Purok 3', source: 'Barangay', status: 'Completed', description: 'The creek overflowed; 12 families moved to the barangay hall overnight and went home the next day.' },
-    { d: 41, title: 'Small landslide behind Sta. Fe Elementary School', type: 'Landslide', severity: 'Medium', barangay: 'Santa Fe', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Soil slipped onto the back fence of the school. No one hurt; the area is cordoned off.' },
-    { d: 55, title: 'Fire at a copra drier', type: 'Fire', severity: 'Medium', barangay: 'Marifosque', sitio: 'Purok 3', source: 'Fire', status: 'Archived', description: 'A copra drier caught fire; the BFP contained it before it reached the houses.' },
-    { at: '2019-12-03T07:00:00+08:00', ref: 'INC-2019-0001', event: 'Typhoon Tisoy (Kammuri)', title: 'Typhoon Tisoy (Kammuri): houses washed out along the bay front', type: 'Flood', severity: 'Critical', barangay: 'Dao', sitio: 'Bay front', source: 'MDRRMO Hotline', status: 'Archived', description: 'Houses in the bay-front Barangays Dao and Binanuahan were washed out. A week later, 62 families were still in evacuation centres.' },
-    { at: '2023-03-13T14:00:00+08:00', ref: 'INC-2023-0001', title: 'House fire in Purok 4 (Mulac Bugac)', type: 'Fire', severity: 'Medium', barangay: 'Lungib', sitio: 'Purok 4 (Mulac Bugac)', source: 'Fire', status: 'Archived', description: 'One family (6 persons) affected.' },
-    { at: '2024-10-23T08:00:00+08:00', ref: 'INC-2024-0001', event: 'Severe Tropical Storm Kristine (Trami)', title: 'Severe Tropical Storm Kristine (Trami): flooding', type: 'Flood', severity: 'High', barangay: 'Putiao', sitio: '', source: 'MDRRMO Hotline', status: 'Archived', unpinned: true, description: 'Severe flooding across Sorsogon, with 8,658 evacuees province-wide. The provincial social welfare office distributed food packs in Pilar. No barangay-level count was published.' },
-    { at: '2025-01-08T07:30:00+08:00', ref: 'INC-2025-0001', event: 'Shear-line rains', title: 'Minor landslide on the Santa Fe road', type: 'Landslide', severity: 'Medium', barangay: 'Santa Fe', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Shear-line rains. The road was passable only to motorcycles and tricycles; the roads to San Jose and Mabanate were impassable.' },
-    { at: '2025-01-08T09:05:00+08:00', ref: 'INC-2025-0002', event: 'Shear-line rains', title: 'Putiao River reaches the red (peak) marker', type: 'Flood', severity: 'High', barangay: 'Putiao', sitio: 'Riverbank', source: 'Barangay', status: 'Archived', description: 'Shear-line rains. The Putiao River reached the red (peak) marker at 9:05 a.m.' },
-    { at: '2025-03-13T13:00:00+08:00', ref: 'INC-2025-0003', title: 'Fire in Purok 1: 191 houses totally damaged', type: 'Fire', severity: 'Critical', barangay: 'Banuyo', sitio: 'Purok 1', source: 'Fire', status: 'Archived', description: '196 families (588 persons) affected and 191 houses totally damaged. Cause: faulty electrical wiring. Total assistance of PHP 13.87 million, PHP 2.11 million of it from the LGU.' },
+    { d: 18, title: 'House fire in Purok 2', type: 'Fire', severity: 'High', barangay: 'Quitinday', sitio: 'Purok 2', source: 'Fire', status: 'Archived', description: 'One house fully burned and the house next to it partly. The fire was out after 40 minutes. One resident with burns.' },
+    { d: 26, title: 'Flash flood after a night of heavy rain', type: 'Flood', severity: 'Medium', barangay: 'Barangay 1 (Pob.)', sitio: 'Purok 3', source: 'Barangay', status: 'Completed', description: 'The creek overflowed; 12 families moved to the barangay hall overnight and went home the next day.' },
+    { d: 41, title: 'Small landslide behind the Quitinday chapel', type: 'Landslide', severity: 'Medium', barangay: 'Quitinday', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Soil slipped onto the back fence of the chapel. No one hurt; the area is cordoned off.' },
+    { d: 55, title: 'Fire at a copra drier', type: 'Fire', severity: 'Medium', barangay: 'Barangay 3 (Pob.)', sitio: 'Purok 3', source: 'Fire', status: 'Archived', description: 'A copra drier caught fire; the BFP contained it before it reached the houses.' },
+    { at: '2023-06-09T08:00:00+08:00', ref: 'INC-2023-0001', event: 'Mayon Volcano unrest (June 2023)', title: 'Mayon unrest: families inside the 6-km danger zone evacuated', type: 'Other', severity: 'Critical', barangay: 'Anoling', sitio: '', source: 'MDRRMO Hotline', status: 'Archived', unpinned: true, description: 'PHIVOLCS raised Alert Level 3 over Mayon Volcano. Families living in the parts of Anoling, Quirangay, Sua and Tumpa inside the 6-km permanent danger zone were evacuated; Baligang Elementary School hosted evacuees (DSWD).' },
+    { at: '2026-10-20T08:00:00+08:00', ref: 'INC-2026-0001', event: 'Mayon evacuation (October 2026)', title: 'Mayon evacuation: families moved to the evacuation centers', type: 'Other', severity: 'High', barangay: 'Anoling', sitio: '', source: 'MDRRMO Hotline', status: 'Archived', unpinned: true, description: 'Families moved to the Camalig Bungkaras Evacuation Center and Tagaytay Elementary School. DSWD Bicol cash-for-work paid evacuees, including Brgy. Anoling residents, PHP 5,005 for 11 days (Daily Tribune, PNA).' },
 ];
 const incRef = (i) => `INC-${YEAR}-${pad(101 + i, 4)}`;
-const REPORTED_BY = { Barangay: (b) => `Brgy. ${b} BDRRMC`, Police: () => 'PNP Pilar desk officer', Fire: () => 'BFP Pilar Fire Station', 'Health Office': () => 'RHU Pilar', 'MDRRMO Hotline': () => 'MDRRMO hotline operator' };
+const REPORTED_BY = { Barangay: (b) => `Brgy. ${b} BDRRMC`, Police: () => 'PNP Camalig desk officer', Fire: () => 'BFP Camalig Fire Station', 'Health Office': () => 'RHU Camalig', 'MDRRMO Hotline': () => 'MDRRMO hotline operator' };
 
 function seedIncidents() {
     const r = rng(SEED);
@@ -334,22 +334,23 @@ function findIncident(ref) {
 
 /* ---------- evacuation centres ---------- */
 
-// Public schools (config/pilar.php schools, in their own barangay) and
-// barangay halls / covered courts. Capacity in persons.
+// The centres named in published reports (config/camalig.php
+// evacuation_centers; the Bungkaras centre's barangay is a demo placement)
+// and barangay halls / covered courts. Capacity in persons.
 const CENTER_SPECS = [
-    ['Pilar I Central School', 'Dao', 'Brgy. Dao (Poblacion), Pilar, Sorsogon', 450, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Kitchen Facility', 'Relief Distribution Point']],
-    ['Pilar National Comprehensive High School', 'Marifosque', 'Brgy. Marifosque (Poblacion), Pilar, Sorsogon', 600, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Medical Station', 'Kitchen Facility', 'PWD-Accessible', 'Security Post', 'Relief Distribution Point']],
-    ['Binanuahan Elementary School', 'Binanuahan', 'Brgy. Binanuahan (Poblacion), Pilar, Sorsogon', 180, 'Processing', ['Potable Water', 'Toilets', 'Electricity']],
-    ['San Antonio (Sapa) Covered Court', 'San Antonio (Sapa)', 'Beside the barangay hall, Brgy. San Antonio (Sapa)', 220, 'Processing', ['Toilets', 'Electricity', 'Security Post']],
-    ['Mabanate Barangay Hall', 'Mabanate', 'Purok 1, Brgy. Mabanate', 52, 'Processing', ['Potable Water', 'Toilets']],
-    ['Pilar II Central School', 'Putiao', 'Brgy. Putiao, Pilar, Sorsogon', 300, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Kitchen Facility']],
-    ['San Rafael National High School', 'San Rafael', 'Brgy. San Rafael, Pilar, Sorsogon', 320, 'Archived', ['Toilets', 'Electricity']],
-    ['Abucay National High School', 'Abucay', 'Brgy. Abucay, Pilar, Sorsogon', 280, 'Draft', ['Toilets', 'PWD-Accessible'], false],
-    ['Salvacion National High School', 'Salvacion', 'Brgy. Salvacion, Pilar, Sorsogon', 350, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
-    ['Tingco National High School', 'Inapugan', 'Brgy. Inapugan, Pilar, Sorsogon', 300, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
-    ['Lungib National High School', 'Lungib', 'Brgy. Lungib, Pilar, Sorsogon', 280, 'Draft', ['Toilets', 'Electricity']],
-    ['Sta. Fe Elementary School', 'Santa Fe', 'Brgy. Santa Fe, Pilar, Sorsogon', 160, 'Draft', ['Potable Water', 'Toilets']],
-    ['San Jose Barangay Hall', 'San Jose', 'Purok 2, Brgy. San Jose', 60, 'Processing', ['Potable Water', 'Toilets']],
+    ['Camalig Bungkaras Evacuation Center', 'Ilawod', 'Camalig, Albay', 600, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Medical Station', 'Kitchen Facility', 'PWD-Accessible', 'Security Post', 'Relief Distribution Point']],
+    ['Baligang Elementary School', 'Baligang', 'Brgy. Baligang, Camalig, Albay', 450, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Kitchen Facility', 'Relief Distribution Point']],
+    ['Tagaytay Elementary School', 'Tagaytay', 'Brgy. Tagaytay, Camalig, Albay', 300, 'Processing', ['Potable Water', 'Toilets', 'Electricity']],
+    ['Anoling Covered Court', 'Anoling', 'Beside the barangay hall, Brgy. Anoling', 220, 'Processing', ['Toilets', 'Electricity', 'Security Post']],
+    ['Gotob Barangay Hall', 'Gotob', 'Purok 1, Brgy. Gotob', 52, 'Processing', ['Potable Water', 'Toilets']],
+    ['Quirangay Barangay Hall', 'Quirangay', 'Purok 1, Brgy. Quirangay', 120, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Kitchen Facility']],
+    ['Sua Covered Court', 'Sua', 'Brgy. Sua, Camalig, Albay', 220, 'Archived', ['Toilets', 'Electricity']],
+    ['Bantonan Covered Court', 'Bantonan', 'Brgy. Bantonan, Camalig, Albay', 200, 'Draft', ['Toilets', 'PWD-Accessible'], false],
+    ['Salugan Barangay Hall', 'Salugan', 'Brgy. Salugan, Camalig, Albay', 150, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
+    ['Manawan Covered Court', 'Manawan', 'Brgy. Manawan, Camalig, Albay', 220, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
+    ['Palanog Barangay Hall', 'Palanog', 'Brgy. Palanog, Camalig, Albay', 120, 'Draft', ['Toilets', 'Electricity']],
+    ['Quitinday Chapel', 'Quitinday', 'Brgy. Quitinday, Camalig, Albay', 100, 'Draft', ['Potable Water', 'Toilets']],
+    ['Barangay 7 (Pob.) Barangay Hall', 'Barangay 7 (Pob.)', 'Purok 2, Brgy. Barangay 7 (Pob.)', 60, 'Processing', ['Potable Water', 'Toilets']],
 ];
 
 function seedCenters() {
@@ -377,7 +378,7 @@ function findCenter(ref) {
 
 /* ---------- the family registry (check-in lookup) ---------- */
 
-const REG_HOMES = ['Dao', 'Binanuahan', 'San Antonio (Sapa)', 'Mabanate', 'Banuyo', 'Putiao', 'Dao', 'Binanuahan', 'Marifosque', 'San Jose', 'San Rafael'];
+const REG_HOMES = ['Tumpa', 'Barangay 2 (Pob.)', 'Anoling', 'Gotob', 'Barangay 1 (Pob.)', 'Cotmon', 'Tumpa', 'Barangay 2 (Pob.)', 'Barangay 3 (Pob.)', 'Barangay 7 (Pob.)', 'Sua'];
 
 function seedRegistry() {
     const r = rng(SEED + 7);
@@ -386,8 +387,8 @@ function seedRegistry() {
         const barangay = REG_HOMES[i % REG_HOMES.length];
         const { last, members } = makeHousehold(r);
         return {
-            id: 1201 + i, ref: `FAM-PIL-${pad(1201 + i, 5)}`, label: `${last} Family`, surname: last, barangay,
-            sitio: `Purok ${int(r, 1, 7)}`, household_ref: `HH-PIL-${pad(3401 + i, 5)}`, verification: r() < 0.8 ? 'Verified' : 'For Verification',
+            id: 1201 + i, ref: `FAM-CML-${pad(1201 + i, 5)}`, label: `${last} Family`, surname: last, barangay,
+            sitio: `Purok ${int(r, 1, 7)}`, household_ref: `HH-CML-${pad(3401 + i, 5)}`, verification: r() < 0.8 ? 'Verified' : 'For Verification',
             members: members.map((m) => ({ ...m, individual_id: individual++, occupation_on_record: m.age >= 18 && r() < 0.6 })),
         };
     });
@@ -396,15 +397,15 @@ function seedRegistry() {
 /* ---------- evacuees ---------- */
 
 const STAY_PLAN = [
-    ['EVC-001', 16, ['Dao', 'Dao', 'Dao', 'Banuyo'], false],
-    ['EVC-002', 16, ['Dao', 'Binanuahan', 'Marifosque', 'Banuyo'], false],
-    ['EVC-003', 7, ['Binanuahan'], false],
-    ['EVC-004', 7, ['San Antonio (Sapa)'], false],
-    ['EVC-005', 15, ['Mabanate'], false],
-    ['EVC-006', 6, ['Putiao'], false],
-    ['EVC-013', 3, ['San Jose'], false],
-    ['EVC-007', 4, ['San Rafael'], true],
-    ['EVC-001', 4, ['Dao'], true],
+    ['EVC-001', 16, ['Tumpa', 'Tumpa', 'Tumpa', 'Barangay 1 (Pob.)'], false],
+    ['EVC-002', 16, ['Tumpa', 'Barangay 2 (Pob.)', 'Barangay 3 (Pob.)', 'Barangay 1 (Pob.)'], false],
+    ['EVC-003', 7, ['Barangay 2 (Pob.)'], false],
+    ['EVC-004', 7, ['Anoling'], false],
+    ['EVC-005', 15, ['Gotob'], false],
+    ['EVC-006', 6, ['Cotmon'], false],
+    ['EVC-013', 3, ['Barangay 7 (Pob.)'], false],
+    ['EVC-007', 4, ['Sua'], true],
+    ['EVC-001', 4, ['Tumpa'], true],
 ];
 const INCOMES = ['Below 5,000', '5,000 - 9,999', '5,000 - 9,999', '10,000 - 14,999', '15,000 and above'];
 
@@ -419,9 +420,9 @@ function seedEvacuees() {
             const barangay = pick(r, homes);
             const linked = r() < 0.6 ? reg.find((x) => x.barangay === barangay && !used.has(x.id)) : null;
             if (linked) used.add(linked.id);
-            const coastal = COASTAL.has(barangay);
+            const nearMayon = NEAR_MAYON.has(barangay);
             const base = linked ? linked.members.map((m) => ({ ...m })) : makeHousehold(r).members;
-            const members = base.map((m) => enrich(r, m, coastal, ids));
+            const members = base.map((m) => enrich(r, m, nearMayon, ids));
             const head = members.find((m) => m.is_head) || members[0];
             const n = rows.length + 1;
             const checkedIn = hoursAgo(int(r, 22, 36) + r());
@@ -435,13 +436,13 @@ function seedEvacuees() {
                 faced: {
                     serial: `FACED-${YEAR}-${pad(n, 4)}`, contact: mobile(r), monthly_income: pick(r, INCOMES),
                     house_ownership: pick(r, ['Owner', 'Owner', 'Owner', 'Renter', 'Sharer', 'Informal Settler']),
-                    shelter_damage: pick(r, coastal ? ['Partially Damaged', 'Partially Damaged', 'Totally Damaged', 'None'] : ['None', 'None', 'Partially Damaged']),
+                    shelter_damage: pick(r, nearMayon ? ['Partially Damaged', 'Partially Damaged', 'Totally Damaged', 'None'] : ['None', 'None', 'Partially Damaged']),
                     is_4ps: r() < 0.35, is_ip: false, ip_ethnicity: null,
                 },
             });
         }
     });
-    // Three families moved from the crowded Mabanate hall to the high school.
+    // Three families moved from the crowded Gotob hall to the high school.
     rows.filter((f) => f.center_ref === 'EVC-005' && f.status === 'Processing').slice(0, 3).forEach((f) => {
         f.movements.push({ verb: 'transfer', from: 'EVC-005', to: 'EVC-002', at: hoursAgo(int(r, 12, 16) + r()) });
         f.center_ref = 'EVC-002';
@@ -493,7 +494,7 @@ function setHead(f, member) {
 
 // name, category, quantity, unit, readiness, barangay, movements [incident index | null, qty, deployed hours ago, returned hours ago?]
 const RESOURCE_SPECS = [
-    ['Rubber boat with outboard motor', 'Rescue Equipment', 3, 'boat', 'Ready', null, [[0, 1, 29], [1, 1, 27], [2, 1, 25, 18]]],
+    ['Rescue truck (6x6)', 'Vehicles', 3, 'unit', 'Ready', null, [[0, 1, 29], [1, 1, 27], [2, 1, 25, 18]]],
     ['Life vest', 'Rescue Equipment', 60, 'piece', 'Ready', null, [[0, 14, 29], [1, 10, 27]]],
     ['Chainsaw', 'Clearing Equipment', 4, 'unit', 'Ready', null, [[3, 1, 21], [4, 1, 19]]],
     ['Generator set (5 kVA)', 'Power', 5, 'unit', 'Ready', null, [[null, 3, 30]]],
@@ -507,8 +508,9 @@ const RESOURCE_SPECS = [
     ['Family food pack (stockpile)', 'Relief Goods', 1200, 'pack', 'Ready', null, []],
     ['Bottled water (6 L)', 'Relief Goods', 400, 'gallon', 'Ready', null, []],
     ['Fire hose (50 ft)', 'Firefighting', 8, 'length', 'Ready', null, [[13, 4, 18 * 24, 18 * 24 - 2]]],
-    ['Barangay rescue banca', 'Rescue Equipment', 1, 'boat', 'Needs repair', 'Guiron', []],
-    ['Barangay first aid kit', 'Medical', 5, 'kit', 'Ready', 'Binanuahan', [[1, 2, 26]]],
+    ['Barangay rescue service vehicle', 'Vehicles', 1, 'unit', 'Needs repair', 'Sua', []],
+    ['Barangay first aid kit', 'Medical', 5, 'kit', 'Ready', 'Quirangay', [[1, 2, 26]]],
+    ['N95 face mask (box of 20)', 'Medical', 300, 'box', 'Ready', null, [[null, 60, 28]]],
 ];
 
 function seedResources() {
@@ -549,9 +551,9 @@ function findResource(ref) {
 
 const RELIEF_ITEMS = {
     food: ['Family Food Pack', 'pack', 680, 'DSWD Field Office V'],
-    hygiene: ['Hygiene Kit', 'kit', 450, 'MSWDO Pilar'],
+    hygiene: ['Hygiene Kit', 'kit', 450, 'MSWDO Camalig'],
     sleeping: ['Sleeping Kit', 'kit', 520, 'DSWD Field Office V'],
-    water: ['Bottled Water (6 L)', 'gallon', 85, 'Municipal Government of Pilar'],
+    water: ['Bottled Water (6 L)', 'gallon', 85, 'Municipal Government of Camalig'],
 };
 
 function seedRelief() {
@@ -576,13 +578,13 @@ function seedRelief() {
     // Families who stayed home in flooded puroks, served at the barangay hall.
     for (let k = 0; k < 6; k += 1) {
         const { members } = makeHousehold(r);
-        const barangay = k < 4 ? 'Dao' : 'Binanuahan';
+        const barangay = k < 4 ? 'Tumpa' : 'Barangay 2 (Pob.)';
         give({ head_name: members[0].name, barangay }, OP1, 'food', k < 4, 13 + r() * 3, { location: `Brgy. ${barangay} hall` });
     }
     // The flash flood last month.
     for (let k = 0; k < 6; k += 1) {
         const { members } = makeHousehold(r);
-        give({ head_name: members[0].name, barangay: 'Banuyo' }, OP_PAST, 'food', true, 25 * 24 + r() * 8, { location: 'Brgy. Banuyo hall' });
+        give({ head_name: members[0].name, barangay: 'Barangay 1 (Pob.)' }, OP_PAST, 'food', true, 25 * 24 + r() * 8, { location: 'Brgy. Barangay 1 (Pob.) hall' });
     }
     return rows.sort(newestFirst('created_at'));
 }
@@ -598,21 +600,19 @@ function reliefRow(d) {
 
 // barangay, sector, units, cost, incident index, hours ago, status, notes
 const DAMAGE_SPECS = [
-    ['Dao', 'Housing', 46, 2300000, 0, 20, 'Submitted', '31 houses partially and 15 totally damaged along the bay front (Purok 1 and 2).'],
-    ['Binanuahan', 'Housing', 28, 980000, 1, 18, 'Submitted', 'Houses along the bay washed out or flooded to the windows; walls and appliances damaged.'],
-    ['Guiron', 'Fisheries', 22, 660000, null, 16, 'Submitted', '22 small bancas damaged or lost; fish cages and mud-crab pens along the shore destroyed.'],
-    ['Mabanate', 'Infrastructure', 1, 450000, 3, 15, 'Submitted', 'About 30 metres of barangay road buried by the landslide; slope protection needed.'],
-    ['San Antonio (Sapa)', 'Housing', 15, 600000, 2, 14, 'Submitted', 'Houses near the shore flooded to the roof; four totally damaged.'],
-    ['Dao', 'Business', 9, 380000, null, 13, 'Submitted', 'Nine sari-sari stores and a bakery near the public market flooded; stock lost.'],
-    ['Marifosque', 'Agriculture', 18, 540000, null, 12, 'Submitted', 'Coconut and banana trees toppled on about 18 hectares.'],
-    ['Lumbang', 'Livestock', 40, 220000, null, 11, 'Submitted', '40 heads of swine, goats and poultry lost to the flood.'],
-    ['Putiao', 'Infrastructure', 2, 820000, 7, 10, 'Submitted', 'About 40 metres of riverbank along the Putiao River scoured and a drainage culvert damaged; slope protection needed.'],
-    ['San Rafael', 'Agriculture', 35, 1750000, 8, 7, 'Submitted', 'About 35 hectares of palay at the maturing stage submerged; expected yield loss of 60 to 80 percent.'],
-    ['Inapugan', 'Fisheries', 6, 310000, null, 6, 'Submitted', 'Dikes of six prawn and mud-crab ponds breached; stock washed out.'],
-    ['Santa Fe', 'Housing', 2, 350000, 13, 17 * 24, 'Approved', 'One house fully burned and the next house partly burned.'],
-    ['Banuyo', 'Infrastructure', 1, 180000, 14, 25 * 24, 'Approved', 'Footbridge over the creek washed out.'],
-    // On record: the Banuyo fire of 13 March 2025 (config/pilar.php hazard_history).
-    ['Banuyo', 'Housing', 191, null, 'INC-2025-0003', '2025-03-15T10:00:00+08:00', 'Approved', '191 houses totally damaged; 196 families (588 persons) affected. Cause: faulty electrical wiring. Total assistance PHP 13.87 million (PHP 2.11 million from the LGU).', 'DMG-2025-0001'],
+    ['Anoling', 'Housing', 46, 2300000, 0, 20, 'Submitted', '31 houses partially and 15 totally buried or damaged by lahar along the river channel (Purok 3 and 4).'],
+    ['Quirangay', 'Housing', 28, 980000, 1, 18, 'Submitted', 'Houses beside the channel buried to the windows in sand and mud; walls and appliances damaged.'],
+    ['Quirangay', 'Infrastructure', 1, 660000, 1, 16, 'Submitted', 'About 60 metres of barangay road and the river crossing buried in lahar deposits; clearing and a spillway needed.'],
+    ['Gotob', 'Infrastructure', 1, 450000, 3, 15, 'Submitted', 'About 30 metres of barangay road buried by the landslide; slope protection needed.'],
+    ['Sua', 'Housing', 15, 600000, 2, 14, 'Submitted', 'Houses near the channel flooded with mud to the roof; four totally damaged.'],
+    ['Tumpa', 'Business', 9, 380000, null, 13, 'Submitted', 'Nine sari-sari stores and a pinangat stall near the chapel flooded with mud; stock lost.'],
+    ['Barangay 3 (Pob.)', 'Agriculture', 18, 540000, null, 12, 'Submitted', 'Coconut, abaca and banana plants toppled on about 18 hectares.'],
+    ['Tagaytay', 'Livestock', 40, 220000, null, 11, 'Submitted', '40 heads of swine, goats and poultry lost to the lahar.'],
+    ['Cotmon', 'Infrastructure', 2, 820000, 7, 10, 'Submitted', 'About 40 metres of creek bank scoured and a drainage culvert damaged; slope protection needed.'],
+    ['Tagaytay', 'Agriculture', 35, 1750000, 8, 7, 'Submitted', 'About 35 hectares of palay at the maturing stage covered by lahar sand; expected yield loss of 60 to 80 percent.'],
+    ['Salugan', 'Agriculture', 6, 310000, null, 6, 'Submitted', 'Ashfall on six hectares of vegetables (pechay, eggplant and pole beans); leaves burned and the harvest lost.'],
+    ['Quitinday', 'Housing', 2, 350000, 13, 17 * 24, 'Approved', 'One house fully burned and the next house partly burned.'],
+    ['Barangay 1 (Pob.)', 'Infrastructure', 1, 180000, 14, 25 * 24, 'Approved', 'Footbridge over the creek washed out.'],
 ];
 
 function seedDamage() {
@@ -640,31 +640,31 @@ function applyDamage(d, body, create) {
 /* ---------- public alerts ---------- */
 
 const ALERT_SPECS = [
-    { h: 40, type: 'Typhoon', level: 'Warning', status: 'Released', barangays: [], channels: ['in_app', 'sms'],
-        title_en: 'Typhoon Ambo: Signal No. 3 raised over Pilar', title_fil: 'Bagyong Ambo: Nakataas ang Signal No. 3 sa Pilar',
-        body_en: 'Typhoon Ambo is expected to cross Sorsogon within 24 hours with strong winds and heavy rain. Secure your homes, keep your phones charged and be ready to evacuate when your barangay calls.',
-        body_fil: 'Inaasahang tatawid sa Sorsogon ang Bagyong Ambo sa loob ng 24 oras na may malakas na hangin at ulan. Ihanda ang inyong bahay, i-charge ang mga cellphone at maging handa sa paglikas kapag tumawag ang barangay.' },
-    { h: 38, type: 'Storm Surge', level: 'Critical', status: 'Released', barangays: SHORE, channels: ['in_app', 'sms'], expiresH: -12,
-        title_en: 'Storm surge warning for the coastal barangays', title_fil: 'Babala sa daluyong para sa mga barangay sa baybayin',
-        body_en: 'Waves up to 2 metres above normal tide are possible along Pilar Bay. Families living along the bay front must move to the evacuation centres now.',
-        body_fil: 'Maaaring umabot ng 2 metro ang taas ng alon sa baybayin. Ang mga pamilyang nakatira malapit sa dagat ay dapat lumikas na sa mga evacuation center.' },
-    { h: 36, type: 'Evacuation', level: 'Warning', status: 'Released', barangays: [...SHORE, 'Putiao', 'San Jose', 'Mabanate'], channels: ['in_app', 'sms', 'email'],
-        title_en: 'Pre-emptive evacuation of low-lying and coastal areas', title_fil: 'Pre-emptive na paglikas sa mabababa at baybaying lugar',
-        body_en: 'The Municipal DRRM Council orders the pre-emptive evacuation of families in low-lying and coastal puroks. Bring your important papers, medicines and food for three days.',
-        body_fil: 'Iniuutos ng Municipal DRRM Council ang pre-emptive na paglikas ng mga pamilya sa mabababa at baybaying purok. Dalhin ang mahahalagang papeles, gamot at pagkain para sa tatlong araw.' },
-    { h: 12.5, type: 'Flood', level: 'Critical', status: 'Released', barangays: ['Putiao'], channels: ['in_app', 'sms'],
-        title_en: 'Putiao River at the red (peak) marker', title_fil: 'Nasa pulang marka na ang Ilog Putiao',
-        body_en: 'The Putiao River has reached the red (peak) marker. Families along the riverbank must move to Pilar II Central School now.',
-        body_fil: 'Umabot na sa pulang marka ang Ilog Putiao. Ang mga pamilyang nakatira sa pampang ng ilog ay dapat lumikas na sa Pilar II Central School.' },
-    { h: 44, type: 'Gale Warning', level: 'Advisory', status: 'Cancelled', cancelledH: 41, barangays: [], channels: ['in_app'],
-        title_en: 'Sea travel suspended', title_fil: 'Suspendido ang biyahe sa dagat',
-        body_en: 'All sea travel from Pilar port is suspended until further notice.',
-        body_fil: 'Suspendido ang lahat ng biyahe sa dagat mula sa pantalan ng Pilar hanggang sa susunod na abiso.' },
+    { h: 40, type: 'Rainfall', level: 'Warning', status: 'Released', barangays: [], channels: ['in_app', 'sms'],
+        title_en: 'Heavy rain over Mayon: lahar watch for Camalig', title_fil: 'Malakas na ulan sa Mayon: bantayan ang lahar sa Camalig',
+        body_en: 'PAGASA expects heavy rain over Mayon Volcano in the next 24 hours. Lahar may flow down the river channels. Keep your phones charged and be ready to evacuate when your barangay calls.',
+        body_fil: 'Inaasahan ng PAGASA ang malakas na ulan sa Bulkang Mayon sa susunod na 24 oras. Maaaring dumaloy ang lahar sa mga daluyan ng ilog. I-charge ang mga cellphone at maging handa sa paglikas kapag tumawag ang barangay.' },
+    { h: 38, type: 'Lahar', level: 'Critical', status: 'Released', barangays: SHORE, channels: ['in_app', 'sms'], expiresH: -12,
+        title_en: 'Lahar warning: river-channel puroks to evacuate', title_fil: 'Babala sa lahar: lumikas ang mga purok sa daluyan ng ilog',
+        body_en: 'Lahar is flowing down the river channels from Mayon. Families living beside the channels in Anoling, Quirangay, Sua and Tumpa must move to the evacuation centres now. Do not cross the river channels.',
+        body_fil: 'Dumadaloy ang lahar mula sa Mayon sa mga daluyan ng ilog. Ang mga pamilyang nakatira sa tabi ng daluyan sa Anoling, Quirangay, Sua at Tumpa ay dapat lumikas na sa mga evacuation center. Huwag tumawid sa mga daluyan ng ilog.' },
+    { h: 36, type: 'Evacuation', level: 'Warning', status: 'Released', barangays: [...SHORE, 'Cotmon', 'Barangay 7 (Pob.)', 'Gotob'], channels: ['in_app', 'sms', 'email'],
+        title_en: 'Pre-emptive evacuation of the river-channel and low-lying puroks', title_fil: 'Pre-emptive na paglikas sa mga purok sa daluyan ng ilog at mabababang lugar',
+        body_en: 'The Municipal DRRM Council orders the pre-emptive evacuation of families in the river-channel and low-lying puroks. Bring your important papers, medicines and food for three days.',
+        body_fil: 'Iniuutos ng Municipal DRRM Council ang pre-emptive na paglikas ng mga pamilya sa mga purok sa daluyan ng ilog at mabababang lugar. Dalhin ang mahahalagang papeles, gamot at pagkain para sa tatlong araw.' },
+    { h: 12.5, type: 'Flood', level: 'Critical', status: 'Released', barangays: ['Cotmon'], channels: ['in_app', 'sms'],
+        title_en: 'Cotmon creek at the red (peak) marker', title_fil: 'Nasa pulang marka na ang sapa sa Cotmon',
+        body_en: 'The creek in Cotmon has reached the red (peak) marker. Families along the creek must move to the Cotmon Barangay Hall now.',
+        body_fil: 'Umabot na sa pulang marka ang sapa sa Cotmon. Ang mga pamilyang nakatira sa tabi ng sapa ay dapat lumikas na sa Cotmon Barangay Hall.' },
+    { h: 44, type: 'Ashfall', level: 'Advisory', status: 'Cancelled', cancelledH: 41, barangays: [], channels: ['in_app'],
+        title_en: 'Ashfall advisory from Mayon Volcano', title_fil: 'Abiso sa ashfall mula sa Bulkang Mayon',
+        body_en: 'Light ashfall is possible in the barangays nearest the volcano. Wear a face mask outdoors and cover water containers.',
+        body_fil: 'Posible ang mahinang ashfall sa mga barangay na pinakamalapit sa bulkan. Magsuot ng face mask sa labas at takpan ang mga lalagyan ng tubig.' },
     { h: 34, type: 'Class Suspension', level: 'Advisory', status: 'Released', barangays: [], channels: ['in_app', 'sms'], expiresH: 2,
         title_en: 'No classes at all levels', title_fil: 'Walang pasok sa lahat ng antas',
-        body_en: 'Classes at all levels, public and private, are suspended while Typhoon Ambo passes.',
-        body_fil: 'Suspendido ang klase sa lahat ng antas, pampubliko at pribado, habang dumadaan ang Bagyong Ambo.' },
-    { h: 1, type: 'Rainfall', level: 'Watch', status: 'Draft', barangays: [...LANDSLIDE, 'Sacnangan'], channels: ['in_app'],
+        body_en: 'Classes at all levels, public and private, are suspended while the lahar warning is in effect.',
+        body_fil: 'Suspendido ang klase sa lahat ng antas, pampubliko at pribado, habang may babala sa lahar.' },
+    { h: 1, type: 'Rainfall', level: 'Watch', status: 'Draft', barangays: [...LANDSLIDE, 'Barangay 5 (Pob.)'], channels: ['in_app'],
         title_en: 'Orange rainfall warning: landslide watch for upland barangays', title_fil: 'Orange rainfall warning: bantayan ang pagguho ng lupa sa mga barangay sa bundok',
         body_en: 'Heavy rain continues over the uplands. Families living below slopes should watch for cracks, leaning trees and muddy water, and move to safer ground.',
         body_fil: 'Patuloy ang malakas na ulan sa kabundukan. Ang mga pamilyang nakatira sa ibaba ng dalisdis ay dapat magbantay sa mga bitak, nakahilig na puno at maputik na tubig, at lumipat sa ligtas na lugar.' },
@@ -716,16 +716,18 @@ function findAlert(ref) {
 
 /* ---------- hotlines ---------- */
 
-// Only published numbers (config/pilar.php hotlines) and the national 911.
+// Only published numbers (config/camalig.php hotlines) and the national 911.
 // Never make up a number for a real office.
 const HOTLINE_ROLES = {
-    'Pilar MDRRMO': 'Municipal Disaster Risk Reduction and Management Office',
-    'Sorsogon Province DRRMO': 'Provincial Disaster Risk Reduction and Management Office',
-    'SORECO II': 'Electric cooperative serving Pilar (power interruptions)',
-    'Office of Civil Defense V / RDRRMC Bicol': 'Regional Disaster Risk Reduction and Management Council',
+    'Camalig MDRRMO': 'Municipal Disaster Risk Reduction and Management Office',
+    "Mayor's Office": 'Office of the Municipal Mayor',
+    MSWDO: 'Municipal Social Welfare and Development Office (relief and evacuees)',
+    'Municipal Health Office': 'Rural Health Unit (medical emergencies)',
+    'BFP Camalig': 'Bureau of Fire Protection, Camalig Fire Station',
+    'PNP Camalig': 'Philippine National Police, Camalig Municipal Police Station',
 };
 function seedHotlines() {
-    const published = (fixtures.pilar?.hotlines || []).map((h) => {
+    const published = (fixtures.camalig?.hotlines || []).map((h) => {
         const office = String(h.office).replace(/\s*\(.*\)\s*$/, '');
         return [office, HOTLINE_ROLES[office] || null, h.number];
     });
@@ -740,21 +742,21 @@ function seedHotlines() {
 // vulnerable ≈ 27 % (children, older persons, PWDs, pregnant women); evacuation
 // capacity is the capacity of the centres listed in the barangay.
 const VUL_SPECS = [
-    ['Dao', ['Typhoon', 'Flooding'], 0.55, 72, 'High', 95, 60, 'Approved'],
-    ['Binanuahan', ['Typhoon', 'Flooding'], 0.6, 58, 'High', 80, 64, 'Approved'],
-    ['Banuyo', ['Typhoon', 'Flooding', 'Fire'], 0.4, 63, 'High', 90, 70, 'Approved'],
-    ['San Antonio (Sapa)', ['Typhoon', 'Flooding'], 0.5, 46, 'Critical', 85, 75, 'Approved'],
-    ['Guiron', ['Typhoon', 'Flooding'], 0.55, 44, 'High', 70, 81, 'Approved'],
-    ['Mabanate', ['Landslide', 'Typhoon', 'Road Isolation'], 0.35, 41, 'High', 70, 90, 'Approved'],
-    ['San Jose', ['Landslide', 'Typhoon', 'Road Isolation'], 0.3, 48, 'High', 75, 95, 'Approved'],
-    ['Santa Fe', ['Landslide', 'Typhoon', 'Fire'], 0.25, 59, 'Moderate', 75, 100, 'Approved'],
-    ['Putiao', ['Flooding', 'Flash Flood', 'Typhoon'], 0.35, 66, 'High', 80, 110, 'Approved'],
-    ['Marifosque', ['Typhoon', 'Flooding'], 0.3, 70, 'Moderate', 75, 115, 'Approved'],
-    ['San Rafael', ['Flooding', 'Typhoon', 'Drought'], 0.3, 55, 'Moderate', 70, 120, 'Draft'],
-    ['Lungib', ['Typhoon', 'Fire'], 0.2, 61, 'Moderate', 65, 130, 'Approved'],
-    ['Sacnangan', ['Landslide', 'Road Isolation', 'Drought'], 0.2, 38, 'Low', 55, 140, 'Draft'],
+    ['Tumpa', ['Volcanic Eruption', 'Lahar', 'Ashfall'], 0.55, 72, 'High', 95, 60, 'Approved'],
+    ['Barangay 2 (Pob.)', ['Ashfall', 'Typhoon', 'Flooding'], 0.6, 58, 'High', 80, 64, 'Approved'],
+    ['Barangay 1 (Pob.)', ['Ashfall', 'Typhoon', 'Fire'], 0.4, 63, 'High', 90, 70, 'Approved'],
+    ['Anoling', ['Volcanic Eruption', 'Lahar', 'Ashfall'], 0.5, 46, 'Critical', 85, 75, 'Approved'],
+    ['Barangay 4 (Pob.)', ['Ashfall', 'Typhoon', 'Flooding'], 0.55, 44, 'High', 70, 81, 'Approved'],
+    ['Gotob', ['Landslide', 'Typhoon', 'Road Isolation'], 0.35, 41, 'High', 70, 90, 'Approved'],
+    ['Barangay 7 (Pob.)', ['Landslide', 'Typhoon', 'Road Isolation'], 0.3, 48, 'High', 75, 95, 'Approved'],
+    ['Quitinday', ['Landslide', 'Typhoon', 'Fire'], 0.25, 59, 'Moderate', 75, 100, 'Approved'],
+    ['Cotmon', ['Flooding', 'Flash Flood', 'Typhoon'], 0.35, 66, 'High', 80, 110, 'Approved'],
+    ['Barangay 3 (Pob.)', ['Ashfall', 'Typhoon', 'Flooding'], 0.3, 70, 'Moderate', 75, 115, 'Approved'],
+    ['Sua', ['Flooding', 'Typhoon', 'Drought'], 0.3, 55, 'Moderate', 70, 120, 'Draft'],
+    ['Palanog', ['Typhoon', 'Fire'], 0.2, 61, 'Moderate', 65, 130, 'Approved'],
+    ['Barangay 5 (Pob.)', ['Landslide', 'Road Isolation', 'Drought'], 0.2, 38, 'Low', 55, 140, 'Draft'],
     ['Del Rosario', ['Typhoon', 'Fire'], 0.12, 70, 'Low', 70, 150, 'Approved'],
-    ['Lourdes', ['Typhoon', 'Landslide'], 0.15, 74, 'Low', 80, 160, 'Draft'],
+    ['Libod', ['Typhoon', 'Landslide'], 0.15, 74, 'Low', 80, 160, 'Draft'],
 ];
 const centreCapacity = (barangay) => CENTER_SPECS.filter((c) => c[1] === barangay).reduce((n, c) => n + c[3], 0);
 
@@ -814,22 +816,22 @@ function categoryOf(kind, status, current = null) {
     return current ?? (kind === 'missing' ? 'missing' : kind === 'injured' ? 'injured' : 'dead');
 }
 const outcomeOf = (p) => p.outcome ?? categoryOf(p.kind, p.status);
-const livesOf = (p) => p.home_scope ?? (p.registry_ref ? 'pilar' : null);
+const livesOf = (p) => p.home_scope ?? (p.registry_ref ? 'camalig' : null);
 const whenOf = (p) => p.occurred_at || p.last_seen_at || p.recorded_at;
 
-// inc: incident index; when: hours ago; home: barangay in Pilar, or { town, province }.
+// inc: incident index; when: hours ago; home: barangay in Camalig, or { town, province }.
 const CASE_SPECS = [
-    { inc: 6, kind: 'missing', status: 'Missing', sex: 'Male', age: 47, home: 'Guiron', place: 'Guiron', detail: 'Fishing grounds in Pilar Bay off Guiron', seen: 40, recorded: 15, cause: 'Went out fishing before the storm warning', source: 'Wife, through the barangay', kin: 'Wife', description: 'Wearing a yellow raincoat; small blue and white banca with no engine.' },
-    { inc: 1, kind: 'missing', status: 'Found safe', sex: 'Female', age: 14, home: 'Binanuahan', place: 'Binanuahan', detail: 'Purok 2, along the bay front', seen: 27, recorded: 26, found: 21, foundPlace: 'Binanuahan Elementary School (evacuation centre)', validated: ['Barangay report', 'Brgy. Captain'], source: 'Mother', kin: 'Mother' },
-    { inc: 0, kind: 'injured', status: 'Injured', sex: 'Male', age: 35, home: 'Dao', place: 'Dao', detail: 'Purok 1 (bay front)', occurred: 29, recorded: 24, cause: 'Hit by debris during the storm surge', injury: 'Deep cut on the left leg', treatment: 'Sutured at RHU Pilar and sent home', validated: ['Rural Health Unit record', `RHU ${YEAR}-114`], source: 'RHU Pilar', kin: 'Spouse' },
-    { inc: 0, kind: 'deceased', status: 'Deceased', sex: 'Male', age: 68, home: 'Dao', place: 'Dao', detail: 'Purok 2, inside his house', occurred: 29, recorded: 22, cause: 'Drowning', remains: ['Funeral home, Poblacion', 'B-01'], released: ['Family (son)', 10], registry: `${YEAR}-087`, validated: ['Death certificate from the MHO', `MHO ${YEAR}-087`], source: 'PNP Pilar', kin: 'Son' },
-    { inc: 0, kind: 'unidentified', status: 'Unidentified', sex: 'Male', age: null, home: null, place: 'Dao', detail: 'Bay front near the fish landing', occurred: 8, recorded: 7, cause: 'Found on the shore after the surge', remains: ['RHU Pilar morgue', 'B-02'], source: 'Coast Guard Sub-Station Pilar', description: 'Adult male, about 40 to 50 years old, wearing a blue raincoat.' },
-    { inc: 3, kind: 'missing', status: 'Missing', sex: 'Female', age: 52, home: 'Mabanate', place: 'Mabanate', detail: 'Purok 6, below the slope', seen: 23, recorded: 21, cause: 'House near the landslide; not seen since', source: 'Neighbour, through the BDRRMC', kin: 'Daughter' },
-    { inc: 9, kind: 'injured', status: 'Injured', sex: 'Female', age: 74, home: 'Dao', place: 'Marifosque', detail: 'Pilar National Comprehensive High School (evacuation centre)', occurred: 6, recorded: 5, cause: 'Chest pain at the evacuation centre', injury: 'Suspected heart attack', treatment: 'Brought to the provincial hospital', source: 'RHU Pilar', kin: 'Son' },
-    { inc: 12, kind: 'injured', status: 'Died of injuries', sex: 'Male', age: 23, home: 'Del Rosario', place: 'Del Rosario', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, cause: 'Motorcycle collision', injury: 'Head injury', treatment: 'Provincial hospital; died the next day', registry: `${YEAR}-071`, validated: ['Death certificate from a hospital or the DOH', `DOH ${YEAR}-0412`], source: 'PNP Pilar', kin: 'Father' },
-    { inc: 12, kind: 'injured', status: 'Closed', outcome: 'injured', sex: 'Male', age: 31, home: { town: 'Castilla', province: 'Sorsogon' }, place: 'Del Rosario', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, closed: 6 * 24, cause: 'Tricycle collision', injury: 'Fractured right arm', treatment: 'Provincial hospital; discharged', validated: ['Hospital record', `SPH ${YEAR}-2231`], source: 'PNP Pilar', kin: 'Wife' },
-    { inc: 13, kind: 'injured', status: 'Closed', outcome: 'injured', sex: 'Female', age: 41, home: 'Santa Fe', place: 'Santa Fe', detail: 'Purok 2', occurred: 18 * 24, recorded: 18 * 24 - 1, closed: 12 * 24, cause: 'House fire', injury: 'Second-degree burns on both hands', treatment: 'Treated at RHU Pilar', validated: ['Rural Health Unit record', `RHU ${YEAR}-098`], source: 'BFP Pilar', kin: 'Husband' },
-    { inc: null, kind: 'injured', status: 'Injured', sex: 'Male', age: 29, home: 'Banuyo', placeOutside: { town: 'Donsol', province: 'Sorsogon', detail: 'Fish port' }, occurred: 26, recorded: 20, cause: 'Fell while securing a boat during the typhoon', injury: 'Sprained back', treatment: 'Donsol RHU', source: 'Family' },
+    { inc: 6, kind: 'missing', status: 'Missing', sex: 'Male', age: 47, home: 'Tumpa', place: 'Tumpa', detail: 'His abaca farm on the upper slopes above Tumpa', seen: 40, recorded: 15, cause: 'Went up to his farm before the lahar warning', source: 'Wife, through the barangay', kin: 'Wife', description: 'Wearing a yellow raincoat and rubber boots; carried a bolo and a blue sack.' },
+    { inc: 1, kind: 'missing', status: 'Found safe', sex: 'Female', age: 14, home: 'Quirangay', place: 'Quirangay', detail: 'Purok 2, beside the river crossing', seen: 27, recorded: 26, found: 21, foundPlace: 'Quirangay Barangay Hall (evacuation centre)', validated: ['Barangay report', 'Brgy. Captain'], source: 'Mother', kin: 'Mother' },
+    { inc: 0, kind: 'injured', status: 'Injured', sex: 'Male', age: 35, home: 'Anoling', place: 'Anoling', detail: 'Purok 3 (river channel)', occurred: 29, recorded: 24, cause: 'Hit by debris carried by the lahar', injury: 'Deep cut on the left leg', treatment: 'Sutured at RHU Camalig and sent home', validated: ['Rural Health Unit record', `RHU ${YEAR}-114`], source: 'RHU Camalig', kin: 'Spouse' },
+    { inc: 0, kind: 'deceased', status: 'Deceased', sex: 'Male', age: 68, home: 'Anoling', place: 'Anoling', detail: 'Purok 4, inside his house', occurred: 29, recorded: 22, cause: 'Buried in lahar', remains: ['Funeral home, Poblacion', 'B-01'], released: ['Family (son)', 10], registry: `${YEAR}-087`, validated: ['Death certificate from the MHO', `MHO ${YEAR}-087`], source: 'PNP Camalig', kin: 'Son' },
+    { inc: 0, kind: 'unidentified', status: 'Unidentified', sex: 'Male', age: null, home: null, place: 'Anoling', detail: 'River channel below the barangay road', occurred: 8, recorded: 7, cause: 'Found in the lahar deposits', remains: ['RHU Camalig morgue', 'B-02'], source: 'MDRRMO search and rescue team', description: 'Adult male, about 40 to 50 years old, wearing a blue raincoat.' },
+    { inc: 3, kind: 'missing', status: 'Missing', sex: 'Female', age: 52, home: 'Gotob', place: 'Gotob', detail: 'Purok 6, below the slope', seen: 23, recorded: 21, cause: 'House near the landslide; not seen since', source: 'Neighbour, through the BDRRMC', kin: 'Daughter' },
+    { inc: 9, kind: 'injured', status: 'Injured', sex: 'Female', age: 74, home: 'Anoling', place: 'Ilawod', detail: 'Camalig Bungkaras Evacuation Center', occurred: 6, recorded: 5, cause: 'Chest pain at the evacuation centre', injury: 'Suspected heart attack', treatment: 'Brought to the provincial hospital', source: 'RHU Camalig', kin: 'Son' },
+    { inc: 12, kind: 'injured', status: 'Died of injuries', sex: 'Male', age: 23, home: 'Del Rosario', place: 'Del Rosario', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, cause: 'Motorcycle collision', injury: 'Head injury', treatment: 'Provincial hospital; died the next day', registry: `${YEAR}-071`, validated: ['Death certificate from a hospital or the DOH', `DOH ${YEAR}-0412`], source: 'PNP Camalig', kin: 'Father' },
+    { inc: 12, kind: 'injured', status: 'Closed', outcome: 'injured', sex: 'Male', age: 31, home: { town: 'Guinobatan', province: 'Albay' }, place: 'Del Rosario', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, closed: 6 * 24, cause: 'Tricycle collision', injury: 'Fractured right arm', treatment: 'Provincial hospital; discharged', validated: ['Hospital record', `SPH ${YEAR}-2231`], source: 'PNP Camalig', kin: 'Wife' },
+    { inc: 13, kind: 'injured', status: 'Closed', outcome: 'injured', sex: 'Female', age: 41, home: 'Quitinday', place: 'Quitinday', detail: 'Purok 2', occurred: 18 * 24, recorded: 18 * 24 - 1, closed: 12 * 24, cause: 'House fire', injury: 'Second-degree burns on both hands', treatment: 'Treated at RHU Camalig', validated: ['Rural Health Unit record', `RHU ${YEAR}-098`], source: 'BFP Camalig', kin: 'Husband' },
+    { inc: null, kind: 'injured', status: 'Injured', sex: 'Male', age: 29, home: 'Barangay 1 (Pob.)', placeOutside: { town: 'Daraga', province: 'Albay', detail: 'Public market' }, occurred: 26, recorded: 20, cause: 'Fell from a delivery truck during the heavy rain', injury: 'Sprained back', treatment: 'Daraga RHU', source: 'Family' },
 ];
 
 function seedMissing() {
@@ -841,7 +843,7 @@ function seedMissing() {
         const middle = pick(r, SURNAMES);
         const last = pick(r, SURNAMES.filter((x) => x !== middle));
         const name = s.kind === 'unidentified' ? null : fullName(first, middle, last);
-        const inPilar = typeof s.home === 'string';
+        const inCamalig = typeof s.home === 'string';
         const recorded = hoursAgo(s.recorded);
         const status = s.status;
         const opening = OPENING[s.kind];
@@ -855,12 +857,12 @@ function seedMissing() {
         if (s.validated) history.push({ verb: 'validation', from: 'For validation', to: 'Validated', note: s.validated.join(' · '), by: STAFF[(i + 2) % STAFF.length], at: validatedAt });
         return {
             ref: `MPR-${YEAR}-${pad(i + 1, 4)}`, kind: s.kind, status, outcome: s.outcome ?? categoryOf(s.kind, status),
-            name, sex, age: s.age, barangay: inPilar ? s.home : null, registry_ref: inPilar && r() < 0.7 ? `RES-PIL-${pad(resident++, 6)}` : null,
+            name, sex, age: s.age, barangay: inCamalig ? s.home : null, registry_ref: inCamalig && r() < 0.7 ? `RES-CML-${pad(resident++, 6)}` : null,
             description: s.description ?? null, last_seen_place: s.seen ? `${s.detail}, Brgy. ${s.place}` : null, last_seen_at: s.seen ? hoursAgo(s.seen) : null,
             found_place: s.foundPlace ?? null, found_at: s.found ? hoursAgo(s.found) : null, outcome_note: null, assigned_name: null,
-            home_scope: inPilar ? 'pilar' : (s.home ? 'outside' : null), home_address: inPilar ? `Purok ${int(r, 1, 7)}` : null,
-            home_town: s.home && !inPilar ? s.home.town : null, home_province: s.home && !inPilar ? s.home.province : null,
-            place_scope: s.placeOutside ? 'outside' : 'pilar', place_barangay: s.placeOutside ? null : s.place,
+            home_scope: inCamalig ? 'camalig' : (s.home ? 'outside' : null), home_address: inCamalig ? `Purok ${int(r, 1, 7)}` : null,
+            home_town: s.home && !inCamalig ? s.home.town : null, home_province: s.home && !inCamalig ? s.home.province : null,
+            place_scope: s.placeOutside ? 'outside' : 'camalig', place_barangay: s.placeOutside ? null : s.place,
             place_town: s.placeOutside?.town ?? null, place_province: s.placeOutside?.province ?? null, place_detail: s.placeOutside?.detail ?? s.detail ?? null,
             occurred_at: s.occurred ? hoursAgo(s.occurred) : null, cause: s.cause ?? null, source: s.source ?? null,
             validation: s.validated ? 'Validated' : 'For validation', validated_at: validatedAt, validated_by: s.validated ? STAFF[(i + 2) % STAFF.length] : null,
@@ -877,7 +879,7 @@ function seedMissing() {
 
 function addressOf(p) {
     if (p.home_scope === 'outside') return [p.home_address, p.home_town, p.home_province].filter(Boolean).join(', ') || null;
-    if (livesOf(p) === 'pilar') return [p.home_address, p.barangay ? `Brgy. ${p.barangay}` : null, TOWN, PROVINCE].filter(Boolean).join(', ') || null;
+    if (livesOf(p) === 'camalig') return [p.home_address, p.barangay ? `Brgy. ${p.barangay}` : null, TOWN, PROVINCE].filter(Boolean).join(', ') || null;
     return null;
 }
 function caseRow(p) {
@@ -890,7 +892,7 @@ function caseRow(p) {
         last_seen_place: p.last_seen_place, last_seen_at: p.last_seen_at, found_place: p.found_place, found_at: p.found_at, outcome_note: p.outcome_note,
         assigned_to: p.assigned_name ?? null,
         lives: { scope: livesOf(p), address: p.home_address, town: p.home_town, province: p.home_province, label: addressOf(p) },
-        happened: { scope: p.place_scope || 'pilar', barangay: p.place_barangay, town: p.place_town, province: p.place_province, detail: p.place_detail },
+        happened: { scope: p.place_scope || 'camalig', barangay: p.place_barangay, town: p.place_town, province: p.place_province, detail: p.place_detail },
         occurred_at: p.occurred_at, cause: p.cause, source: p.source, validation: p.validation || 'For validation', validated_at: p.validated_at,
         validated_by: p.validated_by, validation_basis: p.validation_basis, validation_note: p.validation_note, validation_bases: BASES[category] || [],
         post_consent: !!p.post_consent_at, post_consent_at: p.post_consent_at,
@@ -925,7 +927,7 @@ function casesFiltered(q) {
     if (q.category) rows = rows.filter((p) => outcomeOf(p) === q.category);
     if (q.validation) rows = rows.filter((p) => (p.validation || 'For validation') === q.validation);
     if (q.lives) rows = rows.filter((p) => (livesOf(p) ?? 'unknown') === q.lives);
-    if (q.happened) rows = rows.filter((p) => (p.place_scope || 'pilar') === q.happened);
+    if (q.happened) rows = rows.filter((p) => (p.place_scope || 'camalig') === q.happened);
     if (q.status) rows = rows.filter((p) => p.status === q.status);
     if (q.kind) rows = rows.filter((p) => p.kind === q.kind);
     const s = norm(q.q ?? q.search);
@@ -944,7 +946,7 @@ function recordCase(body, incidentRef) {
         ref: yearRef(rows, 'MPR'), kind: body.kind, status, outcome: categoryOf(body.kind, status), validation: 'For validation',
         incident_ref: inc?.ref ?? null, registry_ref: null, recorded_at: now, updated_at: now, closed_at: null, found_at: null, found_place: null,
         validated_at: null, validated_by: null, validation_basis: null, validation_note: null, post_consent_at: null, post_consent_by: null,
-        place_scope: 'pilar', history: [{ verb: 'record', from: null, to: status, note: orNull(body.note), by: me().name, at: now }], announcements: [],
+        place_scope: 'camalig', history: [{ verb: 'record', from: null, to: status, note: orNull(body.note), by: me().name, at: now }], announcements: [],
     };
     applyCase(p, body);
     rows.unshift(p);
@@ -983,8 +985,8 @@ function missingSummary(rows) {
         casualties,
         for_validation: people(counted.filter((p) => p.validation !== 'Validated')),
         by_sex_age: bySexAge,
-        lives: { pilar: people(counted.filter((p) => livesOf(p) === 'pilar')), outside: people(counted.filter((p) => livesOf(p) === 'outside')), unknown: people(counted.filter((p) => !livesOf(p))) },
-        happened: { pilar: people(counted), outside: people(elsewhere) },
+        lives: { camalig: people(counted.filter((p) => livesOf(p) === 'camalig')), outside: people(counted.filter((p) => livesOf(p) === 'outside')), unknown: people(counted.filter((p) => !livesOf(p))) },
+        happened: { camalig: people(counted), outside: people(elsewhere) },
         elsewhere: { dead: people(elsewhere.filter((p) => outcomeOf(p) === 'dead')), injured: people(elsewhere.filter((p) => outcomeOf(p) === 'injured')), missing: people(elsewhere.filter((p) => outcomeOf(p) === 'missing')), total: people(elsewhere) },
     };
 }
@@ -1081,26 +1083,26 @@ function seedSubmissions() {
     const clerk = () => { const p = person(r); return p.name; };
     const center = CEN().find((c) => c.ref === 'EVC-002');
     const evac = evacueeDraft(center, hoursAgo(14));
-    const rds = rdsDraft({ operation: OP1, barangay: 'Dao' });
+    const rds = rdsDraft({ operation: OP1, barangay: 'Tumpa' });
     const meta = (extra) => ({ prepared_by: clerk(), consolidated_by: clerk(), noted_by: clerk(), region: 'Region V', disaster: EVENT, ...extra });
     const housing = [
-        { hh: 'HH-PIL-03401', head: 'Romeo B. Lagarde', deps: '4', cas_m: '', cas_f: '', miss_m: '', miss_f: '', resc_m: '1', resc_f: '2', roof_slight_nipa: '', roof_slight_gi: '', roof_partial_nipa: '', roof_partial_gi: '1', roof_total_nipa: '', roof_total_gi: '', wall_partial: '1', wall_total: '', other_partial: '', other_total: '', flood_height: '1.2 m', est_damage: '45000' },
-        { hh: 'HH-PIL-03408', head: 'Nenita G. Dioneda', deps: '3', cas_m: '', cas_f: '', miss_m: '', miss_f: '', resc_m: '', resc_f: '', roof_slight_nipa: '', roof_slight_gi: '', roof_partial_nipa: '', roof_partial_gi: '', roof_total_nipa: '1', roof_total_gi: '', wall_partial: '', wall_total: '1', other_partial: '', other_total: '', flood_height: '1.5 m', est_damage: '80000' },
+        { hh: 'HH-CML-03401', head: 'Romeo B. Lagarde', deps: '4', cas_m: '', cas_f: '', miss_m: '', miss_f: '', resc_m: '1', resc_f: '2', roof_slight_nipa: '', roof_slight_gi: '', roof_partial_nipa: '', roof_partial_gi: '1', roof_total_nipa: '', roof_total_gi: '', wall_partial: '1', wall_total: '', other_partial: '', other_total: '', flood_height: '1.2 m', est_damage: '45000' },
+        { hh: 'HH-CML-03408', head: 'Nenita G. Dioneda', deps: '3', cas_m: '', cas_f: '', miss_m: '', miss_f: '', resc_m: '', resc_f: '', roof_slight_nipa: '', roof_slight_gi: '', roof_partial_nipa: '', roof_partial_gi: '', roof_total_nipa: '1', roof_total_gi: '', wall_partial: '', wall_total: '1', other_partial: '', other_total: '', flood_height: '1.5 m', est_damage: '80000' },
         { hh: '', head: 'Danilo F. Habla', deps: '5', cas_m: '1', cas_f: '', miss_m: '', miss_f: '', resc_m: '', resc_f: '', roof_slight_nipa: '', roof_slight_gi: '1', roof_partial_nipa: '', roof_partial_gi: '', roof_total_nipa: '', roof_total_gi: '', wall_partial: '', wall_total: '', other_partial: '1', other_total: '', flood_height: '0.9 m', est_damage: '25000' },
-        { hh: 'HH-PIL-03411', head: 'Rowena E. Gamba', deps: '2', cas_m: '', cas_f: '', miss_m: '', miss_f: '', resc_m: '', resc_f: '1', roof_slight_nipa: '', roof_slight_gi: '', roof_partial_nipa: '1', roof_partial_gi: '', roof_total_nipa: '', roof_total_gi: '', wall_partial: '1', wall_total: '', other_partial: '', other_total: '', flood_height: '1.1 m', est_damage: '38000' },
+        { hh: 'HH-CML-03411', head: 'Rowena E. Gamba', deps: '2', cas_m: '', cas_f: '', miss_m: '', miss_f: '', resc_m: '', resc_f: '1', roof_slight_nipa: '', roof_slight_gi: '', roof_partial_nipa: '1', roof_partial_gi: '', roof_total_nipa: '', roof_total_gi: '', wall_partial: '1', wall_total: '', other_partial: '', other_total: '', flood_height: '1.1 m', est_damage: '38000' },
     ];
     const fishing = [
-        { hh: 'HH-PIL-03405', owner: 'Ernesto L. Berdin', qty: '1', gear: 'Non-motorized banca', damage: 'Totally damaged', est_damage: '18000' },
-        { hh: '', owner: 'Jose M. Furio', qty: '1', gear: 'Motorized banca (5 hp)', damage: 'Hull cracked; engine flooded', est_damage: '42000' },
-        { hh: 'HH-PIL-03415', owner: 'Ramon D. Lucañas', qty: '3', gear: 'Gill nets', damage: 'Lost at sea', est_damage: '9000' },
-        { hh: '', owner: 'Alvin G. Gerona', qty: '2', gear: 'Mud-crab pens (bamboo)', damage: 'Washed out', est_damage: '12000' },
+        { hh: 'HH-CML-03405', owner: 'Ernesto L. Berdin', qty: '1', gear: 'Tilapia fishpond (earth dike)', damage: 'Dike breached; stock washed out', est_damage: '18000' },
+        { hh: '', owner: 'Jose M. Furio', qty: '2', gear: 'Fish cages (bamboo), Sumlang Lake', damage: 'Nets torn; frames broken', est_damage: '42000' },
+        { hh: 'HH-CML-03415', owner: 'Ramon D. Lucañas', qty: '1', gear: 'Bamboo raft', damage: 'Totally damaged', est_damage: '9000' },
+        { hh: '', owner: 'Alvin G. Gerona', qty: '3', gear: 'Gill nets', damage: 'Lost in the flood', est_damage: '12000' },
     ];
     const def = (key) => ({ columns: FORM_DEFS.find((f) => f.key === key).columns });
     return [
-        { ref: `BDF-${YEAR}-0001`, form: 'human-housing', barangay: 'Dao', period: EVENT, rows: housing, meta: meta({ date: localDay(hoursAgo(12)), purok: 'Purok 1', occurred_on: localDay(hoursAgo(30)), definition: def('human-housing') }), status: 'Approved', submitted_by: clerk(), submitted_at: hoursAgo(12), approved_by: STAFF[0], approved_at: hoursAgo(8) },
-        { ref: `BDF-${YEAR}-0002`, form: 'evacuees', barangay: 'Marifosque', period: EVENT, rows: evac.rows.slice(0, 10), meta: meta({ as_of: evac.params.as_of, address: center.address, evacuation_center: center.name, date: localDay(hoursAgo(13)), summary: { headcount: total(evac.sources.slice(0, 10), (s) => s.headcount), grand_total: total(evac.sources.slice(0, 10), (s) => s.classified) }, provisional: false, definition: def('evacuees') }), status: 'Submitted', submitted_by: clerk(), submitted_at: hoursAgo(13), approved_by: null, approved_at: null },
-        { ref: `BDF-${YEAR}-0003`, form: 'fishing', barangay: 'Guiron', period: EVENT, rows: fishing, meta: meta({ date: localDay(hoursAgo(9)), purok: 'Purok 5', definition: def('fishing') }), status: 'Submitted', submitted_by: clerk(), submitted_at: hoursAgo(9), approved_by: null, approved_at: null },
-        { ref: `BDF-${YEAR}-0004`, form: 'rds', barangay: 'Dao', period: EVENT, rows: rds.rows.slice(0, 18), meta: meta({ province: PROVINCE, municipality: TOWN, distribution_date: rds.header.distribution_date || localDay(hoursAgo(14)), evacuation_center: 'Pilar I Central School', date: localDay(hoursAgo(6)), definition: def('rds') }), status: 'Submitted', submitted_by: clerk(), submitted_at: hoursAgo(6), approved_by: null, approved_at: null },
+        { ref: `BDF-${YEAR}-0001`, form: 'human-housing', barangay: 'Tumpa', period: EVENT, rows: housing, meta: meta({ date: localDay(hoursAgo(12)), purok: 'Purok 1', occurred_on: localDay(hoursAgo(30)), definition: def('human-housing') }), status: 'Approved', submitted_by: clerk(), submitted_at: hoursAgo(12), approved_by: STAFF[0], approved_at: hoursAgo(8) },
+        { ref: `BDF-${YEAR}-0002`, form: 'evacuees', barangay: 'Barangay 3 (Pob.)', period: EVENT, rows: evac.rows.slice(0, 10), meta: meta({ as_of: evac.params.as_of, address: center.address, evacuation_center: center.name, date: localDay(hoursAgo(13)), summary: { headcount: total(evac.sources.slice(0, 10), (s) => s.headcount), grand_total: total(evac.sources.slice(0, 10), (s) => s.classified) }, provisional: false, definition: def('evacuees') }), status: 'Submitted', submitted_by: clerk(), submitted_at: hoursAgo(13), approved_by: null, approved_at: null },
+        { ref: `BDF-${YEAR}-0003`, form: 'fishing', barangay: 'Sumlang', period: EVENT, rows: fishing, meta: meta({ date: localDay(hoursAgo(9)), purok: 'Purok 5', definition: def('fishing') }), status: 'Submitted', submitted_by: clerk(), submitted_at: hoursAgo(9), approved_by: null, approved_at: null },
+        { ref: `BDF-${YEAR}-0004`, form: 'rds', barangay: 'Tumpa', period: EVENT, rows: rds.rows.slice(0, 18), meta: meta({ province: PROVINCE, municipality: TOWN, distribution_date: rds.header.distribution_date || localDay(hoursAgo(14)), evacuation_center: 'Camalig Bungkaras Evacuation Center', date: localDay(hoursAgo(6)), definition: def('rds') }), status: 'Submitted', submitted_by: clerk(), submitted_at: hoursAgo(6), approved_by: null, approved_at: null },
     ].reverse();
 }
 function submissionRow(s) {
@@ -1120,11 +1122,11 @@ function livelihoodModel() {
     const r = rng(SEED + 37);
     const rows = [];
     BARANGAYS.forEach((b) => {
-        const coastal = COASTAL.has(b);
+        const nearMayon = NEAR_MAYON.has(b);
         // Residents profiled in the barangay: half to four-fifths of its 2020 population.
         const base = Math.round(populationOf(b) * (0.5 + r() * 0.3)) || int(r, 300, 900);
-        const risk = coastal ? { High: 0.42, Medium: 0.3, Low: 0.16, 'not recorded': 0.12 } : { High: 0.08, Medium: 0.22, Low: 0.5, 'not recorded': 0.2 };
-        const weights = Object.entries(LV_WEIGHTS).map(([code, w]) => [code, w * (code === 'C-2' ? (coastal ? 2.4 : 0.15) : code === 'C-1' ? (coastal ? 0.7 : 1.5) : 1) * (0.7 + r() * 0.6)]);
+        const risk = nearMayon ? { High: 0.42, Medium: 0.3, Low: 0.16, 'not recorded': 0.12 } : { High: 0.08, Medium: 0.22, Low: 0.5, 'not recorded': 0.2 };
+        const weights = Object.entries(LV_WEIGHTS).map(([code, w]) => [code, w * (code === 'C-2' ? 0.1 : code === 'C-1' ? (nearMayon ? 1.9 : 1.4) : 1) * (0.7 + r() * 0.6)]);
         const sumW = weights.reduce((s, [, w]) => s + w, 0);
         weights.forEach(([code, w]) => {
             const people = Math.round((base * w) / sumW);
@@ -1144,13 +1146,14 @@ let peopleRows = null;
 function registeredPeople() {
     if (peopleRows) return peopleRows;
     const r = rng(SEED + 41);
-    const coastal = [...COASTAL].filter((b) => BARANGAYS.includes(b));
+    // Inland fishing: tilapia ponds and fish cages around Sumlang Lake.
+    const lakeside = ['Sumlang', 'Libod', 'Ilawod'].filter((b) => BARANGAYS.includes(b));
     const spec = [['C-1', 26], ['C-2', 24], ['B-1-1', 8], ['B-1-2', 4], ['B-2', 10]];
     let n = 30101;
     peopleRows = spec.flatMap(([code, count]) => Array.from({ length: count }, () => {
         const p = person(r);
-        const barangay = code === 'C-2' ? pick(r, coastal) : byPopulation(r);
-        return { ref: `RES-PIL-${pad(n++, 6)}`, name: p.name, barangay, sitio: p.purok, household_ref: `HH-PIL-${pad(int(r, 1000, 9999), 5)}`, code, livelihood: `${LIVELIHOOD_GROUPS[code.charAt(0)]} · ${LIVELIHOOD_ITEMS[code]}` };
+        const barangay = code === 'C-2' && lakeside.length ? pick(r, lakeside) : byPopulation(r);
+        return { ref: `RES-CML-${pad(n++, 6)}`, name: p.name, barangay, sitio: p.purok, household_ref: `HH-CML-${pad(int(r, 1000, 9999), 5)}`, code, livelihood: `${LIVELIHOOD_GROUPS[code.charAt(0)]} · ${LIVELIHOOD_ITEMS[code]}` };
     })).sort((a, b) => a.name.localeCompare(b.name));
     return peopleRows;
 }
@@ -1575,7 +1578,7 @@ on('post', '/admin/sakuna/missing/:ref/announcement', ({ params }) => {
     const who = p.name || 'an unidentified person';
     const post = {
         id: 9000 + (p.announcements.length + 1) * 10 + lastNo(p.ref), title: p.kind === 'missing' ? `Missing: ${who}` : `Help identify ${who}`,
-        body: `${p.kind === 'missing' ? `${who} has been missing since ${p.last_seen_at ? new Date(p.last_seen_at).toLocaleString('en-PH') : 'the typhoon'}.` : 'The MDRRMO asks for help identifying this person.'} Anyone with information may call the MDRRMO Pilar Operations Center.`,
+        body: `${p.kind === 'missing' ? `${who} has been missing since ${p.last_seen_at ? new Date(p.last_seen_at).toLocaleString('en-PH') : 'the lahar'}.` : 'The MDRRMO asks for help identifying this person.'} Anyone with information may call the MDRRMO Camalig Operations Center.`,
         status: 'Draft',
     };
     p.announcements.push({ id: post.id, title: post.title, status: post.status, author: me().name, reviewed_by: null, published_at: null, published: null });

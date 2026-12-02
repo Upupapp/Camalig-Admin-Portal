@@ -59,14 +59,14 @@ export function sectorName(s) {
     return s?.name || SECTOR_NAMES[s?.sector] || String(s?.sector || 'ID').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 }
 
-/** A sector ID's state, from its status and valid-until date (YYYY-MM-DD, Pilar's day). */
+/** A sector ID's state, from its status and valid-until date (YYYY-MM-DD, Camalig's day). */
 export function sectorState(s, today) {
     if (s?.status === 'revoked') return 'revoked';
     if (s?.status === 'expired' || (s?.valid_until && String(s.valid_until).slice(0, 10) < today)) return 'expired';
     return 'valid';
 }
 
-/** Today in Pilar, as YYYY-MM-DD. */
+/** Today in Camalig, as YYYY-MM-DD. */
 export function manilaToday() {
     return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 }

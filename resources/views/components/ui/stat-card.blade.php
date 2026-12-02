@@ -16,6 +16,7 @@
     'sublabelBind' => null,
     'sublabelShortBind' => null, {{-- the note for narrow cards: shown instead when the full note would not fit on one line --}}
     'href' => null,
+    'highlight' => false, {{-- the first card of a dashboard row: a pale green card with a solid icon --}}
 ])
 
 @php
@@ -46,16 +47,17 @@
         }
     }
 
-    // Option E (redesign 2026-12): one card style for every layout - a pale
-    // wash of the tone, a solid round icon top right, the number, and a
-    // one-line note after a small dot. `layout` is still accepted.
+    // Camalig KPI tile (December 2026): a white card, the label top left, a
+    // tinted 32px icon square top right, the number at the bottom, and a
+    // one-line note after a small dot in the tone. `highlight` paints the
+    // card pale green with a solid icon (the first card of a row).
     $objectIcon = [
         'people' => 'users', 'document' => 'file-text', 'tray' => 'inbox', 'ring' => 'hand-heart',
         'stamp' => 'package-check', 'calendar' => 'calendar-clock', 'flame' => 'flame',
         'building' => 'building-2', 'box' => 'package', 'bell' => 'bell',
     ];
     $glyph = $icon ?: ($objectIcon[$object] ?? 'file-text');
-    $cardClass = 'group kpi-e kpi-' . $tone . ' relative flex flex-col gap-1.5 min-h-[136px] h-full rounded-[22px] p-4 transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] animate-fade-up';
+    $cardClass = 'group kpi-e kpi-' . $tone . ($highlight ? ' kpi-hl' : '') . ' relative flex flex-col gap-1.5 min-h-[124px] h-full rounded-[14px] p-[18px] transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] animate-fade-up';
 
     $tag = $href ? 'a' : 'div';
     $clickExpr = $attributes->get('@click') ?? $attributes->get('x-on:click');
@@ -74,22 +76,22 @@
     style="animation-delay: {{ $delay }}ms"
 >
     <div class="flex items-start justify-between gap-2">
-        <p class="text-[12.5px] font-bold leading-snug text-[var(--k-ink)]" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</p>
-        <span aria-hidden="true" class="w-[34px] h-[34px] rounded-full grid place-items-center shrink-0 bg-[var(--k-main)] text-white">
+        <p class="text-[13px] font-medium leading-snug text-ink-body" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</p>
+        <span aria-hidden="true" class="w-8 h-8 rounded-lg grid place-items-center shrink-0 {{ $highlight ? 'bg-[var(--k-main)] text-white' : 'bg-[var(--k-tint)] text-[var(--k-main)]' }}">
             <i data-lucide="{{ $glyph }}" class="w-[17px] h-[17px]"></i>
         </span>
     </div>
-    <div class="flex items-baseline gap-2 flex-wrap">
+    <div class="mt-auto flex items-baseline gap-2 flex-wrap">
         {{-- Long values step down so a peso total like ₱1,284,500 stays on one line. --}}
-        <p class="font-extrabold tracking-[-.02em] leading-[1.1] tabular-nums whitespace-nowrap text-ink text-[29.5px]"
+        <p class="font-extrabold tracking-[-.02em] leading-none tabular-nums whitespace-nowrap text-ink text-[28px]"
             @if($valueBind)
                 x-text="{{ $valueBind }}"
-                :style="String({{ $valueBind }} ?? '').length > 9 ? 'font-size: 23px' : (String({{ $valueBind }} ?? '').length > 7 ? 'font-size: 27px' : '')"
-            @elseif(mb_strlen((string) $value) > 9) style="font-size: 23px"
-            @elseif(mb_strlen((string) $value) > 7) style="font-size: 27px"
+                :style="String({{ $valueBind }} ?? '').length > 9 ? 'font-size: 22px' : (String({{ $valueBind }} ?? '').length > 7 ? 'font-size: 25px' : '')"
+            @elseif(mb_strlen((string) $value) > 9) style="font-size: 22px"
+            @elseif(mb_strlen((string) $value) > 7) style="font-size: 25px"
             @endif>{{ $value }}</p>
         @if($trend)
-            <span class="inline-flex items-center gap-1 text-xs font-bold rounded-full px-2 py-0.5 bg-white/80 text-[var(--k-ink)]">
+            <span class="inline-flex items-center gap-1 text-xs font-bold rounded-md px-1.5 py-0.5 bg-brand-100 text-brand-800">
                 <i data-lucide="{{ $trendDirection === 'up' ? 'trending-up' : 'trending-down' }}" class="w-3.5 h-3.5"></i>
                 {{ $trend }}
             </span>
@@ -97,7 +99,7 @@
     </div>
     {{-- The note: always one line; a long one ends in an ellipsis instead of wrapping. --}}
     @if($sublabelBind || $sublabel)
-        <p class="mt-auto pt-1 flex items-center gap-1.5 min-w-0 text-[11.5px] font-medium leading-snug text-ink-body">
+        <p class="flex items-center gap-1.5 min-w-0 text-[12px] font-medium leading-snug text-ink-muted">
             <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full shrink-0 bg-[var(--k-main)]"></span>
             @if($sublabelBind && $sublabelShortBind)
                 <span class="@container flex-1 min-w-0 flex">

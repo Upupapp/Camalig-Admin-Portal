@@ -39,7 +39,7 @@ class Sweep1118web7Test extends TestCase
         $this->assertStringContainsString("<div class=\"{{ \$citizen ? 'relative' : 'sm:relative' }}\" x-data=\"dropdown\" @click.outside=\"close\"", $bell);
         $this->assertStringContainsString(": 'absolute right-0 mt-2 w-[min(24rem,calc(100vw/var(--ui-zoom)-2rem))]' }} surface-glass", $bell);
         // The header the panel hangs from below sm is positioned.
-        $this->assertStringContainsString('class="relative z-30 flex items-center gap-4 flex-wrap px-1', $topbar);
+        $this->assertStringContainsString('class="relative z-30 flex items-center gap-3 flex-wrap lg:flex-nowrap', $topbar);
     }
 
     /** The success toast showed in .finally(), so a refused Mark all as read still said it worked. */
@@ -88,7 +88,7 @@ class Sweep1118web7Test extends TestCase
     /** "Please upload: [required document]." reached residents word for word. */
     public function test_no_standard_rejection_reason_carries_a_placeholder(): void
     {
-        $reasons = config('pilar_validation_guide.standard_reasons');
+        $reasons = config('camalig_validation_guide.standard_reasons');
 
         $this->assertNotEmpty($reasons);
         foreach ($reasons as $reason) {

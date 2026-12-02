@@ -4,7 +4,7 @@ use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 
 /**
- * Pilar Web Platform — Static HTML Exporter
+ * Camalig Web Platform — Static HTML Exporter
  *
  * Boots Laravel internally, renders every known route to a static HTML file
  * under dist/, then copies compiled assets from public/build and public/images.
@@ -38,10 +38,10 @@ mt_srand(20260830);
 
 $kernel->bootstrap();
 
-$routes = pilar_export_routes($app->make('router')->getRoutes());
+$routes = camalig_export_routes($app->make('router')->getRoutes());
 // Plus the lazy partials (windows kept out of their page's HTML), written the
-// same way to dist/partials/<name>.html. See pilar_export_partials().
-$partials = pilar_export_partials($app->make('router')->getRoutes());
+// same way to dist/partials/<name>.html. See camalig_export_partials().
+$partials = camalig_export_partials($app->make('router')->getRoutes());
 
 // Fail loudly rather than publishing an empty site: an exporter that writes
 // nothing still exits 0 and looks like a successful build.
@@ -93,7 +93,7 @@ if (is_dir($distDir)) {
 }
 @mkdir($distDir, 0777, true);
 
-echo "\n── Pilar Static Exporter ──────────────────────────────\n";
+echo "\n── Camalig Static Exporter ──────────────────────────────\n";
 echo "APP_URL : {$appUrl}\n";
 echo "Dist    : {$distDir}\n\n";
 
@@ -140,7 +140,7 @@ foreach ($routes + $partials as $uri => $outputPath) {
 // ── Copy public assets ────────────────────────────────────────────────────────
 echo "\n── Assets ─────────────────────────────────────────────────\n";
 
-$assets = pilar_export_assets();
+$assets = camalig_export_assets();
 
 foreach ($assets as $src => $dst) {
     $srcPath = __DIR__.'/'.$src;
@@ -175,7 +175,7 @@ foreach (['favicon.ico', 'robots.txt'] as $file) {
 // so script-src needs 'unsafe-eval'; style attributes need 'unsafe-inline'.
 $apiBase = getenv('VITE_API_BASE_URL') ?: ($_ENV['VITE_API_BASE_URL'] ?? 'http://localhost:8000/api/v1');
 $apiOrigin = preg_replace('#^(https?://[^/]+).*$#', '$1', (string) $apiBase);
-file_put_contents($distDir.'/_headers', pilar_response_headers($apiOrigin));
+file_put_contents($distDir.'/_headers', camalig_response_headers($apiOrigin));
 
 // Netlify serves /404.html at the publish root for any address that is not a
 // file (PR-3). The /404/ route renders it. The catch-all rule in netlify.toml

@@ -20,7 +20,7 @@ class MswdoFormsTest extends TestCase
 
     private function document(string $key): array
     {
-        return collect(config('pilar_municipal_documents.documents'))->firstWhere('key', $key);
+        return collect(config('camalig_municipal_documents.documents'))->firstWhere('key', $key);
     }
 
     public function test_the_solo_parent_id_follows_annex_b(): void
@@ -56,7 +56,7 @@ class MswdoFormsTest extends TestCase
         $this->assertSame('select', $pwd['occupation']['type'], 'the PRPWD occupation groups');
         $this->assertSame(['field' => 'employment_status', 'contains' => 'Employed'], $pwd['employment_type']['showIf']);
 
-        $faced = collect(collect(config('pilar_tulong_types.types'))->firstWhere('key', 'tulong_food')['fields'])->keyBy('key');
+        $faced = collect(collect(config('camalig_tulong_types.types'))->firstWhere('key', 'tulong_food')['fields'])->keyBy('key');
         foreach (['district', 'occupation', 'house_block_lot', 'street', 'zip_code'] as $key) {
             $this->assertArrayHasKey($key, $faced->all(), "FACED item {$key}");
         }

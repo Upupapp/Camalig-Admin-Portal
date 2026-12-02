@@ -181,5 +181,4 @@ class Sweep1118webLeftoversTest extends TestCase
         $this->assertStringContainsString('const target = (items || [])[index];', $js);
         $this->assertStringContainsString('const at = this.items.indexOf(target);', $js);
     }
-
 }

@@ -42,5 +42,4 @@ class EventsReachResidentsTest extends TestCase
         // The reviewer's notification opens the event.
         $this->assertStringContainsString("params.get('tab') !== 'events' || !params.get('event')", $js);
     }
-
 }

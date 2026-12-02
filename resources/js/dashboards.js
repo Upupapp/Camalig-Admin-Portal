@@ -30,9 +30,32 @@ export const PERIODS = [
     { key: 'custom', label: 'Custom' },
 ];
 
-/** From and to (Y-m-d, days in Pilar) for a period choice. */
+/** The dashboards' own period buttons (Camalig design, Dec 2026): the last
+    7 or 30 days, or the year so far. The Reports page keeps PERIODS. */
+export const DASH_PERIODS = [
+    { key: 'last_7', label: '7 days' },
+    { key: 'last_30', label: '30 days' },
+    { key: 'this_year', label: 'This year' },
+];
+/** The front desk counts its own day first. */
+export const DESK_PERIODS = [
+    { key: 'today', label: 'Today' },
+    { key: 'last_7', label: '7 days' },
+    { key: 'last_30', label: '30 days' },
+];
+
+/** The day `days` before today, in Camalig (today counts as one of them). */
+function daysBack(t, days) {
+    const d = new Date(Date.UTC(t.y, t.m - 1, t.d - (days - 1)));
+    return ymd(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+}
+
+/** From and to (Y-m-d, days in Camalig) for a period choice. */
 export function periodRange(key) {
     const t = today();
+    if (key === 'today') return { from: t.iso, to: t.iso };
+    if (key === 'last_7') return { from: daysBack(t, 7), to: t.iso };
+    if (key === 'last_30') return { from: daysBack(t, 30), to: t.iso };
     if (key === 'last_month') {
         const y = t.m === 1 ? t.y - 1 : t.y;
         const m = t.m === 1 ? 12 : t.m - 1;
@@ -77,7 +100,7 @@ export const REPORT_INFO = {
     dept_summary: { icon: 'chart-column', desc: 'The dashboard on paper: the figures, then a graph over each table - by month, program, barangay, sex, age group, sector.' },
     brgy_summary: { icon: 'chart-column', desc: 'The barangay on paper: the figures, then graphs of its residents, certificates and the assistance they received.' },
     dept_services_extended: { icon: 'hand-heart', desc: 'Clients served by type of assistance or document, by sex, with the sectors.' },
-    dept_by_barangay: { icon: 'map-pinned', desc: 'All 49 barangays: cases served, persons, amount released, still pending.' },
+    dept_by_barangay: { icon: 'map-pinned', desc: 'All 50 barangays: cases served, persons, amount released, still pending.' },
     dept_masterlist: { icon: 'users', desc: 'Every person served, with the date, amount and who received it. Contains names; each copy is recorded.' },
     dept_pending: { icon: 'hourglass', desc: 'Open cases as of today: who waits, on whom, and what is overdue.' },
     dept_accomplishment: { icon: 'clipboard-list', desc: 'The LGU Accomplishment Report, written from what was released each day.' },
@@ -119,7 +142,7 @@ const SEX_LABELS = { female: 'Female', male: 'Male' };
 // Where a record came from (flows review, 2026-11-20): records imported from
 // the office's own past files count everywhere, by their real date, unless
 // one kind is chosen here (the backend's ReportFilters::SOURCES).
-const SOURCE_LABELS = { filed: 'Filed in Pilar', imported: 'Imported past records' };
+const SOURCE_LABELS = { filed: 'Filed in Camalig', imported: 'Imported past records' };
 const asOptions = (labels) => Object.entries(labels).map(([value, label]) => ({ value, label }));
 
 /**
@@ -173,6 +196,38 @@ function bars(rows) {
     return rows.map((r) => ({ ...r, pct: Math.round((r.value / max) * 100) }));
 }
 
+/** Where open requests stand, as numbered stage tiles over one bar
+    (Camalig design, Dec 2026): the open stages darken along a green ramp in
+    the order a request moves; the finished stage is the solid green, with a
+    check, and stays off the bar. rows: [{ key, label, value, href, done }]. */
+const STAGE_RAMP = ['#c6ddcc', '#a5cab0', '#83b493', '#5f9a72', '#3f8060', '#2f6a4f', '#0c3b2e'];
+function stageBoard(rows) {
+    const open = rows.filter((r) => !r.done);
+    const at = (i) => (open.length < 2 ? STAGE_RAMP.length - 2 : Math.round((i * (STAGE_RAMP.length - 1)) / (open.length - 1)));
+    let n = 0;
+    const tiles = rows.map((r) => {
+        if (r.done) return { ...r, step: '', color: '#2f6a4f', light: false };
+        const i = at(n);
+        n += 1;
+        return { ...r, step: String(n), color: STAGE_RAMP[i], light: i < Math.ceil(STAGE_RAMP.length / 2) };
+    });
+    return { tiles, bar: tiles.filter((t) => !t.done && t.value > 0) };
+}
+const TULONG_STAGES = ['Submitted', 'Initial Screening', 'Needs Requirements', 'Assessment', 'Returned for Reassessment', 'For Approval', 'Assistance Processing', 'Ready for Release'];
+const DOKYU_STAGES = ['Submitted', 'Pending Review', 'Under Verification', 'Under Review', 'Resubmitted', 'Assigned', 'Processing', 'Approved', 'Mark to Release'];
+/** Always shown, even at nought, so the board keeps its shape. */
+const TULONG_ALWAYS = new Set(['Submitted', 'Initial Screening', 'Needs Requirements', 'Assessment', 'For Approval', 'Assistance Processing', 'Ready for Release']);
+const DOKYU_ALWAYS = new Set(['Submitted', 'Under Verification', 'Approved', 'Mark to Release']);
+const BRGY_ALWAYS = new Set(['Submitted', 'Under Verification', 'Under Review', 'Approved', 'Mark to Release']);
+/** The stages of one kind of request, in order, from pipeline rows ({ status, count }). */
+function stageRows(pipeline, kind, href, always = kind === 'tulong' ? TULONG_ALWAYS : DOKYU_ALWAYS) {
+    const order = kind === 'tulong' ? TULONG_STAGES : DOKYU_STAGES;
+    const count = (st) => pipeline.filter((r) => r.status === st).reduce((n, r) => n + (r.count || 0), 0);
+    const extra = [...new Set(pipeline.map((r) => r.status))].filter((st) => !order.includes(st) && count(st) > 0);
+    return [...order, ...extra].filter((st) => always.has(st) || count(st) > 0)
+        .map((st) => ({ key: st, label: st, value: count(st), href: href(st) }));
+}
+
 /** Copies getters as getters: a spread reads each one once and keeps the value. */
 function mix(target, ...sources) {
     sources.forEach((s) => Object.defineProperties(target, Object.getOwnPropertyDescriptors(s)));
@@ -185,8 +240,8 @@ const sum = (o) => Object.values(o || {}).reduce((n, v) => n + (Number(v) || 0),
 
 /** How a request came in (GET /admin/dashboard/department and summary?area=desk by_channel). */
 const CHANNELS = {
-    online: { label: 'Online', color: '#2a82e0' },
-    walk_in: { label: 'Walk-in', color: '#d9860a' },
+    online: { label: 'Online', color: '#3f8060' },
+    walk_in: { label: 'Walk-in', color: '#b46617' },
     referral: { label: 'Referral', color: '#a855f7' },
     record: { label: 'Recorded after the fact', color: '#94a3b8' },
     // Brought in from the office's own past files (2026-11-20), never "Online".
@@ -200,8 +255,8 @@ function demographics(d) {
     return {
         people: d.people || 0,
         sex: [
-            { label: 'Female', value: d.female || 0, color: '#e85d9b' },
-            { label: 'Male', value: d.male || 0, color: '#2a82e0' },
+            { label: 'Female', value: d.female || 0, color: '#5b4fe0' },
+            { label: 'Male', value: d.male || 0, color: '#2f6a4f' },
             { label: 'Not recorded', value: d.unknown_sex || 0, color: '#94a3b8' },
         ].filter((r) => r.value > 0),
         ages: bars(Object.entries(AGE_LABELS).map(([k, label]) => ({ label, value: d.ages?.[k] || 0 }))),
@@ -210,11 +265,12 @@ function demographics(d) {
     };
 }
 
-/** Period picking shared by both dashboards and the Reports page. */
-function periodPicker() {
+/** Period picking shared by the dashboards and the Reports page: the
+    choices shown, and the one chosen first. */
+function periodPicker(choices = PERIODS, start = 'this_month') {
     return {
-        periods: PERIODS,
-        period: 'this_month',
+        periods: choices,
+        period: start,
         from: '',
         to: '',
         setPeriod(key) {
@@ -276,10 +332,10 @@ const AREA_INBOX = {
     desk: ['waiting_on_staff', 'ready_to_claim', 'overdue', 'assigned_to_me', 'accounts_to_verify', 'identity_to_review', 'appointments_today', 'tickets_open'],
 };
 const INBOX_TONES = {
-    brand: { icon: 'bg-brand-50 text-brand-600', pill: 'bg-brand-50 text-brand-700' },
-    warning: { icon: 'bg-amber-50 text-amber-600', pill: 'bg-amber-100 text-amber-800' },
-    danger: { icon: 'bg-rose-50 text-rose-600', pill: 'bg-rose-100 text-rose-700' },
-    success: { icon: 'bg-emerald-50 text-emerald-600', pill: 'bg-emerald-100 text-emerald-700' },
+    brand: { icon: 'bg-brand-100 text-brand-600', pill: 'bg-brand-100 text-ink' },
+    warning: { icon: 'bg-gold-100 text-gold-700', pill: 'bg-brand-100 text-ink' },
+    danger: { icon: 'bg-rose-50 text-rose-600', pill: 'bg-rose-50 text-rose-700' },
+    success: { icon: 'bg-brand-100 text-brand-600', pill: 'bg-brand-100 text-ink' },
 };
 
 /**
@@ -311,6 +367,10 @@ export function dashboardHost() {
             const asked = query().get('view');
             this.view = this.views.includes(asked) ? asked : this.views[0];
             this.subjectsReady = true;
+            // The header's view menu (topbar.blade.php) shows these views and
+            // sends the one picked back as `dashboard-show`.
+            window.addEventListener('dashboard-show', (e) => { if (this.views.includes(e.detail)) this.show(e.detail); });
+            this.announceViews();
             this.loadInbox();
             this.$store.live.on(this.$el, 'any', () => this.loadInbox(true));
             this.$nextTick(() => window.renderIcons?.());
@@ -333,7 +393,14 @@ export function dashboardHost() {
         show(view) {
             this.view = view;
             remember({ view: view === this.views[0] ? null : view, office: null, barangay: null });
+            this.announceViews();
             this.$nextTick(() => window.renderIcons?.());
+        },
+        /** Tells the header which views there are and which one is open. */
+        announceViews() {
+            window.dispatchEvent(new CustomEvent('dashboard-views', {
+                detail: { view: this.view, views: this.views.map((v) => ({ key: v, label: this.tabLabel(v), icon: this.tabIcon(v) })) },
+            }));
         },
         // Every item is counted and scoped by the server; a live change
         // anywhere recounts it quietly, and only the latest answer is kept.
@@ -375,7 +442,7 @@ export function dashboardHost() {
 
 export function deptDashboard() {
     return {
-        ...periodPicker(),
+        ...periodPicker(DASH_PERIODS, 'last_30'),
         ...reportFilters(),
         office: null,
         barangay: '',
@@ -547,8 +614,8 @@ export function deptDashboard() {
             return {
                 labels: t.months || [],
                 series: [
-                    { label: 'Received', values: t.received || [], color: '#2a82e0', fill: '#2a82e0', fillOpacity: 0.3 },
-                    { label: this.hasTulong ? 'Served' : 'Released', values: t.served || [], color: '#d9860a', fill: '#f29d12', fillOpacity: 0.42 },
+                    { label: 'Received', values: t.received || [], color: '#3f8060', fill: '#3f8060', fillOpacity: 0.3 },
+                    { label: this.hasTulong ? 'Served' : 'Released', values: t.served || [], color: '#b46617', fill: '#e0a100', fillOpacity: 0.42 },
                 ],
             };
         },
@@ -556,8 +623,56 @@ export function deptDashboard() {
         get trendColumns() {
             const t = this.trend;
             const mon = (l) => { const m = /^(\d{4})-(\d{2})/.exec(String(l)); return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) : String(l); };
-            return { labels: t.labels.map(mon), series: t.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#1766c4' : '#bcdcfb' })) };
+            return { labels: t.labels.map(mon), series: t.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#2f6a4f' : '#cfe5d3' })) };
         },
+
+        // Camalig design (Dec 2026): the office's casework in one card, where
+        // its requests stand as stage tiles, and the six figures in one row.
+        get listUrl() { return this.hasTulong ? '/admin/assistance-requests' : '/admin/document-requests'; },
+        get daysText() {
+            const d = this.k.avg_working_days;
+            if (d === null || d === undefined) return '—';
+            return d < 0.5 ? 'Same day' : d + ' d';
+        },
+        /** The figure that leads the casework card: what waits on this account. */
+        get caseLead() {
+            if (this.isHead) return { label: 'Ready for your approval', value: this.readyTotal, href: this.approvalUrl, icon: 'badge-check', note: this.readySub, cta: 'Review cases for approval' };
+            if (this.k.assigned_to_me !== undefined) return { label: 'Assigned to you', value: this.k.assigned_to_me, href: this.mineUrl, icon: 'user-round-check', note: num(this.k.my_overdue) + ' overdue', cta: 'Open your cases' };
+            return { label: 'Waiting on the office', value: this.k.needs_action, href: this.listUrl + '?open=1', icon: 'inbox', note: num(this.k.open) + ' open in all', cta: 'Open the list' };
+        },
+        get caseRows() {
+            const k = this.k;
+            const rows = [];
+            if (this.isHead && k.assigned_to_me !== undefined) rows.push({ key: 'mine', label: 'Assigned to you', note: 'Open cases in your name', value: num(k.assigned_to_me), icon: 'user-round-check', href: this.mineUrl });
+            if (this.isHead || k.assigned_to_me !== undefined) rows.push({ key: 'waiting', label: 'Waiting on the office', note: num(k.open) + ' open in all', value: num(k.needs_action), icon: 'hourglass', href: this.listUrl + '?open=1' });
+            rows.push({ key: 'overdue', label: 'Overdue', note: 'Past the days allowed', value: num(k.overdue), icon: 'alarm-clock', late: k.overdue > 0, href: '#dept-overdue' });
+            if (this.showPayments) rows.push({ key: 'payments', label: 'Payments to verify', note: pesoTile(this.payments.collected) + ' collected', value: num(this.payments.awaiting_verification), icon: 'receipt', href: '/admin/payments' });
+            rows.push({ key: 'received', label: 'Received in the period', note: this.hasTulong ? 'New applications' : 'New requests', value: num(k.received), icon: 'inbox', href: this.listUrl });
+            rows.push({ key: 'time', label: 'Processing time', note: 'Average, filing to release', value: this.daysText, icon: 'timer', href: null });
+            return rows;
+        },
+        /** Where the office's open requests stand: Tulong's stages for an
+            office with Tulong, the documents' for one without. */
+        get stageKind() { return this.hasTulong ? 'tulong' : 'dokyu'; },
+        get stageView() {
+            const kind = this.stageKind;
+            const base = kind === 'tulong' ? '/admin/assistance-requests' : '/admin/document-requests';
+            const href = (st) => base + '?status=' + encodeURIComponent(st);
+            const rows = stageRows((this.data?.pipeline || []).filter((r) => r.type === kind), kind, href);
+            rows.push(kind === 'tulong'
+                ? { key: 'done', label: 'Completed', value: this.glance.completed, href: href('Completed'), done: true }
+                : { key: 'done', label: 'Released', value: this.k.served_dokyu ?? this.k.served ?? 0, href: href('Released'), done: true });
+            return stageBoard(rows);
+        },
+        get stageOpen() { return this.stageView.bar.reduce((n, r) => n + r.value, 0); },
+        /** Programs (or documents) served in the period, the largest first. */
+        get serviceRows() {
+            const kind = this.stageKind;
+            const rows = (this.data?.by_service || []).filter((r) => (r.type || kind) === kind && r.served > 0).sort((a, b) => b.served - a.served);
+            return bars(rows.map((r) => ({ key: r.service, label: r.service, value: r.served, amount: Number(r.amount_released) ? pesoTile(r.amount_released) : (kind === 'tulong' ? 'In kind' : '') })));
+        },
+        get idsReleased() { return (this.data?.ids?.kinds || []).reduce((n, x) => n + (x.released || 0), 0); },
+        get idsNote() { return (this.data?.ids?.kinds || []).map((x) => x.name.replace(/ ID$/, '')).join(' & ') || 'In the period'; },
         /** An overdue case's status as a coloured pill. */
         statusPill(status) {
             const s = String(status || '');
@@ -654,7 +769,7 @@ export function tulongReport() {
 
 export function brgyDashboard() {
     return {
-        ...periodPicker(),
+        ...periodPicker(DASH_PERIODS, 'last_30'),
         barangay: null,
         data: null,
         loading: true,
@@ -671,7 +786,7 @@ export function brgyDashboard() {
             Object.assign(this, periodRange(this.period));
             const list = this.subjects?.barangays || [];
             const asked = query().get('barangay');
-            this.barangay = list.find((b) => b.toLowerCase() === String(asked || '').toLowerCase()) || (list.includes('Dao') && list.length > 1 ? 'Dao' : list[0]) || null;
+            this.barangay = list.find((b) => b.toLowerCase() === String(asked || '').toLowerCase()) || (list.includes('Tumpa') && list.length > 1 ? 'Tumpa' : list[0]) || null;
             this.load();
             // Live updates (2026-11-15): any change anywhere reloads it quietly.
             this.$store.live.on(this.$el, 'any', () => this.load(true));
@@ -718,6 +833,17 @@ export function brgyDashboard() {
                 key: r.status, label: r.status, value: r.count, tone: r.needs_action ? 'orange' : 'brand', dot: r.needs_action ? 'orange' : 'slate',
             })));
         },
+        /** Open certificate requests as stage tiles (Camalig design, Dec 2026). */
+        get stageView() {
+            const href = (st) => '/admin/document-requests?status=' + encodeURIComponent(st);
+            return stageBoard(stageRows(this.docs?.pipeline || [], 'dokyu', href, BRGY_ALWAYS));
+        },
+        /** The residents' age bands, short (0–17, 18–59, 60+). */
+        get residentAges() {
+            const short = { 'Children (0-17)': '0–17', 'Adults (18-59)': '18–59', 'Seniors (60+)': '60+' };
+            return this.residentsDemo.ages.map((a) => ({ ...a, key: a.label, label: short[a.label] || a.label }));
+        },
+        get profiledPct() { return Math.min(100, Math.max(0, Number(this.people?.profiling_pct) || 0)); },
         get residentsDemo() { return demographics(this.people?.demographics); },
         get aidDemo() { return demographics(this.aid?.demographics); },
         // Each series only when the account may read its module (18 Nov).
@@ -727,8 +853,8 @@ export function brgyDashboard() {
             return {
                 labels: t.months || [],
                 series: [
-                    t.documents ? { label: 'Certificates released', values: t.documents, color: '#2a82e0', fill: '#2a82e0', fillOpacity: 0.3 } : null,
-                    t.assistance ? { label: 'Assistance completed', values: t.assistance, color: '#d9860a', fill: '#f29d12', fillOpacity: 0.42 } : null,
+                    t.documents ? { label: 'Certificates released', values: t.documents, color: '#3f8060', fill: '#3f8060', fillOpacity: 0.3 } : null,
+                    t.assistance ? { label: 'Assistance completed', values: t.assistance, color: '#b46617', fill: '#e0a100', fillOpacity: 0.42 } : null,
                 ].filter(Boolean),
             };
         },
@@ -736,7 +862,7 @@ export function brgyDashboard() {
         get trendColumns() {
             const t = this.trend;
             const mon = (l) => { const m = /^(\d{4})-(\d{2})/.exec(String(l)); return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) : String(l); };
-            return { labels: t.labels.map(mon), series: t.series.map((x) => ({ label: x.label, values: x.values, color: x.label === 'Assistance completed' ? '#f59e0b' : '#14b8a6' })) };
+            return { labels: t.labels.map(mon), series: t.series.map((x) => ({ label: x.label, values: x.values, color: x.label === 'Assistance completed' ? '#d68a27' : '#14b8a6' })) };
         },
         reports() {
             return (this.catalog?.reports || []).filter((r) => r.kind === 'barangay' && r.can_view);
@@ -756,14 +882,14 @@ export function brgyDashboard() {
 
 const AREA_TOPICS = { balita: 'balita', sakuna: 'sakuna', records: 'residents', desk: ['requests', 'appointments', 'residents'] };
 
-const POST_COLORS = { Draft: '#94a3b8', 'Pending Review': '#f59e0b', Scheduled: '#6366f1', Approved: '#10b981', Released: '#2a82e0', Rejected: '#f43f5e', Archived: '#cbd5e1' };
+const POST_COLORS = { Draft: '#94a3b8', 'Pending Review': '#f59e0b', Scheduled: '#6366f1', Approved: '#10b981', Released: '#3f8060', Rejected: '#f43f5e', Archived: '#cbd5e1' };
 const LADDER_COLORS = { Unverified: '#94a3b8', 'For Validation': '#f59e0b', 'Partially Verified': '#6366f1', Verified: '#10b981' };
 const KIND_WORDS = { post: 'Post', event: 'Event', banner: 'Banner' };
 const twoSeries = (labels, a, b) => ({
     labels,
     series: [
-        { ...a, color: '#2a82e0', fill: '#2a82e0', fillOpacity: 0.3 },
-        b ? { ...b, color: '#d9860a', fill: '#f29d12', fillOpacity: 0.42 } : null,
+        { ...a, color: '#3f8060', fill: '#3f8060', fillOpacity: 0.3 },
+        b ? { ...b, color: '#b46617', fill: '#e0a100', fillOpacity: 0.42 } : null,
     ].filter((s) => s && Array.isArray(s.values)),
 });
 const daysWord = (d) => (Number(d) < 1 ? 'Today' : plural(d, 'day', 'days'));
@@ -907,7 +1033,7 @@ const AREAS = {
         get trendColumns() {
             const t = this.trend;
             const mon = (l) => { const m = /^(\d{4})-(\d{2})/.exec(String(l)); return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1).toLocaleDateString('en-US', { month: 'short' }) : String(l); };
-            return { labels: t.labels.map(mon), series: t.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#a78bfa' : '#2a82e0' })) };
+            return { labels: t.labels.map(mon), series: t.series.map((x, i) => ({ label: x.label, values: x.values, color: i ? '#a78bfa' : '#3f8060' })) };
         },
         get dqTotal() { return (this.charts.dq_by_type || []).reduce((n, r) => n + (r.count || 0), 0); },
         initials(name) { const w = String(name || '').split(/\s+/).filter((x) => /^[A-Za-zÑñ]{2,}/.test(x)); return ((w[0]?.[0] || '') + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() || '?'; },
@@ -933,7 +1059,7 @@ const AREAS = {
             const d = this.charts.daily;
             if (!d) return { labels: [], series: [] };
             const t = twoSeries((d.labels || []).map(dayLabel), this.$store.session.can('dokyu') ? { label: 'Dokyu', values: d.dokyu } : null, this.$store.session.can('tulong') ? { label: 'Tulong', values: d.tulong } : null);
-            if (t.series.length === 1 && t.series[0].label === 'Tulong') Object.assign(t.series[0], { color: '#d9860a', fill: '#f29d12', fillOpacity: 0.42 });
+            if (t.series.length === 1 && t.series[0].label === 'Tulong') Object.assign(t.series[0], { color: '#b46617', fill: '#e0a100', fillOpacity: 0.42 });
             return t;
         },
         get officeRows() { return bars((this.charts.open_by_office || []).filter((r) => r.open > 0).map((r) => ({ label: r.office, value: r.open }))); },
@@ -978,7 +1104,7 @@ const AREAS = {
 
 export function areaDashboard(area) {
     const board = {
-        ...periodPicker(),
+        ...(area === 'desk' ? periodPicker(DESK_PERIODS, 'today') : periodPicker(DASH_PERIODS, 'last_30')),
         area,
         barangay: '',
         data: null,
@@ -1073,7 +1199,7 @@ export function printableReports() {
             const offices = this.catalog.offices || [];
             this.office = (offices.find((o) => o.short === 'MSWDO') || offices[0])?.name || null;
             const brgys = this.catalog.barangays || [];
-            this.barangay = brgys.length > 1 && brgys.includes('Dao') ? 'Dao' : (brgys[0] || null);
+            this.barangay = brgys.length > 1 && brgys.includes('Tumpa') ? 'Tumpa' : (brgys[0] || null);
             this.ready = true;
             this.$nextTick(() => window.renderIcons?.());
         },
@@ -1171,7 +1297,7 @@ export function reportSheet() {
         get generatedText() {
             if (!this.report) return '';
             const at = new Date(this.report.generated_at).toLocaleString('en-US', { timeZone: TZ, month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-            return 'Generated from the Pilar LGU Portal on ' + at + ' by ' + (this.report.generated_by || '') + '.';
+            return 'Generated from the Camalig LGU Portal on ' + at + ' by ' + (this.report.generated_by || '') + '.';
         },
         align(c) {
             if (['int', 'money', 'text_right'].includes(c.format)) return 'rep-num';
@@ -1268,7 +1394,7 @@ export function reportSheet() {
                 const aoa = [];
                 const money = [];
                 const paras = [];
-                const head = ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Pilar', this.officeLine];
+                const head = ['Republic of the Philippines', 'Province of Albay', 'Municipality of Camalig', this.officeLine];
                 if (this.subOfficeLine) head.push(this.subOfficeLine);
                 head.forEach((h) => aoa.push([h]));
                 aoa.push([]);

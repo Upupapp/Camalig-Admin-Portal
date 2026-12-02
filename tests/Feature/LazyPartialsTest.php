@@ -56,7 +56,7 @@ class LazyPartialsTest extends TestCase
         sort($moved);
         $this->assertSame($moved, $views, 'every lazy view is listed in MOVED, with a string only it has');
 
-        $partials = pilar_export_partials(app('router')->getRoutes());
+        $partials = camalig_export_partials(app('router')->getRoutes());
         $this->assertSame(array_map(fn ($v) => '/partials/'.$v.'.html', $views), array_keys($partials));
         foreach ($partials as $uri => $file) {
             $this->assertSame(ltrim($uri, '/'), $file, 'written as the file it is fetched as, never as a page');
@@ -64,7 +64,7 @@ class LazyPartialsTest extends TestCase
 
         // Not pages: the gate counts index.html files against these, and the
         // accessibility run opens every page.
-        $pages = pilar_export_routes(app('router')->getRoutes());
+        $pages = camalig_export_routes(app('router')->getRoutes());
         foreach (array_keys($partials) as $uri) {
             $this->assertArrayNotHasKey($uri, $pages);
         }
@@ -158,7 +158,7 @@ class LazyPartialsTest extends TestCase
         $this->assertStringContainsString("credentials: 'same-origin'", $js);
         $this->assertStringContainsString('requestIdleCallback', $js, 'the markup comes back on idle, not only on first open');
 
-        $headers = pilar_response_headers('https://api.example.test');
+        $headers = camalig_response_headers('https://api.example.test');
         $this->assertStringContainsString("/partials/*\n  X-Robots-Tag: noindex, nofollow", $headers);
         $this->assertStringContainsString("connect-src 'self'", $headers);
     }

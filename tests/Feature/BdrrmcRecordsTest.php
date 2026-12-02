@@ -73,7 +73,7 @@ class BdrrmcRecordsTest extends TestCase
         $this->assertStringContainsString("group('Total', [leaf('M', 'tm', { type: 'sum-m'", $spec);
     }
 
-    /** The six forms on the files Barangay Calongay sent (2026-10-27). */
+    /** The six forms on the files Barangay Ilawod sent (2026-10-27). */
     public function test_the_forms_follow_the_barangays_files(): void
     {
         $spec = $this->source('resources/js/bdrrmc-paper.js');

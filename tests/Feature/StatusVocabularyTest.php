@@ -137,7 +137,7 @@ class StatusVocabularyTest extends TestCase
         $found = [];
 
         foreach (['individuals', 'families', 'households'] as $collection) {
-            foreach (config('pilar_constituents.'.$collection, []) as $row) {
+            foreach (config('camalig_constituents.'.$collection, []) as $row) {
                 if (isset($row['verification'])) {
                     $found[$row['verification']] = ($found[$row['verification']] ?? 0) + 1;
                 }

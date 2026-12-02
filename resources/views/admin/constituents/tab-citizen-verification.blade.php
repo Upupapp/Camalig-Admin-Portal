@@ -9,10 +9,10 @@
 <div class="space-y-6" x-data="dataRequests" x-on:data-requests-changed.window="drRefresh()">
 
     <div x-show="drMay" x-cloak class="flex items-center gap-1.5 surface-pressed-sm rounded-2xl p-1 w-fit max-w-full overflow-x-auto" role="group" aria-label="Accounts or data requests">
-        <button type="button" @click="drShow('accounts')" :aria-pressed="drView === 'accounts'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="drView === 'accounts' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'">
+        <button type="button" @click="drShow('accounts')" :aria-pressed="drView === 'accounts'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="drView === 'accounts' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'">
             <i data-lucide="user-check" class="w-3.5 h-3.5"></i>Accounts
         </button>
-        <button type="button" @click="drShow('requests')" :aria-pressed="drView === 'requests'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="drView === 'requests' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'">
+        <button type="button" @click="drShow('requests')" :aria-pressed="drView === 'requests'" class="px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="drView === 'requests' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'">
             <i data-lucide="file-lock" class="w-3.5 h-3.5"></i>Data requests
             <span x-show="drOpenCount !== null" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" :class="drOpenCount ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-ink-muted'" x-text="'(' + drOpenCount + ' open)'"></span>
         </button>
@@ -29,7 +29,7 @@
          instead of a bare pill floating directly on the page background. ── --}}
     {{-- Scrolls inside itself on a phone (QA sweep 2026-11-18: the three
          buttons need about 440 px and ran off a 390 px screen). --}}
-    <div class="surface-glass rounded-[26px] p-1.5 w-fit max-w-full">
+    <div class="surface-glass rounded-[14px] p-1.5 w-fit max-w-full">
         <div class="inline-flex max-w-full overflow-x-auto items-center gap-1 surface-pressed rounded-xl p-1">
             <template x-for="t in ['Individual', 'Family', 'Household']" :key="t">
                 <button

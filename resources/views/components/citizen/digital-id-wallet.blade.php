@@ -1,5 +1,5 @@
 {{-- The Unified Digital ID Wallet (owner decisions, 2026-10-13), from
-     GET /citizen/wallet (pilar-backend App\Domain\Identity\CitizenWallet),
+     GET /citizen/wallet (camalig-backend App\Domain\Identity\CitizenWallet),
      the same view the mobile app's Digital ID screen shows:
 
      - the Resident ID the LGU issues (x-citizen.digital-id-card), only while
@@ -8,7 +8,7 @@
        its own status, never merged;
      - My IDs: government IDs the resident keeps for reference in Papeles,
        "Uploaded - Not checked" unless the LGU verified that very upload (it then
-       carries the Pilar seal) or returned it. No
+       carries the Camalig seal) or returned it. No
        identity check ran on them and no issuing agency is connected, and the
        page says so.
 
@@ -145,7 +145,7 @@
             this.formError = '';
             try {
                 const r = await $api.post('/citizen/wallet/ids/check', { id_kind: this.form.kind, platform: 'web', replaces: this.form.replaces || null });
-                try { sessionStorage.setItem('pilar.walletScan', r.data?.session_id || ''); } catch { /* a private window */ }
+                try { sessionStorage.setItem('camalig.walletScan', r.data?.session_id || ''); } catch { /* a private window */ }
                 if (r.data?.url) { window.location.href = r.data.url; return; }
                 await this.resumeScan(r.data?.session_id);
             } catch (err) {
@@ -158,7 +158,7 @@
         async resumeScan(id) {
             let sessionId = id;
             if (!sessionId) {
-                try { sessionId = sessionStorage.getItem('pilar.walletScan'); sessionStorage.removeItem('pilar.walletScan'); } catch { sessionId = null; }
+                try { sessionId = sessionStorage.getItem('camalig.walletScan'); sessionStorage.removeItem('camalig.walletScan'); } catch { sessionId = null; }
             }
             sessionId = sessionId || new URLSearchParams(window.location.search).get('verificationSessionId');
             if (new URLSearchParams(window.location.search).has('wallet_check')) history.replaceState(null, '', window.location.pathname);
@@ -345,7 +345,7 @@
                             <div class="h-11 px-3 flex items-center justify-between text-white bg-gradient-to-r"
                                  :class="{ senior: 'from-amber-500 to-orange-600', pwd: 'from-sky-600 to-blue-700', solo_parent: 'from-rose-500 to-pink-600' }[sid.sector] || 'from-slate-600 to-slate-700'">
                                 <span class="text-sm font-bold" x-text="sid.name"></span>
-                                <span class="text-[10px] font-semibold uppercase tracking-wide opacity-90" x-text="sid.issuer + ' · Pilar'"></span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wide opacity-90" x-text="sid.issuer + ' · Camalig'"></span>
                             </div>
                             <div class="p-3 flex items-center gap-3">
                                 <div class="min-w-0 flex-1">
@@ -396,7 +396,7 @@
                     <p class="text-sm font-semibold text-ink"><x-ui.t fil="Aking mga ID" en="My IDs" /></p>
                     <x-ui.button size="sm" variant="secondary" icon="plus" @click="startAdd()"><x-ui.t fil="Magdagdag ng ID" en="Add ID" /></x-ui.button>
                 </div>
-                <p class="text-[11px] text-ink-muted mt-1"><x-ui.t fil="Itabi rito ang kopya ng mga government ID mo. Hindi ito nave-verify sa pag-add lang. Nakalagay kung na-check na ang ID; may tatak ng Pilar ang mga ID na na-verify ng LGU." en="Keep copies of your government IDs here. Adding an ID does not verify it. IDs that were checked say so; IDs verified by the LGU have the Pilar seal on them." /></p>
+                <p class="text-[11px] text-ink-muted mt-1"><x-ui.t fil="Itabi rito ang kopya ng mga government ID mo. Hindi ito nave-verify sa pag-add lang. Nakalagay kung na-check na ang ID; may tatak ng Camalig ang mga ID na na-verify ng LGU." en="Keep copies of your government IDs here. Adding an ID does not verify it. IDs that were checked say so; IDs verified by the LGU have the Camalig seal on them." /></p>
                 <p x-show="!wallet.documents.length" class="text-xs text-ink-muted mt-3 rounded-xl border border-dashed border-slate-200 p-4 text-center"><x-ui.t fil="Wala pang naidagdag na ID." en="No IDs added yet." /></p>
                 <div class="space-y-3 mt-3">
                     <template x-for="d in wallet.documents" :key="d.id">
@@ -427,9 +427,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <p class="h-6 px-3 flex items-center text-[10px] text-slate-600 bg-slate-50"><x-ui.t fil="Kopya sa wallet ng Pilar · hindi opisyal na ID" en="Pilar wallet copy · not an official ID" /></p>
-                            {{-- Verified by the LGU: the Pilar seal on it. --}}
-                            <img x-show="d.document_status === 'verified_by_lgu'" x-cloak src="{{ asset('images/pilar/pilar-seal-128.png') }}" :alt="t('Pilar seal: verified by the LGU', 'Tatak ng Pilar: beripikado ng LGU')" class="absolute top-2 right-2 w-12 h-12 rounded-full ring-2 ring-white shadow-card opacity-90">
+                            <p class="h-6 px-3 flex items-center text-[10px] text-slate-600 bg-slate-50"><x-ui.t fil="Kopya sa wallet ng Camalig · hindi opisyal na ID" en="Camalig wallet copy · not an official ID" /></p>
+                            {{-- Verified by the LGU: the Camalig seal on it. --}}
+                            <img x-show="d.document_status === 'verified_by_lgu'" x-cloak src="{{ asset('images/camalig/camalig-seal-128.png') }}" :alt="t('Camalig seal: verified by the LGU', 'Tatak ng Camalig: beripikado ng LGU')" class="absolute top-2 right-2 w-12 h-12 rounded-full ring-2 ring-white shadow-card opacity-90">
                             <span x-show="d.document_status !== 'verified_by_lgu'" class="absolute top-3 right-3 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1" :class="docStatus(d.document_status)[1]" x-text="d.document_status === 'returned_by_lgu' ? t('Returned', 'Ibinalik') : (d.document_status === 'checked_by_didit' ? t('Checked', 'Nasuri') : t('Not checked', 'Hindi nasuri'))"></span>
                         </button>
                     </template>
@@ -483,12 +483,12 @@
                         <span class="font-semibold text-ink"><x-ui.t fil="Ang upload na ito" en="This upload" /></span>
                         <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1" :class="docStatus(doc.document_status)[1]" x-text="docStatus(doc.document_status)[0]"></span>
                     </div>
-                    <p x-show="doc.document_status === 'verified_by_lgu'" x-cloak class="text-[11px] text-ink-muted mt-1" x-text="t('LGU staff verified this ID', 'Beripikado ng kawani ng LGU ang ID na ito') + (doc.verified_at ? t(' on ', ' noong ') + date(doc.verified_at) : '') + t('. It carries the Pilar seal in your wallet.', '. May tatak ito ng Pilar sa iyong wallet.')"></p>
+                    <p x-show="doc.document_status === 'verified_by_lgu'" x-cloak class="text-[11px] text-ink-muted mt-1" x-text="t('LGU staff verified this ID', 'Beripikado ng kawani ng LGU ang ID na ito') + (doc.verified_at ? t(' on ', ' noong ') + date(doc.verified_at) : '') + t('. It carries the Camalig seal in your wallet.', '. May tatak ito ng Camalig sa iyong wallet.')"></p>
                     <div x-show="doc.document_status === 'returned_by_lgu'" x-cloak class="mt-1 space-y-0.5">
                         <p class="text-[11px] text-rose-700" x-text="t('Reason: ', 'Dahilan: ') + (doc.lgu_remarks || t('No reason given.', 'Walang ibinigay na dahilan.'))"></p>
                         <p class="text-[11px] text-ink-muted"><x-ui.t fil="Gamitin ang Palitan sa ibaba para magpadala ng mas malinaw na litrato." en="Use Replace below to send a clearer photo." /></p>
                     </div>
-                    <p x-show="doc.document_status === 'checked_by_didit'" x-cloak class="text-[11px] text-ink-muted mt-1"><x-ui.t fil="Ang kawani lang ng LGU ang makakapagberipika nito para sa tatak ng Pilar." en="Only LGU staff can verify it for the Pilar seal." /></p>
+                    <p x-show="doc.document_status === 'checked_by_didit'" x-cloak class="text-[11px] text-ink-muted mt-1"><x-ui.t fil="Ang kawani lang ng LGU ang makakapagberipika nito para sa tatak ng Camalig." en="Only LGU staff can verify it for the Camalig seal." /></p>
                 </div>
                 <div class="border-t border-slate-100 pt-3">
                     <div class="flex items-center justify-between gap-2">
@@ -507,7 +507,7 @@
                         <span class="font-semibold text-ink"><x-ui.t fil="Ahensyang nag-isyu" en="Issuing agency" /></span>
                         <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 bg-slate-100 text-slate-600 ring-slate-200"><x-ui.t fil="Hindi available" en="Not available" /></span>
                     </div>
-                    <p class="text-[11px] text-ink-muted mt-1"><x-ui.t fil="Hindi konektado ang Pilar sa ahensyang nag-isyu ng ID na ito." en="Pilar is not connected to the agency that issued this ID." /></p>
+                    <p class="text-[11px] text-ink-muted mt-1"><x-ui.t fil="Hindi konektado ang Camalig sa ahensyang nag-isyu ng ID na ito." en="Camalig is not connected to the agency that issued this ID." /></p>
                 </div>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -549,7 +549,7 @@
             <div x-show="scan" x-cloak class="space-y-3">
                 <div class="rounded-2xl border border-sky-200 bg-sky-50 p-4">
                     <p class="text-sm font-semibold text-ink inline-flex items-center gap-1.5"><i data-lucide="badge-check" class="w-4 h-4 text-sky-700"></i> <x-ui.t fil="I-scan ang ID" en="Scan your ID" /></p>
-                    <p class="text-[11px] text-slate-700 mt-1" x-text="t('Your ' + (kind?.name || 'ID') + ' is read and checked on a secure page, and its card in your wallet then shows ID checked. Only LGU staff can verify it for the Pilar seal.', 'Babasahin at iche-check ang ' + (kind?.name || 'ID') + ' mo sa isang secure na page, tapos makikita sa card nito sa wallet mo na Na-check ang ID. LGU staff lang ang puwedeng mag-verify nito para sa tatak ng Pilar.')"></p>
+                    <p class="text-[11px] text-slate-700 mt-1" x-text="t('Your ' + (kind?.name || 'ID') + ' is read and checked on a secure page, and its card in your wallet then shows ID checked. Only LGU staff can verify it for the Camalig seal.', 'Babasahin at iche-check ang ' + (kind?.name || 'ID') + ' mo sa isang secure na page, tapos makikita sa card nito sa wallet mo na Na-check ang ID. LGU staff lang ang puwedeng mag-verify nito para sa tatak ng Camalig.')"></p>
                 </div>
                 <p x-show="formError" x-cloak class="text-xs text-rose-700" x-text="formError"></p>
                 <div class="flex flex-wrap items-center gap-3">

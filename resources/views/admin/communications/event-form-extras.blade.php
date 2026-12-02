@@ -1,5 +1,5 @@
 {{-- ============================================================
-     The event form's Registration and Certificate boxes (Pilar round 2,
+     The event form's Registration and Certificate boxes (Camalig round 2,
      2026-10-30; owner: residents register for a posted event, the
      municipality keeps a record of who attended, and those who attended
      receive an e-certificate).

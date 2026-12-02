@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * Pilar QA follow-up (2026-10-07): the Edit Profile mobile number, the
+ * Camalig QA follow-up (2026-10-07): the Edit Profile mobile number, the
  * reopened proof-of-release photo, and a new Balita post's notification
  * opening the post. Pinned so they cannot come back.
  */
@@ -27,5 +27,4 @@ class QaFollowUpTest extends TestCase
             $this->assertStringContainsString("r.release_evidence_mime = (proof.file?.mime || '') + ' ' + (proof.file?.name || '');", $view);
         }
     }
-
 }

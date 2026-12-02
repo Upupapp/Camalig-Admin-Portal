@@ -754,10 +754,10 @@ export function downloadCsv(filename, rows) {
 export async function downloadTemplate(barangays) {
     const XLSX = await loadXlsx();
     const headers = ['Household No.', 'Relationship to Head', 'Last Name', 'First Name', 'Middle Name', 'Suffix', 'Sex', 'Birth Date', 'Civil Status', 'Barangay', 'Purok / Sitio', 'House No. / Street', 'Contact No.', 'Occupation', 'Highest Education', 'Monthly Income'];
-    const brgy = barangays[0] || 'Dao';
+    const brgy = barangays[0] || 'Tumpa';
     const example = [
-        ['1', 'Head', 'Dela Cruz', 'Juan', 'Santos', '', 'Male', '1980-03-14', 'Married', brgy, 'Purok 1', '12 Inang St.', '09171234567', 'Farmer', 'High School Graduate', '₱5,000 - ₱10,000'],
-        ['1', 'Spouse', 'Dela Cruz', 'Maria', 'Reyes', '', 'Female', '1982-07-02', 'Married', brgy, 'Purok 1', '12 Inang St.', '', 'Vendor', 'College Level', ''],
+        ['1', 'Head', 'Dela Cruz', 'Juan', 'Santos', '', 'Male', '1980-03-14', 'Married', brgy, 'Purok 1', '12 Mina St.', '09171234567', 'Farmer', 'High School Graduate', '₱5,000 - ₱10,000'],
+        ['1', 'Spouse', 'Dela Cruz', 'Maria', 'Reyes', '', 'Female', '1982-07-02', 'Married', brgy, 'Purok 1', '12 Mina St.', '', 'Vendor', 'College Level', ''],
     ];
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.aoa_to_sheet([headers, ...example]);
@@ -776,5 +776,5 @@ export async function downloadTemplate(barangays) {
     const ns = XLSX.utils.aoa_to_sheet(notes);
     ns['!cols'] = [{ wch: 110 }];
     XLSX.utils.book_append_sheet(wb, ns, 'Instructions');
-    XLSX.writeFile(wb, 'Pilar resident import template.xlsx', { compression: true });
+    XLSX.writeFile(wb, 'Camalig resident import template.xlsx', { compression: true });
 }

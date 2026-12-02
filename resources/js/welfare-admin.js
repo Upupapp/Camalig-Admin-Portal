@@ -32,10 +32,10 @@ function toast(message, variant = 'success') {
 /** The server's own words for a failure (English: the staff site), else the fallback. */
 const says = (err, fallback) => (err && err.localised ? err.localised('en') : fallback);
 
-/** Today in Pilar, as Y-m-d. */
+/** Today in Camalig, as Y-m-d. */
 const manilaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
-/** 'Oct 15, 2026' for a Y-m-d date or a timestamp, as the day it is in Pilar. */
+/** 'Oct 15, 2026' for a Y-m-d date or a timestamp, as the day it is in Camalig. */
 function day(value) {
     if (!value) return '';
     const s = String(value);
@@ -73,7 +73,7 @@ const icons = () => window.Alpine?.nextTick(() => window.renderIcons?.());
 
 // ----------------------------------------------------------------- Catalog
 
-// The Tulong catalog as the page has it (config/pilar_tulong_types.php,
+// The Tulong catalog as the page has it (config/camalig_tulong_types.php,
 // staff-only services included), laid over by what the server publishes now
 // (GET /services?type=tulong): staff edit a type's requirements and form
 // under Tulong types, and the request's requirement rows (req_1, req_2...)

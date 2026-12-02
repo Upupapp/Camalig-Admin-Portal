@@ -14,7 +14,7 @@
             rejectReason: '',
             showRejectReason: false,
             processing: false,
-            barangays: @js(config('pilar.barangays')),
+            barangays: @js(config('camalig.barangays')),
             get isMunicipalScope() {
                 const s = this.$store.session.account?.scope;
                 return !s || s === 'Municipal';
@@ -110,7 +110,7 @@
             <x-ui.stat-card layout="compact" label="Rejected" valueBind="payments.filter(p => p.status === 'Rejected').length" icon="circle-x" color="red" :delay="160" />
         </div>
 
-        <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+        <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
             <div class="flex flex-wrap items-center gap-2">
                 <div class="relative flex-1 min-w-[200px]">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -221,7 +221,7 @@
                             <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/5 pointer-events-none"></div>
                             <div class="relative flex items-center justify-between gap-3">
                                 <div class="min-w-0">
-                                    <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · Municipality of Pilar, Sorsogon</p>
+                                    <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · Municipality of Camalig, Albay</p>
                                     <p class="text-xs font-bold uppercase tracking-wide mt-0.5">Invoice Summary</p>
                                 </div>
                                 <span class="inline-flex items-center gap-1 text-[10px] font-medium text-white/70 bg-white/10 rounded-full px-2 py-1 shrink-0">

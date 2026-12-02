@@ -47,7 +47,7 @@ function toDate(value) {
     return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** "Oct 15, 2026, 9:30 AM", in Pilar's time. */
+/** "Oct 15, 2026, 9:30 AM", in Camalig's time. */
 function fmtWhen(value) {
     const d = toDate(value);
     return d ? d.toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';

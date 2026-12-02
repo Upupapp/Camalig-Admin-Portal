@@ -1,4 +1,4 @@
-PILAR WEB PLATFORM — ADMIN PROCESS TAB
+CAMALIG WEB PLATFORM — ADMIN PROCESS TAB
 Dokyu (Document Requests) & Tulong (Assistance Requests) Workflow
 ====================================================================
 
@@ -191,7 +191,7 @@ FILES (Dokyu — PART 1)
 --------------------------------------------------------------------
   resources/views/admin/document-requests.blade.php     Dokyu admin Process tab
   resources/views/citizen/document-requests.blade.php   Dokyu citizen view
-  config/pilar_validation_guide.php                 Decision-outcome labels
+  config/camalig_validation_guide.php                 Decision-outcome labels
   CLAUDE.md                                              Canonical status list
 
 
@@ -283,7 +283,7 @@ numbered step — it is a hold on the main line, not a distinct stage.
 
 11. TYPE-SPECIFIC PROCESSING (`processingKind`)
 --------------------------------------------------------------------
-Each entry in config/pilar_tulong_types.php carries a `processingKind`
+Each entry in config/camalig_tulong_types.php carries a `processingKind`
 of `cash`, `goods`, `medical`, or `registration`. The Assistance Assessment,
 Approval, Assistance Processing, and Release sections all branch their
 visible fields on this value instead of hardcoding around any one program
@@ -300,7 +300,7 @@ payout, and `cash` gets a release method + amount.
 --------------------------------------------------------------------
 The canonical worked example used to verify this flow end-to-end:
 Recommended amount P3,000 -> Approved amount P3,000 (unchanged) -> Release
-Method Cash -> Release Location Pilar Municipal Hall -> Scheduled
+Method Cash -> Release Location Camalig Municipal Hall -> Scheduled
 Release Sept 5, 2026 -> Reference ASSIST-2026-XXXX -> Completed (records
 date released, released-by staff name, recipient, actual amount, and the
 same reference number).
@@ -328,7 +328,7 @@ release_evidence nested-field convention:
                  case-history list (no new backend).
 
 persistProgress()/restoreProgress() (localStorage key
-pilar_tulong_progress, parallel to Dokyu's pilar_dokyu_progress)
+camalig_tulong_progress, parallel to Dokyu's camalig_dokyu_progress)
 save and restore every field above the same way they already do
 status/remarks/requirements.
 
@@ -351,6 +351,6 @@ FILES (Tulong — PART 2)
 --------------------------------------------------------------------
   resources/views/admin/assistance-requests.blade.php    Tulong admin Process tab
   resources/views/citizen/assistance-requests.blade.php  Tulong citizen view
-  config/pilar_tulong_types.php                       Types + processingKind
+  config/camalig_tulong_types.php                       Types + processingKind
   CLAUDE.md                                               Documented exception to
                                                            the Universal status list

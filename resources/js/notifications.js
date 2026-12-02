@@ -460,7 +460,7 @@ function makeNotificationStore(path, perPage = null) {
         },
 
         // A Sakuna alert the resident has not seen yet opens as a pop-up once.
-        shownAlerts: (() => { try { return JSON.parse(localStorage.getItem('pilar_shown_alerts') || '[]'); } catch { return []; } })(),
+        shownAlerts: (() => { try { return JSON.parse(localStorage.getItem('camalig_shown_alerts') || '[]'); } catch { return []; } })(),
         get pendingAlert() {
             return this.visible.find((n) => n.portal === 'sakuna' && n.popup && n.unread && !this.shownAlerts.includes(n.id)) || null;
         },
@@ -472,7 +472,7 @@ function makeNotificationStore(path, perPage = null) {
         },
         alertShown(id) {
             this.shownAlerts = [...this.shownAlerts, id].slice(-50);
-            try { localStorage.setItem('pilar_shown_alerts', JSON.stringify(this.shownAlerts)); } catch { /* the pop-up just may show again */ }
+            try { localStorage.setItem('camalig_shown_alerts', JSON.stringify(this.shownAlerts)); } catch { /* the pop-up just may show again */ }
             this.markRead(id);
         },
 

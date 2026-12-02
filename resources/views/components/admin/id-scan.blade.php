@@ -44,7 +44,7 @@
                 <span class="w-10 h-10 rounded-xl bg-slate-500 text-white grid place-items-center shrink-0"><i data-lucide="search-x" class="w-5 h-5"></i></span>
                 <div class="min-w-0">
                     <p class="text-sm font-bold text-ink">Not found</p>
-                    <p class="text-sm text-ink-body mt-0.5">No ID or document in Pilar's records matches this code. Check that it was typed correctly. A QR code that is not from LGU Pilar is not found either.</p>
+                    <p class="text-sm text-ink-body mt-0.5">No ID or document in Camalig's records matches this code. Check that it was typed correctly. A QR code that is not from LGU Camalig is not found either.</p>
                 </div>
             </div>
             <div x-show="state === 'toomany'" x-cloak role="alert" class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 flex items-start gap-2.5">

@@ -230,7 +230,7 @@
                         </div>
                         <div class="sm:col-span-2 lg:col-span-1">
                             <label class="block text-[10px] font-medium text-ink-muted mb-1">Value</label>
-                            <input aria-label="Value" type="text" x-model="ch.value" placeholder="e.g. (056) 333-1099" :disabled="!can('set_site_content','edit')" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-xs text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard disabled:opacity-60 disabled:cursor-not-allowed">
+                            <input aria-label="Value" type="text" x-model="ch.value" placeholder="e.g. (052) 484-1931" :disabled="!can('set_site_content','edit')" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-xs text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard disabled:opacity-60 disabled:cursor-not-allowed">
                         </div>
                     </div>
                     <button type="button" @click="removeChannel(i)" x-show="can('set_site_content','edit')" title="Remove channel" class="p-1.5 rounded-xl text-ink-faint hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>

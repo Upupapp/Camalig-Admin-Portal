@@ -27,7 +27,7 @@ class WelfareRoundTwoTest extends TestCase
     public function test_each_tab_has_a_types_page_that_is_exported(): void
     {
         require_once base_path('build/export_manifest.php');
-        $exported = pilar_export_routes(app('router')->getRoutes());
+        $exported = camalig_export_routes(app('router')->getRoutes());
 
         foreach (['/admin/document-requests/types', '/admin/assistance-requests/types', '/admin/settings/service-catalog'] as $uri) {
             $this->assertArrayHasKey($uri, $exported, $uri.' is written to dist/');
@@ -145,7 +145,7 @@ class WelfareRoundTwoTest extends TestCase
 
             return false;
         };
-        $roles = collect(config('pilar_rbac.roles'))->keyBy('key');
+        $roles = collect(config('camalig_rbac.roles'))->keyBy('key');
         $head = $roles['department_head']['permissions'];
         $this->assertSame(['view', 'edit'], $head['set_service_catalog'], 'a head edits their office\'s types');
         $this->assertFalse($settingsPage($head), 'a head has no Settings page');

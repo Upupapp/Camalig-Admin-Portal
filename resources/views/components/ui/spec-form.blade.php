@@ -7,7 +7,7 @@
      re-implemented per service. That is what makes 28 services maintainable.
 
          <x-ui.spec-form
-             :spec="config('pilar_service_form_specs')['Barangay Clearance']"
+             :spec="config('camalig_service_form_specs')['Barangay Clearance']"
              submit-expr="$api.post('/dokyu/requests', values)" />
 
      `submitExpr` is an Alpine expression evaluated with `values` in scope. Leave

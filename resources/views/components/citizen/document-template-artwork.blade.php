@@ -17,9 +17,9 @@
      `background` is the same Alpine expression object every other prop on
      this component tree receives (see barangay-certificate-preview's own
      header comment) — only `.decorative` is read here. Each key renders
-     its own asset; a key with no matching branch (Mercedes, Standard, or no
-     template at all) renders nothing, which is deliberately how Mercedes
-     stays on plain paper until a real Mercedes reference is available. --}}
+     its own asset; a key with no matching branch (Pariaan, Standard, or no
+     template at all) renders nothing, which is deliberately how Pariaan
+     stays on plain paper until a real Pariaan reference is available. --}}
 @props([
     'background' => "{ decorative: null }",
 ])
@@ -27,7 +27,7 @@
     class="doc-template-artwork"
     alt=""
     aria-hidden="true"
-    x-show="({!! $background !!}).decorative === 'calongay'"
+    x-show="({!! $background !!}).decorative === 'ilawod'"
     x-cloak
-    src="{{ asset('images/pilar/templates/barangay-calongay-artwork.svg') }}"
+    src="{{ asset('images/camalig/templates/barangay-ilawod-artwork.svg') }}"
 >

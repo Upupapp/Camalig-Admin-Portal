@@ -68,7 +68,7 @@
                     </template>
                 </tbody>
             </x-ui.table>
-            <div x-show="!shown.length" class="surface-glass rounded-[26px] mt-3">
+            <div x-show="!shown.length" class="surface-glass rounded-[14px] mt-3">
                 <x-ui.empty-state icon="file-search" title="No templates match" description="Change the search or the filter." />
             </div>
         </div>
@@ -113,7 +113,7 @@
                     <p class="{{ $ui['label'] }}">Preview</p>
                     <div class="rounded-2xl border border-slate-200 bg-white px-5 py-5 text-center shadow-sm">
                         <p class="text-[10px] uppercase tracking-[.14em] text-ink-muted">Republic of the Philippines</p>
-                        <p class="text-[10px] uppercase tracking-[.1em] text-ink-muted" x-text="sel.preview_type === 'barangay' ? 'Office of the Punong Barangay' : @js('Municipality of ' . config('pilar.municipality') . ', ' . config('pilar.province'))"></p>
+                        <p class="text-[10px] uppercase tracking-[.1em] text-ink-muted" x-text="sel.preview_type === 'barangay' ? 'Office of the Punong Barangay' : @js('Municipality of ' . config('camalig.municipality') . ', ' . config('camalig.province'))"></p>
                         <p class="mt-3 text-lg font-extrabold tracking-wide text-ink break-words" x-text="preview.title"></p>
                         <p class="text-xs italic text-slate-600 break-words" x-show="preview.subtitle" x-text="preview.subtitle"></p>
                         <div class="my-4 space-y-1.5" aria-hidden="true">

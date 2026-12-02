@@ -22,13 +22,13 @@ function toast(message, variant = 'success') {
 /** The server's own words for a failure (English: the staff site), else the fallback. */
 const says = (err, fallback) => (err && err.localised ? err.localised('en') : fallback);
 
-/** Today in Pilar, as Y-m-d. */
+/** Today in Camalig, as Y-m-d. */
 const manilaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
-/** When a Y-m-d day (at an HH:MM time) begins in Pilar: UTC+8, no daylight saving. */
+/** When a Y-m-d day (at an HH:MM time) begins in Camalig: UTC+8, no daylight saving. */
 const manilaInstant = (ymd, hm = '00:00') => new Date(String(ymd).slice(0, 10) + 'T' + hm + ':00+08:00');
 
-/** 'Oct 15, 2026' for a Y-m-d date or a timestamp, as the day it is in Pilar. */
+/** 'Oct 15, 2026' for a Y-m-d date or a timestamp, as the day it is in Camalig. */
 function day(value, opts = { month: 'short', day: 'numeric', year: 'numeric' }) {
     if (!value) return '';
     const s = String(value);

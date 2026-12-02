@@ -9,7 +9,7 @@
     </x-ui.card>
 
     <div x-show="!denied" class="space-y-3">
-        <div class="surface-glass rounded-[26px] p-3 flex flex-wrap items-center gap-2">
+        <div class="surface-glass rounded-[14px] p-3 flex flex-wrap items-center gap-2">
             <div class="relative flex-1 min-w-[12rem]">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 <input type="search" x-model="search" aria-label="Search offices" placeholder="Search offices or heads" class="{{ $ui['search'] }}">
@@ -73,7 +73,7 @@
                     </template>
                 </tbody>
             </x-ui.table>
-            <div x-show="!shown.length" class="surface-glass rounded-[26px] mt-3">
+            <div x-show="!shown.length" class="surface-glass rounded-[14px] mt-3">
                 <x-ui.empty-state icon="building-2" title="No offices match" description="Change the search or the filter." />
             </div>
         </div>

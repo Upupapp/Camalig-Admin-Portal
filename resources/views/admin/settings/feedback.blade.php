@@ -19,7 +19,7 @@
 <div x-show="tab === 'feedback'" x-cloak x-data="feedbackDesk" class="space-y-4">
 
     {{-- The queue's filters --}}
-    <div class="surface-glass rounded-[26px] p-3 space-y-3">
+    <div class="surface-glass rounded-[14px] p-3 space-y-3">
         <div class="flex flex-wrap items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit max-w-full" role="group" aria-label="Tickets by status">
             <template x-for="c in chips" :key="c.key">
                 <button type="button" @click="setStatus(c.key)" :aria-pressed="status === c.key" class="px-3 py-1.5 text-[10.5px] font-medium rounded-xl transition-colors whitespace-nowrap flex items-center gap-1.5" :class="status === c.key ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
@@ -87,7 +87,7 @@
         <div class="xl:col-span-3 scroll-mt-24" x-ref="ticket" :class="sel ? '' : 'hidden xl:block'">
             <x-ui.card x-show="!sel" class="text-sm text-ink-muted flex items-center gap-2"><i data-lucide="message-square-reply" class="w-4 h-4 shrink-0"></i>Choose a ticket to read the conversation and answer it.</x-ui.card>
 
-            <div x-show="sel" x-cloak class="surface-glass rounded-[26px] p-4 sm:p-5 space-y-4">
+            <div x-show="sel" x-cloak class="surface-glass rounded-[14px] p-4 sm:p-5 space-y-4">
                 <button type="button" @click="closeTicket()" class="xl:hidden inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>Back to the tickets</button>
 
                 <div class="flex flex-wrap items-start gap-2">

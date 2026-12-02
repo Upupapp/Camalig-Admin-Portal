@@ -20,7 +20,7 @@ class BannersAndOccasionsUiTest extends TestCase
 
     public function test_the_lists_come_from_the_contract_not_the_views(): void
     {
-        $c = config('pilar_occasions');
+        $c = config('camalig_occasions');
         $this->assertSame(['birthday', 'barangay_fiesta', 'municipal_fiesta', 'national_holiday', 'lgu_event', 'custom'], array_column($c['types'], 'key'));
         $this->assertSame(['window', 'annual', 'birthday'], array_column($c['triggers'], 'key'));
         $this->assertSame(['draft', 'scheduled', 'active', 'paused', 'completed', 'archived'], array_column($c['states'], 'key'));
@@ -28,12 +28,12 @@ class BannersAndOccasionsUiTest extends TestCase
         $this->assertSame(['once', 'daily', 'every_launch'], array_column($c['popup_frequencies'], 'key'));
         $this->assertSame(['seen', 'until_dismissed'], array_column($c['popup_dismissals'], 'key'));
         $this->assertSame(['image/jpeg', 'image/png', 'image/webp'], $c['image']['mime']);
-        $this->assertArrayNotHasKey('greeting_occasions', config('pilar_balita'), 'greetings left Balita');
+        $this->assertArrayNotHasKey('greeting_occasions', config('camalig_balita'), 'greetings left Balita');
 
         $occasions = $this->source('resources/views/admin/communications/occasions.blade.php');
         $banners = $this->source('resources/views/admin/communications/banners.blade.php');
-        $this->assertStringContainsString("x-data=\"adminOccasions(@js(config('pilar_occasions')), @js(config('pilar.barangays')), @js(config('pilar_occasions.image.max_bytes')))\"", $occasions);
-        $this->assertStringContainsString("x-data=\"adminBanners(@js(config('pilar_occasions')), @js(config('pilar.barangays')), @js(config('pilar_occasions.image.max_bytes')))\"", $banners);
+        $this->assertStringContainsString("x-data=\"adminOccasions(@js(config('camalig_occasions')), @js(config('camalig.barangays')), @js(config('camalig_occasions.image.max_bytes')))\"", $occasions);
+        $this->assertStringContainsString("x-data=\"adminBanners(@js(config('camalig_occasions')), @js(config('camalig.barangays')), @js(config('camalig_occasions.image.max_bytes')))\"", $banners);
         foreach (['contract.types', 'contract.triggers', 'contract.audience_sectors', 'contract.popup_frequencies', 'contract.popup_dismissals', 'contract.banner_displays'] as $list) {
             $this->assertStringContainsString('x-for="', $occasions);
             $this->assertStringContainsString($list, $occasions, $list);
@@ -48,7 +48,7 @@ class BannersAndOccasionsUiTest extends TestCase
         $view = $this->source('resources/views/admin/communications/balita.blade.php');
         $js = $this->source('resources/js/scope-admin-records.js');
 
-        $this->assertStringContainsString("x-data=\"adminBalita(@js(config('pilar.barangays')))\"", $view);
+        $this->assertStringContainsString("x-data=\"adminBalita(@js(config('camalig.barangays')))\"", $view);
         // The four counts are the Overview beside the feed (redesign 2026-10-26),
         // each a filter of it.
         foreach (["x-text=\"card('published')\"", "x-text=\"card('pending_review')\"", "x-text=\"card('drafts')\"", "x-text=\"card('scheduled')\""] as $card) {
@@ -123,7 +123,6 @@ class BannersAndOccasionsUiTest extends TestCase
         $this->assertStringContainsString("@include('admin.communications.balita')", $page);
     }
 
-
     /** One picture field for banners and pop-ups, and a lifecycle that never loses a saved picture by accident (2026-10-21). */
     public function test_one_picture_field_keeps_the_saved_picture_safe(): void
     {
@@ -136,8 +135,8 @@ class BannersAndOccasionsUiTest extends TestCase
         // The same component in both editors, for new and saved records.
         $this->assertStringContainsString('<x-balita.image-field model="image" existing="existingImage"', $banners);
         $this->assertStringContainsString('<x-balita.image-field model="image" existing="existingImage"', $occasions);
-        $this->assertSame(['image/jpeg', 'image/png', 'image/webp'], config('pilar_occasions.image.mime'));
-        $this->assertSame(10 * 1024 * 1024, config('pilar_occasions.image.max_bytes'), 'set per deployment; 10 MB by default');
+        $this->assertSame(['image/jpeg', 'image/png', 'image/webp'], config('camalig_occasions.image.mime'));
+        $this->assertSame(10 * 1024 * 1024, config('camalig_occasions.image.max_bytes'), 'set per deployment; 10 MB by default');
         $this->assertStringContainsString('maxBytes: contract.image?.max_bytes || maxBytes,', $js);
         $this->assertStringContainsString('@drop.prevent="drop($event)"', $field);
 
@@ -255,5 +254,4 @@ class BannersAndOccasionsUiTest extends TestCase
         // A saved occasion opens on its review.
         $this->assertStringContainsString('await this.openForm(OCCASION_STEPS.length);', $js);
     }
-
 }

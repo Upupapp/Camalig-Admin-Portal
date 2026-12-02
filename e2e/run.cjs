@@ -15,7 +15,7 @@ const { config, opened, Skip, shot } = require('./lib.cjs');
     const cases = fs.readdirSync(dir).filter((f) => f.endsWith('.cjs')).sort()
         .flatMap((f) => require(path.join(dir, f)));
     const chosen = cases.filter((c) => !filter || `${c.id} ${c.name}`.toLowerCase().includes(filter));
-    console.log(`Pilar end-to-end checks: ${config.site}`);
+    console.log(`Camalig end-to-end checks: ${config.site}`);
     console.log(`${chosen.length} of ${cases.length} checks${config.write ? ', including those that create data' : ''}\n`);
 
     const browser = await chromium.launch({ headless: !config.headed });

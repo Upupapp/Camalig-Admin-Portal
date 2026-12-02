@@ -34,10 +34,10 @@
     // the watermark component below (it needs src/opacity/size/position;
     // this element only reads paperColor/decorative), so the default here
     // has to carry every field either one needs — it reproduces this
-    // element's previous hardcoded white-paper, 5%-Pilar-mark look
+    // element's previous hardcoded white-paper, 5%-Camalig-mark look
     // exactly, so a caller that doesn't pass this (the citizen portal)
     // renders unchanged.
-    'background' => "{ src: '" . asset('images/pilar/pilar-seal.png') . "', opacity: 5, size: 'large', position: 'center', paperColor: '#FFFFFF', decorative: null }",
+    'background' => "{ src: '" . asset('images/camalig/camalig-seal.png') . "', opacity: 5, size: 'large', position: 'center', paperColor: '#FFFFFF', decorative: null }",
 ])
 
 {{-- A4 page proportions (210mm × 297mm) for the on-screen preview, the
@@ -89,23 +89,23 @@
                 <i data-lucide="landmark" class="w-6 h-6"></i>
             </div>
             <img
-                :src="{{ $seal }} ? '{{ rtrim(asset(''), '/') }}/' + {{ $seal }} : '{{ asset('images/pilar/pilar-seal.png') }}'"
-                :data-default-src="{{ $seal }} ? '{{ rtrim(asset(''), '/') }}/' + {{ $seal }} : '{{ asset('images/pilar/pilar-seal.png') }}'"
+                :src="{{ $seal }} ? '{{ rtrim(asset(''), '/') }}/' + {{ $seal }} : '{{ asset('images/camalig/camalig-seal.png') }}'"
+                :data-default-src="{{ $seal }} ? '{{ rtrim(asset(''), '/') }}/' + {{ $seal }} : '{{ asset('images/camalig/camalig-seal.png') }}'"
                 alt="Official Seal"
                 class="header-seal header-seal--left absolute inset-0 w-full h-full rounded-full object-contain bg-white border border-slate-200 p-0.5"
             >
         </div>
         <div class="text-center flex-1 min-w-0">
             <p class="text-[11px] text-slate-500">Republic of the Philippines</p>
-            <p class="text-xs font-semibold text-slate-700">PROVINCE OF SORSOGON</p>
-            <p class="text-xs text-slate-600">Municipality of Pilar</p>
+            <p class="text-xs font-semibold text-slate-700">PROVINCE OF ALBAY</p>
+            <p class="text-xs text-slate-600">Municipality of Camalig</p>
             <p class="text-sm font-bold text-navy-900 uppercase tracking-wide">Barangay <span x-text="{{ $barangay }}"></span></p>
         </div>
         <div class="header-seal-wrap header-seal-wrap--right relative w-16 h-16 shrink-0">
             <div class="absolute inset-0 rounded-full bg-slate-50 border-2 border-gold-400 flex items-center justify-center text-slate-300">
                 <i data-lucide="shield" class="w-6 h-6"></i>
             </div>
-            <img src="{{ asset('images/pilar/pilar-seal.png') }}" data-default-src="{{ asset('images/pilar/pilar-seal.png') }}" alt="Municipality of Pilar Seal" x-on:error="$el.style.display='none'" class="header-seal header-seal--right absolute inset-0 w-full h-full rounded-full object-contain bg-white border border-slate-200 p-0.5">
+            <img src="{{ asset('images/camalig/camalig-seal.png') }}" data-default-src="{{ asset('images/camalig/camalig-seal.png') }}" alt="Municipality of Camalig Seal" x-on:error="$el.style.display='none'" class="header-seal header-seal--right absolute inset-0 w-full h-full rounded-full object-contain bg-white border border-slate-200 p-0.5">
         </div>
     </div>
 
@@ -114,8 +114,8 @@
         <p class="text-xs font-medium text-slate-500 mt-1" x-show="$store.docTemplates.subtitle({{ $docKey }}, {{ $subtitle }})" x-text="$store.docTemplates.subtitle({{ $docKey }}, {{ $subtitle }})"></p>
     </div>
 
-    {{-- The paper's ways (Barangay Calongay's seven templates, CALONGAY
-         BRGY TEMPLATES, 2026-11-03): the date it was issued (the issued copy's
+    {{-- The paper's ways (Barangay Ilawod's seven templates,
+         2026-11-03): the date it was issued (the issued copy's
          own date, else today) written "3rd day of November, 2026"; the
          residency and purposes printed as the paper's tick list, "( / )" on
          the resident's choices; and each document's own signature block. --}}
@@ -188,7 +188,7 @@
                     <p class="flex items-baseline gap-1.5"><span class="text-slate-500 shrink-0">Occupation:</span><x-citizen.doc-field :bind="$bind" field="occupation" fallback=" " class="flex-1 font-medium border-b border-dotted border-slate-400" :editing="$editing" /></p>
                     <p class="@md:col-span-2 flex items-baseline gap-1.5"><span class="text-slate-500 shrink-0">Name of Husband/Wife (if married):</span><x-citizen.doc-field :bind="$bind" field="spouse_name" fallback=" " class="flex-1 font-medium border-b border-dotted border-slate-400" :editing="$editing" /></p>
                 </div>
-                <p>Issued this <span x-text="issuanceDate"></span> upon request of the herein interested party for the <span class="font-semibold">LATE REGISTRATION of his/her birth</span> at the Municipal Registry Office of Pilar, Sorsogon.</p>
+                <p>Issued this <span x-text="issuanceDate"></span> upon request of the herein interested party for the <span class="font-semibold">LATE REGISTRATION of his/her birth</span> at the Municipal Registry Office of Camalig, Albay.</p>
             </div>
         </template>
 
@@ -200,7 +200,7 @@
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age, having engaged in a business of
                     <x-citizen.doc-field :bind="$bind" field="business_type" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, for almost
                     <x-citizen.doc-field :bind="$bind" field="years_operating" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years located at Purok
-                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon
+                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay
                     with the capital of ( <x-citizen.doc-field :bind="$bind" field="capital_figures" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> )
                     ( <x-citizen.doc-field :bind="$bind" field="capital_words" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> ).
                 </p>
@@ -217,7 +217,7 @@
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age, is a
                     <template x-if="!{{ $editing }}"><span><template x-for="t in residencyTypes" :key="t"><span><span x-text="tick('residency_type', t)"></span> <span x-text="t"></span><span x-text="t === residencyTypes.at(-1) ? '' : ', '"></span></span></template></span></template>
                     <template x-if="{{ $editing }}"><x-citizen.doc-field :bind="$bind" field="residency_type" fallback="permanent" transform="lowercase" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /></template> a bonafide resident of Purok
-                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon.
+                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay.
                 </p>
                 <p>He/She has no pending case/complaint against him/her as per record of this office. He/She has no derogatory record on file in this office.</p>
                 <p>This certification is being issued by this office upon the request of the aforementioned name for:</p>
@@ -236,12 +236,12 @@
             <div class="space-y-2.5">
                 <p>
                     This is to certify that <x-citizen.doc-field :bind="$bind" field="requester_name" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
-                    a bonafide resident of Purok <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon,
+                    a bonafide resident of Purok <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay,
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age, is a qualified availee of
                     <span class="font-semibold">RA 11261</span> or the First Time Jobseekers Assistance Act of 2019.
                 </p>
                 <p>I further certify that the holder/bearer was informed of his/her rights, including the duties and responsibilities accorded by RA 11261, through the Oath of Undertaking he/she has signed and executed in the presence of Barangay Officials.</p>
-                <p>Signed this <span x-text="issuanceDate"></span> at Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon, Philippines.</p>
+                <p>Signed this <span x-text="issuanceDate"></span> at Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay, Philippines.</p>
                 <p>This certification is valid for one (1) year from the date of issuance.</p>
             </div>
         </template>
@@ -254,7 +254,7 @@
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age, is a
                     <template x-if="!{{ $editing }}"><span><template x-for="t in residencyTypes" :key="t"><span><span x-text="tick('residency_type', t)"></span> <span x-text="t"></span><span x-text="t === residencyTypes.at(-1) ? '' : ', '"></span></span></template></span></template>
                     <template x-if="{{ $editing }}"><x-citizen.doc-field :bind="$bind" field="residency_type" fallback="permanent" transform="lowercase" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /></template> a resident of Purok
-                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon, for:
+                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay, for:
                 </p>
                 <template x-if="!{{ $editing }}">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-0.5 pl-2 text-xs">
@@ -267,9 +267,9 @@
             </div>
         </template>
 
-        <!-- Barangay Clearance — wording matches Reference_forms/Pilar File/
+        <!-- Barangay Clearance — wording matches Reference_forms/Camalig File/
              BRGY.CLEARANCE NEW .docx verbatim (the current form; an older
-             Barangay Mercedes sample in the same reference set uses different
+             Barangay Pariaan sample in the same reference set uses different
              "good moral character / moral turpitude" legacy phrasing that
              does not appear in the current form and was previously used
              here in error). -->
@@ -281,7 +281,7 @@
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age, is a
                     <template x-if="!{{ $editing }}"><span><template x-for="t in residencyTypes" :key="t"><span><span x-text="tick('residency_type', t)"></span> <span x-text="t"></span><span x-text="t === residencyTypes.at(-1) ? '' : ', '"></span></span></template></span></template>
                     <template x-if="{{ $editing }}"><x-citizen.doc-field :bind="$bind" field="residency_type" fallback="permanent" transform="lowercase" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /></template> resident of Purok
-                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon.
+                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay.
                 </p>
                 <p>He/She has no pending case/complaint against him/her as per record of this office. He/She has no derogatory record on file in this office.</p>
                 <p>This certification is being issued by this office upon the request of the aforementioned name for:</p>
@@ -322,7 +322,7 @@
                     This is to certify that <x-citizen.doc-field :bind="$bind" field="owner_name" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> is the owner of a lot with
                     <x-citizen.doc-field :bind="$bind" field="lot_area" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> square meters located at
                     <x-citizen.doc-field :bind="$bind" field="lot_location" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Purok
-                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon.
+                    <x-citizen.doc-field :bind="$bind" field="purok" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay.
                 </p>
                 <p x-show="{{ $bind }}.no_conflict_owner || {{ $editing }}">This certifies further that this lot has no conflict of ownership with <x-citizen.doc-field :bind="$bind" field="no_conflict_owner" fallback="(name)" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />.</p>
                 <p>This certification is issued for whatever legal purpose it may serve.</p>
@@ -336,7 +336,7 @@
                     This is to certify that <x-citizen.doc-field :bind="$bind" field="subject_name" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age,
                     <x-citizen.doc-field :bind="$bind" field="civil_status" fallback="___" transform="lowercase" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
-                    is a bonafide resident of Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon.
+                    is a bonafide resident of Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay.
                 </p>
                 <p>This certification is issued upon request of the herein interested party for <x-citizen.doc-field :bind="$bind" field="purpose" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> purposes.</p>
                 <p x-show="{{ $bind }}.details || {{ $editing }}"><x-citizen.doc-field :bind="$bind" field="details" fallback="Additional details" :editing="$editing" /></p>
@@ -353,7 +353,7 @@
                     <p class="flex items-baseline gap-1.5"><span class="text-slate-500 shrink-0">Business Location:</span><x-citizen.doc-field :bind="$bind" field="business_location" fallback=" " class="flex-1 font-medium border-b border-dotted border-slate-400" :editing="$editing" /></p>
                     <p class="flex items-baseline gap-1.5"><span class="text-slate-500 shrink-0">Amount Paid:</span><x-citizen.doc-field :bind="$bind" field="amount_paid" fallback=" " class="flex-1 font-medium border-b border-dotted border-slate-400" :editing="$editing" /></p>
                 </div>
-                <p>This Permit is being issued subject to existing rules and regulations, provided however, that the necessary fees are paid to the Treasurer of the Barangay as assessed. This is non-transferable and shall be deemed null and void upon failure by the owner to follow the said rules and regulations set forth by the Local Government Unit of Pilar, Sorsogon.</p>
+                <p>This Permit is being issued subject to existing rules and regulations, provided however, that the necessary fees are paid to the Treasurer of the Barangay as assessed. This is non-transferable and shall be deemed null and void upon failure by the owner to follow the said rules and regulations set forth by the Local Government Unit of Camalig, Albay.</p>
                 <p class="text-[10px] text-slate-500 italic">This License, while in force, shall be posted in a conspicuous place in the business premises.</p>
             </div>
         </template>
@@ -362,7 +362,7 @@
         <template x-if="{{ $docKey }} === 'brgy_event_permit'">
             <div class="space-y-2.5">
                 <p>
-                    The <x-citizen.doc-field :bind="$bind" field="organizer_name" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, of Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon is requesting permission to hold a
+                    The <x-citizen.doc-field :bind="$bind" field="organizer_name" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, of Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay is requesting permission to hold a
                     <x-citizen.doc-field :bind="$bind" field="event_type" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> on
                     <x-citizen.doc-field :bind="$bind" field="event_date" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, from
                     <x-citizen.doc-field :bind="$bind" field="event_time_from" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> to
@@ -379,15 +379,15 @@
              carry theirs in the body above). The date is the issued copy's own,
              so a copy reopened later keeps it; before issue, today. --}}
         <p class="pt-1" x-show="['brgy_clearance', 'brgy_residency'].includes({{ $docKey }})">
-            Given today <span x-text="issuanceDate"></span> at Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon, Philippines.
+            Given today <span x-text="issuanceDate"></span> at Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay, Philippines.
         </p>
         <p class="pt-1" x-show="['brgy_business_clearance', 'brgy_indigency'].includes({{ $docKey }})">
-            Issued this <span x-text="issuanceDate"></span> at Barangay <span x-text="{{ $barangay }}"></span>, Pilar, Sorsogon, Philippines.
+            Issued this <span x-text="issuanceDate"></span> at Barangay <span x-text="{{ $barangay }}"></span>, Camalig, Albay, Philippines.
         </p>
 
     <!-- Signatures — mt-auto pushes this block, and the "Not Valid without
          Barangay Seal" footer below it, down to the bottom of the A4 page
-         however short the text above is. Each of Calongay's papers signs
+         however short the text above is. Each of Ilawod's papers signs
          its own way (2026-11-03): who signs, the resident's line and boxes,
          "Certified by:", "Released by" and the validity line. -->
     <div class="relative mt-auto pt-6 text-[12px] text-slate-800">

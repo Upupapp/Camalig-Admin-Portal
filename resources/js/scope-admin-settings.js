@@ -48,7 +48,7 @@ function toDate(value) {
     return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** "Oct 15, 2026, 9:30 AM", in Pilar's time. */
+/** "Oct 15, 2026, 9:30 AM", in Camalig's time. */
 function fmtWhen(value) {
     const d = toDate(value);
     return d ? d.toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
@@ -73,7 +73,7 @@ function fmtAgo(value) {
     return n + ' ' + unit + (n === 1 ? '' : 's') + ' ago';
 }
 
-/** Today in Pilar, Y-m-d. */
+/** Today in Camalig, Y-m-d. */
 function today() {
     return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
@@ -543,7 +543,7 @@ function integrationCards(data) {
         },
         {
             // No SMS gateway exists: the server says sends=false and explains in
-            // its note, also when PILAR_SMS_DRIVER is set (then a warning).
+            // its note, also when CAMALIG_SMS_DRIVER is set (then a warning).
             key: 'sms', name: 'SMS', ok: !!sms.sends, tone: sms.sends ? 'emerald' : (sms.driver ? 'amber' : 'slate'),
             state: sms.sends ? 'Connected' : 'Not connected',
             lines: [sms.note || (sms.sends && sms.driver ? 'Gateway: ' + sms.driver : '')],
@@ -1358,13 +1358,13 @@ function directoryTab() {
 
 // The scheduler's jobs in plain words (routes/console.php in the backend).
 const SCHEDULE_TASKS = {
-    'pilar:notifications deliver': 'Sends waiting email and SMS notifications',
+    'camalig:notifications deliver': 'Sends waiting email and SMS notifications',
     'scheduler-heartbeat': 'Writes the heartbeat above',
-    'pilar:identity-checks': 'Retries identity checks Didit could not run',
-    'pilar:notifications overdue': 'The overdue-requests digest',
-    'pilar:appointment-reminders': "Tomorrow's appointment reminders",
-    'pilar:notifications weekly': 'The weekly summary',
-    'pilar:event-reminders': 'Reminds residents of the events they asked about, the day before',
+    'camalig:identity-checks': 'Retries identity checks Didit could not run',
+    'camalig:notifications overdue': 'The overdue-requests digest',
+    'camalig:appointment-reminders': "Tomorrow's appointment reminders",
+    'camalig:notifications weekly': 'The weekly summary',
+    'camalig:event-reminders': 'Reminds residents of the events they asked about, the day before',
 };
 const SCHEDULE_WHEN = {
     '* * * * *': 'Every minute',

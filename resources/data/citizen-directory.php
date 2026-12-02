@@ -12,7 +12,7 @@
  * the pattern the other 29 views follow: a config file cannot safely call
  * config() on another config file from its own top level, because Laravel loads
  * them in filename order during bootstrap (see the header of
- * config/pilar_citizen_avatars.php). This file is required at RENDER time,
+ * config/camalig_citizen_avatars.php). This file is required at RENDER time,
  * when the whole config tree and asset() are both available, so it has neither
  * problem. That constraint is the reason the original code lived in the views.
  *
@@ -31,7 +31,7 @@
  *
  * @return array{avatars: array<string, string>, bio: array<string, array<string, mixed>>}
  */
-$citizenAvatarData = config('pilar_citizen_avatars');
+$citizenAvatarData = config('camalig_citizen_avatars');
 
 $generatedAvatarFor = function ($acctId) use ($citizenAvatarData) {
     $bg = $citizenAvatarData['backgrounds'][crc32($acctId) % count($citizenAvatarData['backgrounds'])];
@@ -42,7 +42,7 @@ $generatedAvatarFor = function ($acctId) use ($citizenAvatarData) {
 $avatars = [];
 $bio = [];
 
-foreach (config('pilar_constituents')['individuals'] as $ind) {
+foreach (config('camalig_constituents')['individuals'] as $ind) {
     if (empty($ind['citizen_account_id'])) {
         continue;
     }

@@ -25,8 +25,11 @@ class StaffTopBarDashboardUiTest extends TestCase
         $bar = $this->source('resources/views/components/admin/topbar.blade.php');
         $this->assertSame(1, preg_match('/<x-ui\.global-search :config="\$searchConfig" placeholder-en="([^"]+)"/', $bar, $m));
         $this->assertStringNotContainsString('barangays...', $m[1]);
-        $this->assertLessThanOrEqual(20, mb_strlen($m[1]), 'about 22 characters fill the box at 14px: "'.$m[1].'"');
-        $this->assertStringNotContainsString('width=', substr($bar, strpos($bar, '<x-ui.global-search'), 160), 'a wider box takes the subtitle\'s room');
+        // Camalig design (Dec 2026): no subtitle under the title, so the box
+        // grows with the screen (300px at xl, 340px at 2xl) and the design's
+        // "Search residents, requests, etc." fits; below xl it may cut.
+        $this->assertLessThanOrEqual(32, mb_strlen($m[1]), 'about 34 characters fill the 300px box at 14px: "'.$m[1].'"');
+        $this->assertStringContainsString('width="w-56 lg:w-60 xl:w-[300px] 2xl:w-[340px]"', substr($bar, strpos($bar, '<x-ui.global-search'), 200));
     }
 
     /** #17, #23, #26: Recent activity named the module by its raw audit key, "user_management · IO-901". */
@@ -36,7 +39,8 @@ class StaffTopBarDashboardUiTest extends TestCase
         // The card is one component for every view (18 Nov); the names stay on the page's x-data.
         $card = $this->source('resources/views/components/admin/dashboards/activity.blade.php');
         $this->assertStringNotContainsString("(activity.module || '')", $view.$card);
-        $this->assertStringContainsString("x-text=\"[moduleLabel(activity.module), activity.target].filter(Boolean).join(' · ')\"", $card);
+        // Camalig design (Dec 2026): the module in its own column, in words.
+        $this->assertStringContainsString('x-text="moduleLabel(activity.module)"', $card);
         foreach (["user_management: 'User Management'", "communications: 'Balita'", "constituents: 'Constituents'", "dokyu: 'Dokyu'"] as $name) {
             $this->assertStringContainsString($name, $view);
         }
@@ -47,12 +51,14 @@ class StaffTopBarDashboardUiTest extends TestCase
     public function test_the_office_picker_stays_inside_the_card_on_a_phone(): void
     {
         $view = $this->source('resources/views/components/admin/dashboards/department.blade.php');
+        // Camalig design (Dec 2026): the picker fills its toolbar column
+        // (.dash-dd: width 100%, min-width 0, an ellipsis), and the columns
+        // stack below 640px.
         $this->assertSame(1, preg_match('/<select id="dept-office"[^>]*class="([^"]+)"/', $view, $m));
-        $classes = explode(' ', $m[1]);
-        foreach (['max-w-full', 'sm:max-w-[380px]', 'text-ellipsis'] as $class) {
-            $this->assertContains($class, $classes, $class);
-        }
-        $this->assertNotContains('max-w-[380px]', $classes, 'a fixed 380px cap is wider than a phone card');
-        $this->assertStringContainsString('<div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">', $view);
+        $this->assertSame('dash-dd', $m[1]);
+        $css = $this->source('resources/css/app.css');
+        $this->assertStringContainsString('appearance: none; -webkit-appearance: none; width: 100%; min-width: 0;', $css);
+        $this->assertStringContainsString('text-overflow: ellipsis; white-space: nowrap; overflow: hidden;', $css);
+        $this->assertStringContainsString("@media (max-width: 640px) {\n    .dash-tb { grid-template-columns: 1fr; }", $css);
     }
 }

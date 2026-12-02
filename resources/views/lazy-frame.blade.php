@@ -7,12 +7,12 @@
 --}}
 @php
     $lazyFrameAttrs = request()->attributes;
-    $lazyFrameSaved = [$lazyFrameAttrs->get('pilar_modal_seq'), $lazyFrameAttrs->get('pilar_modal_id_prefix')];
-    $lazyFrameAttrs->set('pilar_modal_seq', 0);
-    $lazyFrameAttrs->set('pilar_modal_id_prefix', 'lp-'.$lazyPartialName.'-title-');
+    $lazyFrameSaved = [$lazyFrameAttrs->get('camalig_modal_seq'), $lazyFrameAttrs->get('camalig_modal_id_prefix')];
+    $lazyFrameAttrs->set('camalig_modal_seq', 0);
+    $lazyFrameAttrs->set('camalig_modal_id_prefix', 'lp-'.$lazyPartialName.'-title-');
 @endphp
 @include('lazy.'.$lazyPartialName)
 @php
-    $lazyFrameAttrs->set('pilar_modal_seq', $lazyFrameSaved[0]);
-    $lazyFrameAttrs->set('pilar_modal_id_prefix', $lazyFrameSaved[1]);
+    $lazyFrameAttrs->set('camalig_modal_seq', $lazyFrameSaved[0]);
+    $lazyFrameAttrs->set('camalig_modal_id_prefix', $lazyFrameSaved[1]);
 @endphp

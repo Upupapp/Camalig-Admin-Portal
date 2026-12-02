@@ -38,7 +38,7 @@ class CitizenAppParityTest extends TestCase
     {
         // They showed "Online preview isn't available" while the app drew them
         // (parity check, 2026-10-23).
-        $keys = array_column(config('pilar_document_type_lookup'), 'docKey');
+        $keys = array_column(config('camalig_document_type_lookup'), 'docKey');
         foreach (['brgy_cert_national_id', 'brgy_cert_land_property', 'brgy_business_permit', 'brgy_event_permit', 'mcro_death', 'msw_pwd_id'] as $key) {
             $this->assertContains($key, $keys, $key);
         }

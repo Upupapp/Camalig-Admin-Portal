@@ -110,7 +110,7 @@
                                      editable text, and vice versa. --}}
                                 <template x-if="selected.customDocumentHtml">
                                     <div class="doc-paper border border-slate-200 shadow-sm relative overflow-hidden mx-auto flex flex-col p-6 sm:p-10" :style="paperStyle()" :class="documentBackground.decorative ? 'doc-paper--tpl-' + documentBackground.decorative : ''">
-                                        <img class="doc-template-artwork" alt="" aria-hidden="true" x-show="documentBackground.decorative === 'calongay'" x-cloak src="{{ asset('images/pilar/templates/barangay-calongay-artwork.svg') }}">
+                                        <img class="doc-template-artwork" alt="" aria-hidden="true" x-show="documentBackground.decorative === 'ilawod'" x-cloak src="{{ asset('images/camalig/templates/barangay-ilawod-artwork.svg') }}">
                                         <img class="doc-watermark" alt="" aria-hidden="true" x-show="documentBackground.src" x-cloak :src="documentBackground.src" :style="watermarkStyle()">
                                         <div
                                             class="doc-content relative flex flex-col flex-1"

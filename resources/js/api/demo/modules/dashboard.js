@@ -12,7 +12,7 @@
 //   POST /admin/reports/{key}/print|export     recorded as a run
 //   GET  /admin/notifications                  the bell and the Notifications page
 //   POST /admin/notifications/{id}/read, /admin/notifications/read-all
-//   GET  /admin/internal-forms                 the forms (config/pilar_internal_forms.php)
+//   GET  /admin/internal-forms                 the forms (config/camalig_internal_forms.php)
 //   GET  /admin/internal-forms/submissions(/{ref}), POST .../{ref}/decide, POST /admin/internal-forms/{key}/submit
 //
 // Every figure is computed from the records the other pages list: the Dokyu
@@ -146,7 +146,7 @@ function fullName(r, sex = r() < 0.55 ? 'female' : 'male') {
 
 /* ============================================================ accounts */
 
-const ACCOUNTS = fixtures.pilar_rbac?.accounts || [];
+const ACCOUNTS = fixtures.camalig_rbac?.accounts || [];
 const ADMIN = new Set(['super_admin', 'municipal_admin']);
 const DEPT_ROLES = new Set(['department_head', 'department_staff']);
 
@@ -154,7 +154,7 @@ const DEPT_ROLES = new Set(['department_head', 'department_staff']);
 function me() {
     let id = null;
     try {
-        id = localStorage.getItem('pilar_demo_v1:signed_in') || sessionStorage.getItem('pilar_demo_v1:signed_in');
+        id = localStorage.getItem('camalig_demo_v1:signed_in') || sessionStorage.getItem('camalig_demo_v1:signed_in');
     } catch {
         id = null;
     }
@@ -163,25 +163,25 @@ function me() {
 
 const brgyOf = (a) => (a.scope && a.scope !== 'Municipal' ? a.scope : null);
 const canModule = (a, m) => ADMIN.has(a.roleKey) || !(a.moduleKeys && a.moduleKeys.length) || a.moduleKeys.includes(m);
-const MAYOR = fixtures.pilar?.officials?.mayor || 'Hon. Dennis A. Sy-Reyes';
-const VICE_MAYOR = fixtures.pilar?.officials?.vice_mayor || 'Hon. Celso Y. Lao Jr.';
+const MAYOR = fixtures.camalig?.officials?.mayor || 'Hon. Carlos Irwin G. Baldo, Jr.';
+const VICE_MAYOR = fixtures.camalig?.officials?.vice_mayor || 'Hon. Maria Ahrdail G. Baldo';
 
 /* ============================================================= offices */
 
-const TULONG_TYPES = fixtures.pilar_tulong_types?.types || [];
-const MUNI_DOCS = fixtures.pilar_municipal_documents?.documents || [];
-const BRGY_DOC_BOOK = fixtures.pilar_barangay_documents || {};
+const TULONG_TYPES = fixtures.camalig_tulong_types?.types || [];
+const MUNI_DOCS = fixtures.camalig_municipal_documents?.documents || [];
+const BRGY_DOC_BOOK = fixtures.camalig_barangay_documents || {};
 const BRGY_DOC_LIST = Object.values(BRGY_DOC_BOOK)[0]?.documents || [];
 
 const OFFICE_DEFS = [
-    { name: 'Municipal Social Welfare & Development Office', short: 'MSWDO', head: 'Corazon Villareal', head_position: 'Municipal Social Welfare and Development Officer', staff: 'Social Welfare Officer I' },
-    { name: 'Office of Senior Citizens Affairs', short: 'OSCA', head_position: 'OSCA Head', staff: 'Administrative Aide III' },
-    { name: 'Public Employment Service Office', short: 'PESO', head: 'Aileen R. Labalan', head_position: 'PESO Manager', staff: 'Labor and Employment Assistant' },
-    { name: 'Office of the Municipal Civil Registrar', short: 'MCRO', head: 'Marivic Ong', head_position: 'Municipal Civil Registrar', staff: 'Registration Officer I' },
-    { name: "Municipal Treasurer's Office", short: 'MTO', head: 'Rogelio M. Gamba', head_position: 'Municipal Treasurer', staff: 'Revenue Collection Clerk II' },
+    { name: 'Municipal Social Welfare & Development Office', short: 'MSWDO', head: 'Lourdes L. Llana', head_position: 'Municipal Social Welfare and Development Officer', staff: 'Social Welfare Officer I' },
+    { name: 'Office of Senior Citizens Affairs', short: 'OSCA', head: 'Narcisa Castaños', head_position: 'OSCA Head', staff: 'Administrative Aide III' },
+    { name: 'Public Employment Service Office', short: 'PESO', head: 'Meriam V. Nocillado', head_position: 'PESO Manager', staff: 'Labor and Employment Assistant' },
+    { name: 'Office of the Municipal Civil Registrar', short: 'MCRO', head: 'Ernesto A. Espinas', head_position: 'Municipal Civil Registrar', staff: 'Registration Officer I' },
+    { name: "Municipal Treasurer's Office", short: 'MTO', head: 'Corazon L. Marilla', head_position: 'Municipal Treasurer', staff: 'Revenue Collection Clerk II' },
     { name: 'Business Permits & Licensing Office', short: 'BPLO', head: 'Kristine A. Lanuza', head_position: 'BPLO Head', staff: 'Licensing Officer I' },
-    { name: 'Municipal Planning & Development Office', short: 'MPDO', head: 'Engr. Noel B. Lomibao', head_position: 'Municipal Planning and Development Coordinator', staff: 'Project Development Officer I' },
-    { name: 'Municipal Agriculture Office', short: 'MAO', head: 'Rodel F. Gerona', head_position: 'Municipal Agriculturist', staff: 'Agricultural Technologist' },
+    { name: 'Municipal Planning & Development Office', short: 'MPDO', head: 'Josephine G. Abansi', head_position: 'Municipal Planning and Development Coordinator', staff: 'Project Development Officer I' },
+    { name: 'Municipal Agriculture Office', short: 'MAO', head: 'Dante A. Alejandro', head_position: 'Municipal Agriculturist', staff: 'Agricultural Technologist' },
 ];
 
 // How often each is asked for, against the others of its kind.
@@ -239,8 +239,8 @@ const officeEntry = (o) => ({ name: o.name, short: o.short, types: o.types, serv
 /* ========================================================== barangays */
 
 // Each barangay's share of the requests over time follows its PSA 2020
-// census population (config/pilar.php barangay_profiles), 1 = the average.
-const POP_2020 = BARANGAYS.map((b) => Number(fixtures.pilar?.barangay_profiles?.[b]?.population_2020) || 0);
+// census population (config/camalig.php barangay_profiles), 1 = the average.
+const POP_2020 = BARANGAYS.map((b) => Number(fixtures.camalig?.barangay_profiles?.[b]?.population_2020) || 0);
 const POP_AVG = (POP_2020.reduce((s, n) => s + n, 0) / Math.max(1, POP_2020.filter(Boolean).length)) || 1;
 const BRGY_W = BARANGAYS.map((b, i) => (POP_2020[i] ? POP_2020[i] / POP_AVG : 0.45 + rng(7100 + i * 13)() * 1.6));
 const BRGY_TOTAL_W = BRGY_W.reduce((s, w) => s + w, 0);
@@ -254,11 +254,14 @@ function pickBrgy(r) {
 }
 
 /** PSA census population of a barangay (2020), or of the municipality (2024 if published). */
-const PROFILES = fixtures.pilar?.barangay_profiles || {};
-const CENSUS = fixtures.pilar?.population || {};
+const PROFILES = fixtures.camalig?.barangay_profiles || {};
+const CENSUS = fixtures.camalig?.population || {};
 const censusOf = (b) => (b ? PROFILES[b]?.population_2020 ?? null : CENSUS['2024'] ?? CENSUS['2020'] ?? null);
 const censusYear = (b) => (b ? '2020' : CENSUS['2024'] ? '2024' : '2020');
-const censusLabel = (b) => `PSA ${censusYear(b)} census`;
+// Only some barangay figures are published PSA counts (config/camalig.php
+// barangay_profiles population_source); the rest are placeholders until the
+// census table is added, and say so.
+const censusLabel = (b) => (b && PROFILES[b]?.population_source && !/PSA/.test(PROFILES[b].population_source) ? 'placeholder estimate, not a census figure' : `PSA ${censusYear(b)} census`);
 
 /* The registry as the Constituents pages list it: residents, households,
    families, citizen accounts and open data issues, read through the same
@@ -409,7 +412,7 @@ const ageGroup = (age) => (age < 18 ? 'child' : age < 60 ? 'adult' : 'senior');
 const AGE_LABELS = { child: 'Children (0-17)', adult: 'Adults (18-59)', senior: 'Seniors (60+)' };
 const SECTOR_LABELS = { senior: 'Senior citizens (60+)', pwd: 'Persons with disability', solo_parent: 'Solo parents', '4ps': '4Ps beneficiaries', ip: 'Indigenous peoples' };
 const SEX_LABELS = { female: 'Female', male: 'Male' };
-const SOURCE_LABELS = { filed: 'Filed in Pilar', imported: 'Imported past records' };
+const SOURCE_LABELS = { filed: 'Filed in Camalig', imported: 'Imported past records' };
 const CHANNEL_LABELS = { online: 'Online', walk_in: 'Walk-in', referral: 'Referral', record: 'Recorded after the fact', import: 'Imported past records' };
 
 function hasSector(c, sector) {
@@ -1440,7 +1443,7 @@ function printableCatalog(a) {
 
 function seedRuns() {
     const r = rng(8080);
-    const who = ['Ricardo Villanueva', 'Corazon Villareal', 'Juan Dela Cruz', 'Marivic Ong', 'Bienvenido Salazar'];
+    const who = ['Ricardo Villanueva', 'Lourdes L. Llana', 'Juan Dela Cruz', 'Ernesto A. Espinas', 'Bienvenido Salazar'];
     const picks = [['document_requests_summary', 'CSV', 'Document Requests Summary'], ['dept_summary', 'PDF', 'Summary Report'], ['assistance_programs', 'CSV', 'Assistance Programs Report'], ['barangay_activity', 'PDF', 'Barangay Activity Report'], ['dept_masterlist', 'XLSX', 'Masterlist of Clients Served'], ['revenue_and_fees', 'CSV', 'Revenue & Fees Collected'], ['brgy_monthly', 'Print', 'Barangay Report'], ['sakuna_incident_reports', 'PDF', 'Sakuna Incident Reports']];
     let ago = 0;
     return picks.map(([key, format, title], i) => {
@@ -1578,7 +1581,7 @@ function exportSummary(key, title, result) {
     if (key === 'document_requests_summary' || key === 'assistance_programs') {
         return [
             `${title}: ${num(t.requests)} requests on file, ${num(t.released)} ${key === 'assistance_programs' ? 'completed' : 'released'}, ${num(t.in_progress)} still in progress.`,
-            `On average a request took ${t.avg_days_to_release ?? '—'} working days from filing to release, over ${num(t.avg_days_count)} requests filed in Pilar; imported past records are left out of the average.`,
+            `On average a request took ${t.avg_days_to_release ?? '—'} working days from filing to release, over ${num(t.avg_days_count)} requests filed in Camalig; imported past records are left out of the average.`,
         ];
     }
     if (key === 'revenue_and_fees') return [`${peso(t.collected)} collected of ${peso(t.assessed)} assessed; ${peso(t.outstanding)} is still to be paid on requests in progress.`];
@@ -1652,7 +1655,7 @@ function deptSheet(key, a, query) {
             ...base,
             summary: [
                 `The ${o.name} received ${num(rec.length)} ${tulong ? 'requests for assistance and documents' : 'document requests'} and recorded ${num(served.length)} ${servedWord} in ${p.label}${tulong && amount ? `, releasing ${peso(amount)} in assistance` : ''}.`,
-                top ? `The most availed ${tulong ? 'program' : 'document'} was ${top.service} with ${num(top.served)} served. ${brgyRows[0] ? `Barangay ${brgyRows[0].barangay} had the most persons served (${num(brgyRows[0].served)}), and ${num(brgyRows.length)} of the 49 barangays were reached.` : ''}` : 'Nothing was served in the period.',
+                top ? `The most availed ${tulong ? 'program' : 'document'} was ${top.service} with ${num(top.served)} served. ${brgyRows[0] ? `Barangay ${brgyRows[0].barangay} had the most persons served (${num(brgyRows[0].served)}), and ${num(brgyRows.length)} of the 50 barangays were reached.` : ''}` : 'Nothing was served in the period.',
                 `Of the persons served, ${pct(demo.female, demo.people)}% were women; ${num(demo.sectors.senior)} were senior citizens and ${num(demo.sectors.pwd)} persons with disability. As of today ${num(open.length)} cases remain open, ${num(overdue.length)} of them past the processing days allowed.`,
             ],
             sections: [
@@ -1716,7 +1719,7 @@ function deptSheet(key, a, query) {
         const cols = [C('barangay', 'Barangay'), C('cases', 'Cases Served', 'int'), C('persons', 'Persons', 'int'), ...(tulong ? [C('amount', 'Amount Released', 'money')] : []), C('pending', 'Still Pending', 'int')];
         return {
             ...base,
-            summary: [`All 49 barangays of Pilar: ${num(sumBy(rows, 'cases'))} cases served in ${p.label}, ${num(rows.filter((r) => r.cases > 0).length)} barangays reached, ${num(sumBy(rows, 'pending'))} cases still pending.`],
+            summary: [`All 50 barangays of Camalig: ${num(sumBy(rows, 'cases'))} cases served in ${p.label}, ${num(rows.filter((r) => r.cases > 0).length)} barangays reached, ${num(sumBy(rows, 'pending'))} cases still pending.`],
             sections: [{ title: 'Cases Served by Barangay', columns: cols, rows, totals: { barangay: 'Total', cases: sumBy(rows, 'cases'), persons: sumBy(rows, 'persons'), amount: sumBy(rows, 'amount'), pending: sumBy(rows, 'pending') } }],
         };
     }
@@ -2075,9 +2078,9 @@ on('post', '/admin/notifications/:id/read', ({ params }) => {
 
 /* ======================================================= internal forms */
 
-const IF_OFFICES = fixtures.pilar_internal_forms?.offices || {};
-// The offices' names as the LGU writes them (config/pilar.php offices).
-const LGU_OFFICES = fixtures.pilar?.offices || [];
+const IF_OFFICES = fixtures.camalig_internal_forms?.offices || {};
+// The offices' names as the LGU writes them (config/camalig.php offices).
+const LGU_OFFICES = fixtures.camalig?.offices || [];
 const IF_SHORT = { hr: 'HRMO', gso: 'GSO', mswd: 'MSWDO', agriculture: 'MAO' };
 const IF_MATCH = { hr: /Human Resource/, gso: /General Services/, mswd: /Social Welfare/, agriculture: /Agricultur/ };
 const ifShort = (key, off) => IF_SHORT[key] || off.shortLabel || off.label;
@@ -2108,7 +2111,7 @@ const FORM_DEFS = Object.entries(IF_OFFICES).flatMap(([officeKey, off]) => (off.
 })));
 const FORM_BY_KEY = Object.fromEntries(FORM_DEFS.map((f) => [f.key, f]));
 
-const PURPOSES = ['Attend the provincial coordination meeting at the Sorsogon Provincial Capitol', 'Deliver relief goods to the coastal barangays', 'Field validation of assistance applicants', 'Submit reports to the DSWD field office', 'Inspection of the municipal water system', 'Barangay visit for the livestock census'];
+const PURPOSES = ['Attend the provincial coordination meeting at the Albay Provincial Capitol', 'Deliver relief goods to the evacuation centers', 'Field validation of assistance applicants', 'Submit reports to the DSWD field office', 'Inspection of the municipal water system', 'Barangay visit for the livestock census'];
 const ITEMS = ['Laptop computer', 'LCD projector', 'Monoblock chairs (20 pcs.)', 'Sound system with two speakers', 'Tent, 10 x 10 ft', 'Portable generator set'];
 
 /** A plausible answer to one field of a form. */
@@ -2146,9 +2149,9 @@ function sampleValue(f, r, ctx) {
     if (has('position', 'designation')) return pick(r, ['Administrative Aide IV', 'Administrative Assistant II', 'Social Welfare Assistant', 'Agricultural Technologist', 'Utility Worker I']);
     if (has('salary')) return '₱' + num(int(r, 14, 32) * 1000);
     if (has('plate', 'vehicle')) return pick(r, ['SJH 482', 'SAA 1934', 'Ambulance SKN 207', 'L300 SGP 615']);
-    if (has('address')) return `Purok ${int(r, 1, 7)}, Brgy. ${pickBrgy(r)}, Pilar, Sorsogon`;
+    if (has('address')) return `Purok ${int(r, 1, 7)}, Brgy. ${pickBrgy(r)}, Camalig, Albay`;
     if (has('barangay')) return pickBrgy(r);
-    if (has('place', 'destination', 'venue')) return `Brgy. ${pickBrgy(r)}, Pilar`;
+    if (has('place', 'destination', 'venue')) return `Brgy. ${pickBrgy(r)}, Camalig`;
     if (has('purpose', 'reason', 'activit')) return pick(r, PURPOSES);
     if (has('item', 'property', 'article', 'equipment')) return pick(r, ITEMS);
     if (has('contact', 'mobile', 'phone', 'cellphone')) return `09${int(r, 15, 99)}${pad(int(r, 0, 9999999), 7)}`;
@@ -2224,7 +2227,7 @@ function seedSubmissions() {
         delete row.ctx;
         return row;
     };
-    (fixtures.pilar_internal_forms?.submissions || []).forEach((s) => {
+    (fixtures.camalig_internal_forms?.submissions || []).forEach((s) => {
         const def = FORM_DEFS.find((f) => f.form === s.form && f.office_key === s.officeKey) || FORM_DEFS.find((f) => f.form === s.form);
         if (!def) return;
         const when = new Date(s.submitted);

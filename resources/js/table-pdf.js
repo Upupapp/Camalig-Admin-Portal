@@ -85,7 +85,7 @@ async function startDoc(title, subtitleText, office = '') {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(90);
-    doc.text('Republic of the Philippines  •  Province of Sorsogon  •  Municipality of Pilar', page.w / 2, st.y + 2, { align: 'center' });
+    doc.text('Republic of the Philippines  •  Province of Albay  •  Municipality of Camalig', page.w / 2, st.y + 2, { align: 'center' });
     if (office) {
         st.y += 4;
         doc.setFont('helvetica', 'bold');
@@ -183,7 +183,7 @@ function finish(st, title, filename) {
 
 /**
  * A titled part after the main table, in the same columns (the casualty list's
- * residents hurt or killed outside Pilar, 2026-11-16): heading, note, rows.
+ * residents hurt or killed outside Camalig, 2026-11-16): heading, note, rows.
  */
 function drawPart(st, columns, part) {
     const { doc, page, margin, width } = st;

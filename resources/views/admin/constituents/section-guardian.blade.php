@@ -9,7 +9,7 @@
      household) answer again. PUT / DELETE /admin/residents/{ref}/guardian.
      Component residentGuardian (resources/js/scope-admin-records.js); its own
      fields are gd-prefixed so none shadows the modal's (editing, edit, saving). --}}
-<div x-data="residentGuardian" x-show="selectedIndividual && (selectedIndividual.guardian || selectedIndividual.guardian_applicable || gdMayEdit)" x-cloak class="surface-glass rounded-[26px] p-4" data-guardian-section>
+<div x-data="residentGuardian" x-show="selectedIndividual && (selectedIndividual.guardian || selectedIndividual.guardian_applicable || gdMayEdit)" x-cloak class="surface-glass rounded-[14px] p-4" data-guardian-section>
     <div class="flex items-center justify-between gap-2 mb-3">
         <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] flex items-center gap-1.5"><i data-lucide="shield-user" class="w-3.5 h-3.5"></i>Guardian</h3>
         <div class="flex items-center gap-1" x-show="gdMayEdit && !gdOpen">

@@ -115,5 +115,4 @@ class LiveUpdatesUiTest extends TestCase
         $this->assertStringContainsString('async load(page = 1, quiet = false) {', $casualties);
         $this->assertStringContainsString('@sakuna-missing-reload.window="load(page); loadSummary()"', $this->source('resources/views/admin/partials/sakuna/tab-missing.blade.php'));
     }
-
 }

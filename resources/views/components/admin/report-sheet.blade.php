@@ -25,11 +25,11 @@
                     <div id="dp-print-area">
                         <article class="rep-paper" :class="landscape && 'rep-landscape'">
                             <header class="rep-letterhead">
-                                <img src="{{ asset('images/pilar/pilar-seal.png') }}" alt="Seal of the Municipality of Pilar" class="rep-seal">
+                                <img src="{{ asset('images/camalig/camalig-seal.png') }}" alt="Seal of the Municipality of Camalig" class="rep-seal">
                                 <div class="rep-lgu">
                                     <p>Republic of the Philippines</p>
-                                    <p>Province of Sorsogon</p>
-                                    <p class="rep-muni">Municipality of Pilar</p>
+                                    <p>Province of Albay</p>
+                                    <p class="rep-muni">Municipality of Camalig</p>
                                     <p class="rep-office" x-text="officeLine"></p>
                                     <p class="rep-suboffice" x-show="subOfficeLine" x-text="subOfficeLine"></p>
                                 </div>
@@ -55,7 +55,7 @@
                                 <dl class="rep-ident">
                                     <div><dt>Name:</dt><dd x-text="signatories[0] ? signatories[0].name : ''"></dd></div>
                                     <div><dt>Designation:</dt><dd x-text="signatories[0] ? signatories[0].position : ''"></dd></div>
-                                    <div><dt>LGU:</dt><dd>Municipality of Pilar, Sorsogon</dd></div>
+                                    <div><dt>LGU:</dt><dd>Municipality of Camalig, Albay</dd></div>
                                 </dl>
                             </template>
 

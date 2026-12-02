@@ -30,7 +30,7 @@
         </ol>
     </nav>
 
-    <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+    <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1 surface-pressed rounded-xl p-1 w-fit max-w-full" role="tablist">
                 <button type="button" role="tab" :aria-selected="tab === 'all'" @click="setTab('all')" class="{{ $tab }}" :class="tab === 'all' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink'">
@@ -94,7 +94,7 @@
 
     <div x-show="rows.length" x-cloak>
         <x-ui.card :padded="false">
-            <div class="divide-y divide-brand-600/[.08] overflow-hidden rounded-[26px]">
+            <div class="divide-y divide-brand-600/[.08] overflow-hidden rounded-[14px]">
                 <template x-for="n in rows" :key="n.id">
                     <x-notifications.row :portal="$portal" />
                 </template>
@@ -103,9 +103,9 @@
     </div>
 
     {{-- Nothing to show: say why, and offer the way back. --}}
-    <div x-show="empty" x-cloak class="surface-glass rounded-[26px]">
+    <div x-show="empty" x-cloak class="surface-glass rounded-[14px]">
         <div class="flex flex-col items-center justify-center text-center py-14 px-6">
-            <div class="w-16 h-16 rounded-[22px] surface-pressed flex items-center justify-center mb-4" aria-hidden="true">
+            <div class="w-16 h-16 rounded-[14px] surface-pressed flex items-center justify-center mb-4" aria-hidden="true">
                 <i data-lucide="search-x" class="w-7 h-7 text-ink-muted" x-show="filtered"></i>
                 <i data-lucide="bell-off" class="w-7 h-7 text-ink-muted" x-show="!filtered"></i>
             </div>

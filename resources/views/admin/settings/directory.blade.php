@@ -6,7 +6,7 @@
      resources/js/scope-admin-settings.js. A Barangay Secretary sees only
      Barangays, and only their own. --}}
 <div x-show="tab === 'directory'" x-cloak x-data="directoryTab()">
-    <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+    <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
         <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 min-w-[200px]">
                 <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -39,7 +39,7 @@
     <div x-show="!loading && !failed && view === 'offices'">
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             <template x-for="o in filteredOffices" :key="o.id">
-                <div class="surface-glass rounded-[26px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
+                <div class="surface-glass rounded-[14px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
                     <div class="relative h-20 bg-gradient-to-br from-brand-600 to-navy-800 flex items-center px-4">
                         <span class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-white"><i data-lucide="building-2" class="w-5 h-5"></i></span>
                     </div>
@@ -69,7 +69,7 @@
     <div x-show="!loading && !failed && view === 'barangays'" x-cloak>
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             <template x-for="b in filteredBarangays" :key="b.name">
-                <div class="surface-glass rounded-[26px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
+                <div class="surface-glass rounded-[14px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
                     <div class="flex items-center gap-3 p-3.5 pb-3 bg-gradient-to-br from-brand-50/70 to-white">
                         <div class="relative w-12 h-12 shrink-0">
                             <div class="absolute inset-0 rounded-full bg-white border-2 border-gold-400 flex items-center justify-center text-ink-faint"><i data-lucide="landmark" class="w-5 h-5"></i></div>

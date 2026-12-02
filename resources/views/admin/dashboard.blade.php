@@ -19,11 +19,11 @@
             dash: null,
             statusColors: {
                 'Draft': '#94a3b8', 'Submitted': '#3b82f6', 'Pending Review': '#f59e0b',
-                'Under Verification': '#6366f1', 'Assigned': '#a855f7', 'Processing': '#2a82e0',
+                'Under Verification': '#6366f1', 'Assigned': '#a855f7', 'Processing': '#3f8060',
                 'Under Review': '#f97316', 'Resubmitted': '#0ea5e9', 'Approved': '#10b981',
                 'Rejected': '#f43f5e', 'Mark to Release': '#14b8a6', 'Released': '#06b6d4',
                 'Completed': '#22c55e', 'Cancelled': '#94a3b8', 'Archived': '#cbd5e1',
-                // Tulong's own case statuses (config/pilar_tulong_lifecycle.php),
+                // Tulong's own case statuses (config/camalig_tulong_lifecycle.php),
                 // the same hues as its pages.
                 'Initial Screening': '#2563eb', 'Needs Requirements': '#f59e0b', 'Assessment': '#6366f1',
                 'For Approval': '#d97706', 'Returned for Reassessment': '#f97316',
@@ -53,7 +53,7 @@
             get waitingTulong() { return this.dash?.requests?.needing_action_by_type?.tulong ?? 0; },
             get scopeLabel() {
                 const s = this.$store.session.account?.scope;
-                return !s || s === 'Municipal' ? '49 barangays' : 'Brgy. ' + s;
+                return !s || s === 'Municipal' ? '50 barangays' : 'Brgy. ' + s;
             },
             // Open requests by barangay, for the module the switch shows (README
             // 'Open requests by barangay'); the bar is relative to the busiest.
@@ -68,6 +68,31 @@
                     .slice(0, 10);
                 const max = Math.max(1, ...rows.map(r => r.count));
                 return rows.map(r => ({ key: r.name, label: 'Brgy. ' + r.name, value: r.count, text: r.count.toLocaleString('en-PH') + (r.count === 1 ? ' request' : ' requests'), pct: Math.round((r.count / max) * 100) }));
+            },
+            // The open count of the module the barangay card shows, in all barangays.
+            get barangayOpenTotal() {
+                const key = this.brgyTab;
+                return (this.dash?.requests?.by_barangay || []).reduce((n, r) => n + ((key === 'dokyu' ? (r.dokyu ?? r.open) : key === 'tulong' ? r.tulong : r.open) || 0), 0);
+            },
+            // Completion (Camalig design): released Dokyu and completed Tulong
+            // as a share of all of each, drawn as half gauges.
+            get completion() {
+                const arc = (p) => { const a = Math.PI * (1 - Math.min(1, Math.max(0, p))); return 'M20 100 A80 80 0 0 1 ' + (100 + 80 * Math.cos(a)).toFixed(1) + ' ' + (100 - 80 * Math.sin(a)).toFixed(1); };
+                const out = [];
+                const d = this.dash?.requests?.documents_by_status || {}, t = this.dash?.requests?.assistance_by_status || {};
+                if (this.$store.session.can('dokyu') && this.docStatusTotal) {
+                    const done = (d['Released'] || 0) + (d['Completed'] || 0), p = done / this.docStatusTotal;
+                    out.push({ key: 'dokyu', label: 'Dokyu released', pct: Math.round(p * 100), sub: done.toLocaleString('en-PH') + ' of ' + this.docStatusTotal.toLocaleString('en-PH') + ' requests', arc: arc(p), color: '#2f6a4f', href: '{{ route('admin.document-requests') }}' });
+                }
+                if (this.$store.session.can('tulong') && this.assistStatusTotal) {
+                    const done = t['Completed'] || 0, p = done / this.assistStatusTotal;
+                    out.push({ key: 'tulong', label: 'Tulong completed', pct: Math.round(p * 100), sub: done.toLocaleString('en-PH') + ' of ' + this.assistStatusTotal.toLocaleString('en-PH') + ' cases', arc: arc(p), color: '#6d9773', href: '{{ route('admin.assistance-requests') }}' });
+                }
+                return out;
+            },
+            get rejectedText() {
+                const d = this.dash?.requests?.documents_by_status || {}, t = this.dash?.requests?.assistance_by_status || {};
+                return [this.$store.session.can('dokyu') ? 'Dokyu ' + (d['Rejected'] || 0) : null, this.$store.session.can('tulong') ? 'Tulong ' + (t['Rejected'] || 0) : null].filter(Boolean).join(' · ');
             },
             // The three tiles above the trend (redesign 2026-12): each module's
             // six-month total with the change of its last three months against
@@ -86,13 +111,13 @@
                 };
                 const tiles = [];
                 const dok = t.documents || [], tul = t.assistance || [];
-                if (this.$store.session.can('dokyu')) tiles.push({ key: 'dokyu', label: 'Dokyu, ' + L.length + ' months', value: sum(dok).toLocaleString('en-PH'), color: '#2a82e0', ...change(dok) });
-                if (this.$store.session.can('tulong')) tiles.push({ key: 'tulong', label: 'Tulong, ' + L.length + ' months', value: sum(tul).toLocaleString('en-PH'), color: '#d9860a', ...change(tul) });
+                if (this.$store.session.can('dokyu')) tiles.push({ key: 'dokyu', label: 'Dokyu, ' + L.length + ' months', value: sum(dok).toLocaleString('en-PH'), color: '#2f6a4f', ...change(dok) });
+                if (this.$store.session.can('tulong')) tiles.push({ key: 'tulong', label: 'Tulong, ' + L.length + ' months', value: sum(tul).toLocaleString('en-PH'), color: '#b46617', ...change(tul) });
                 const both = L.map((_, i) => (this.$store.session.can('dokyu') ? Number(dok[i]) || 0 : 0) + (this.$store.session.can('tulong') ? Number(tul[i]) || 0 : 0));
                 const top = both.indexOf(Math.max(...both));
                 if (top >= 0 && both[top] > 0) {
                     const parts = [this.$store.session.can('dokyu') ? (Number(dok[top]) || 0) + ' Dokyu' : null, this.$store.session.can('tulong') ? (Number(tul[top]) || 0) + ' Tulong' : null].filter(Boolean);
-                    tiles.push({ key: 'busiest', label: 'Busiest month', value: L[top] + ' · ' + both[top].toLocaleString('en-PH'), color: '#13509d', text: parts.join(' + '), up: null });
+                    tiles.push({ key: 'busiest', label: 'Busiest month', value: L[top] + ' · ' + both[top].toLocaleString('en-PH'), color: '#245a42', text: parts.join(' + '), up: null });
                 }
                 return tiles;
             },
@@ -101,8 +126,8 @@
                 const t = this.dash?.requests?.trend;
                 if (!t) return { labels: [], series: [] };
                 return { labels: t.labels || [], series: [
-                    this.$store.session.can('dokyu') ? { label: 'Dokyu', values: t.documents || [], color: '#2a82e0', fill: '#2a82e0', fillOpacity: 0.38 } : null,
-                    this.$store.session.can('tulong') ? { label: 'Tulong', values: t.assistance || [], color: '#d9860a', fill: '#f29d12', fillOpacity: 0.45 } : null,
+                    this.$store.session.can('dokyu') ? { label: 'Dokyu', values: t.documents || [], color: '#2f6a4f', fill: '#6d9773', fillOpacity: 0.26 } : null,
+                    this.$store.session.can('tulong') ? { label: 'Tulong', values: t.assistance || [], color: '#b46617', fill: '#b46617', fillOpacity: 0, dash: '7 6' } : null,
                 ].filter(Boolean) };
             },
             // One icon per kind of action (README 'Recent activity').
@@ -186,50 +211,29 @@
              greeting banner, live KPI coins, doughnuts, open requests by barangay,
              the six-month trend, Sakuna alerts and recent activity. --}}
 
-        <!-- Greeting banner — reflects the signed-in account -->
-        <div x-show="$store.session.account" x-cloak class="hero-banner animate-fade-up px-6 py-7 sm:px-[34px] sm:py-[30px]">
-            <div class="flex flex-col lg:flex-row lg:items-center gap-6">
-                <div class="flex items-center gap-4 sm:gap-5 flex-1 min-w-0">
-                    <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full clay-gold grid place-items-center text-xl sm:text-2xl font-extrabold shrink-0" x-text="$store.session.initials()"></div>
-                    <div class="min-w-0">
-                        {{-- Today's date in the browser: now() here was the day the site was built. --}}
-                        <p class="text-xs font-bold uppercase tracking-[.1em] text-gold-400" x-text="new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })"></p>
-                        {{-- Wraps rather than cuts ("Good day, Test Dep…", 2026-10-15). --}}
-                        <h2 class="mt-1 text-[20px] sm:text-[26px] font-extrabold leading-tight tracking-[-.01em] text-white text-balance break-words">
-                            <span x-text="'Good day, ' + $store.session.account?.name"></span>
-                        </h2>
-                        <p class="mt-1 text-[14px] text-[#dce5ff] flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span x-text="$store.session.account?.role + ' · ' + $store.session.account?.dept"></span>
-                            <span class="text-white/40 hidden sm:inline">·</span>
-                            <span class="font-mono text-[13px]" x-text="$store.session.account?.id"></span>
-                        </p>
-                    </div>
-                </div>
-
+        <!-- Greeting banner — reflects the signed-in account (Camalig design: a
+             white card with the bamboo rafts of Sumlang Lake fading in at the right) -->
+        <div x-show="$store.session.account && view === 'overview'" x-cloak class="hero-banner animate-fade-up min-h-[104px] flex items-center gap-4 px-6 py-[18px]">
+            <img src="{{ asset('images/camalig/camalig-rafts.jpg') }}" alt="" aria-hidden="true" class="hidden sm:block absolute right-0 top-0 h-full w-[46%] object-cover object-[center_45%] [mask-image:linear-gradient(90deg,transparent,#000_55%)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_55%)]">
+            <div class="relative w-14 h-14 rounded-full bg-gold-400 text-ink grid place-items-center text-[19px] font-extrabold shrink-0" x-text="$store.session.initials()"></div>
+            <div class="relative min-w-0">
+                {{-- Today's date in the browser: now() here was the day the site was built. --}}
+                <p class="text-[11.5px] font-bold uppercase tracking-[.1em] text-brand-600" x-text="new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })"></p>
+                {{-- Wraps rather than cuts ("Good day, Test Dep…", 2026-10-15). --}}
+                <h2 class="mt-0.5 text-[20px] sm:text-[22px] font-extrabold leading-tight tracking-[-.01em] text-ink text-balance break-words">
+                    <span x-text="'Good day, ' + $store.session.account?.name"></span>
+                </h2>
+                <p class="mt-0.5 text-[13px] text-ink-body" x-text="[$store.session.account?.role, $store.session.account?.dept, $store.session.account?.id].filter(Boolean).join(' · ')"></p>
             </div>
         </div>
 
-        {{-- The view tabs and the report button share one row (redesign 2026-12):
-             Export Report on the Overview, Download Report on an office's or a
-             barangay's dashboard (it asks that view to print its summary, and
-             shows once the view says it can). --}}
-        <div x-show="subjectsReady && (showTabs || view === 'overview' || downloadReady)" x-cloak x-data="{ downloadReady: false }" @dashboard-download-ready.window="downloadReady = !!$event.detail" class="flex flex-wrap items-center justify-between gap-3">
-            <div x-show="showTabs" x-cloak class="flex flex-wrap items-center gap-3">
-            <div class="inline-flex flex-wrap p-1 rounded-2xl surface-pressed-sm max-w-full" role="tablist" aria-label="Dashboard">
-                <template x-for="v in views" :key="v">
-                    <button type="button" role="tab" :aria-selected="view === v" @click="show(v)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] transition-all duration-200" :class="view === v ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'"><i :data-lucide="tabIcon(v)" class="w-4 h-4"></i><span x-text="tabLabel(v)"></span></button>
-                </template>
-            </div>
-            </div>
-            <x-ui.button :href="route('admin.reports')" icon="download" x-show="view === 'overview' && $store.session.can('reports')" x-cloak class="ml-auto">Export Report</x-ui.button>
-            <x-ui.button icon="file-down" x-show="(view === 'department' || view === 'barangay') && downloadReady" x-cloak class="ml-auto" @click="$dispatch('dashboard-download')">Download Report</x-ui.button>
-        </div>
-
+        {{-- The view menu and the report button live in the header now
+             (topbar.blade.php), fed by dashboardHost's dashboard-views event. --}}
         <!-- Skeleton state -->
         <div x-show="!subjectsReady || (!ready && view === 'overview')" x-transition.opacity.duration.300ms class="flex flex-col gap-5">
             <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
                 @for ($i = 0; $i < 6; $i++)
-                    <div class="surface-glass rounded-[22px] min-h-[136px] p-4 space-y-3">
+                    <div class="surface-glass rounded-[14px] min-h-[136px] p-4 space-y-3">
                         <x-ui.skeleton class="h-3 w-24" />
                         <x-ui.skeleton class="h-9 w-16" />
                         <x-ui.skeleton class="h-6 w-28 rounded-full" />
@@ -238,7 +242,7 @@
             </div>
             <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
                 @for ($i = 0; $i < 3; $i++)
-                    <div class="surface-glass rounded-[26px] p-5 space-y-4">
+                    <div class="surface-glass rounded-[14px] p-5 space-y-4">
                         <x-ui.skeleton class="h-4 w-40" />
                         <x-ui.skeleton class="h-[200px] w-[200px] rounded-full mx-auto" />
                     </div>
@@ -275,7 +279,7 @@
             <!-- KPI cards: all six in one row on a wide screen (owner, 2026-10-09), so compact -->
             {{-- A role with no counts (MIO, 2026-11-17) gets no empty grid: its gap left a blank band. --}}
             <div x-show="$store.session.can('constituents') || $store.session.can('dokyu') || $store.session.can('tulong')" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
-                <div x-show="dash?.residents" x-cloak><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.constituents')" label="Registered residents" valueBind="(registeredResidents ?? 0).toLocaleString('en-PH')" icon="users" color="brand" sublabelBind="scopeLabel" :delay="0" /></div>
+                <div x-show="dash?.residents" x-cloak><x-ui.stat-card layout="compact" class="h-full" highlight :href="route('admin.constituents')" label="Registered residents" valueBind="(registeredResidents ?? 0).toLocaleString('en-PH')" icon="users" color="brand" sublabelBind="scopeLabel" :delay="0" /></div>
                 <div x-show="$store.session.can('dokyu')" x-cloak><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Open Dokyu requests" valueBind="openDokyu" icon="file-text" color="light" sublabelBind="'Of ' + docStatusTotal.toLocaleString('en-PH') + ' in all'" :delay="40" /></div>
                 <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Waiting on staff" valueBind="($store.session.can('dokyu') ? waitingDokyu : 0) + ($store.session.can('tulong') ? waitingTulong : 0)" icon="inbox" color="orange" sublabelBind="[$store.session.can('dokyu') ? 'Dokyu ' + waitingDokyu : null, $store.session.can('tulong') ? 'Tulong ' + waitingTulong : null].filter(Boolean).join(' · ')" sublabelShortBind="modulesText" :delay="80" /></div>
                 <div x-show="$store.session.can('tulong')" x-cloak><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.assistance-requests') . '?open=1'" label="Open Tulong cases" valueBind="openTulong" icon="hand-heart" color="deep" sublabelBind="'Of ' + assistStatusTotal.toLocaleString('en-PH') + ' in all'" :delay="120" /></div>
@@ -287,85 +291,114 @@
                  the two doughnuts under the trend, then barangays, Sakuna alerts
                  and activity. Every card's content fills its height. A card a
                  role cannot see leaves no hole: the grid packs densely. --}}
+            {{-- Bento (Camalig design, December 2026): the trend and what waits on
+                 you on top; the two doughnuts, completion and barangays under
+                 them; then the recent activity and Sakuna alerts. A card a role
+                 cannot see leaves no hole: the grid packs densely. --}}
             <section aria-label="Overview" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-[18px] grid-flow-row-dense">
                 <div x-show="hasCounts" x-cloak class="md:col-span-2 xl:col-span-8">
-                <x-ui.card class="h-full flex flex-col gap-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
+                <x-ui.card class="h-full flex flex-col gap-3.5">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                            <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
-                            <p class="mt-0.5 text-[12.5px] text-ink-muted" x-text="modulesText.replace(' + ', ' and ') + ' requests filed each month'"></p>
+                            <h3 class="text-[16px] font-bold text-ink">Requests trend</h3>
+                            <p class="mt-1 text-[12.5px] text-ink-muted" x-text="modulesText.replace(' + ', ' and ') + ' requests filed each month'"></p>
                         </div>
-                        <p class="flex items-center gap-3.5 text-[12.5px] font-semibold text-ink-muted">
-                            <span class="inline-flex items-center min-h-6 px-2.5 rounded-full surface-pressed-sm text-ink-body text-xs font-semibold">Last 6 months</span>
-                            <span x-show="$store.session.can('dokyu')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>Dokyu</span>
-                            <span x-show="$store.session.can('tulong')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-600"></span>Tulong</span>
+                        <p class="flex flex-wrap items-center gap-3.5 text-[12.5px] text-ink-body">
+                            <span x-show="$store.session.can('dokyu')" class="flex items-center gap-1.5"><span class="w-4 border-t-[3px] border-brand-600"></span>Dokyu</span>
+                            <span x-show="$store.session.can('tulong')" class="flex items-center gap-1.5"><span class="w-4 border-t-[3px] border-dashed border-gold-600"></span>Tulong</span>
+                            <span class="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-600 text-white font-bold"><i data-lucide="calendar" class="w-[15px] h-[15px]"></i>Last 6 months</span>
                         </p>
                     </div>
-                    <div x-show="trendTiles.length" class="grid gap-3" :class="trendTiles.length === 3 ? 'sm:grid-cols-3' : (trendTiles.length === 2 ? 'sm:grid-cols-2' : '')">
+                    <div x-show="trendTiles.length" class="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(170px,100%),1fr))]">
                         <template x-for="tile in trendTiles" :key="tile.key">
-                            <div class="surface-pressed rounded-[18px] px-4 py-3 flex items-center gap-3.5">
-                                <span aria-hidden="true" class="w-2.5 h-11 rounded-full shrink-0" :style="'background:' + tile.color"></span>
-                                <div class="min-w-0">
-                                    <p class="text-xs font-semibold text-ink-muted" x-text="tile.label"></p>
-                                    <p class="mt-0.5 text-2xl font-extrabold leading-tight text-ink tabular-nums whitespace-nowrap" x-text="tile.value"></p>
-                                    <p class="mt-0.5 text-xs font-semibold truncate" :class="tile.up === null ? 'text-ink-muted' : (tile.up ? 'text-emerald-700' : 'text-rose-700')" x-text="tile.text"></p>
-                                </div>
+                            <div class="rounded-[10px] bg-well px-3.5 py-3">
+                                <p class="text-[12px] text-ink-muted" x-text="tile.label"></p>
+                                <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                    <span class="text-[22px] font-extrabold leading-tight text-ink tabular-nums whitespace-nowrap" x-text="tile.value"></span>
+                                    <span x-show="tile.up !== null && tile.text" class="px-[7px] py-0.5 rounded-md text-[11.5px] font-bold" :class="tile.up ? 'bg-brand-100 text-navy-600' : 'bg-rose-50 text-rose-700'" x-text="tile.text"></span>
+                                    <span x-show="tile.up === null" class="text-[12px] text-ink-muted" x-text="tile.text"></span>
+                                </p>
                             </div>
                         </template>
                     </div>
-                    <x-ui.clay-trend class="flex-1 flex flex-col justify-center" data="trendData" label="Dokyu and Tulong requests filed in each of the last six months" />
-                    <p class="-mt-2 text-right text-xs text-ink-muted" x-text="'* ' + currentMonthName + ' to date.'"></p>
+                    <x-ui.clay-trend class="flex-1 flex flex-col justify-end mt-auto" data="trendData" label="Dokyu and Tulong requests filed in each of the last six months" />
+                    <p class="flex justify-between gap-2 text-[11.5px] text-ink-muted"><span>Tap a month to see its numbers.</span><span x-text="'* ' + currentMonthName + ' to date.'"></span></p>
                 </x-ui.card>
                 </div>
 
-                <x-admin.dashboards.action-list ::class="hasCounts ? 'md:col-span-2 xl:col-span-4 xl:row-span-2' : 'md:col-span-2 xl:col-span-12'" />
+                <x-admin.dashboards.action-list ::class="hasCounts ? 'md:col-span-2 xl:col-span-4' : 'md:col-span-2 xl:col-span-12'" />
 
-                <div x-show="$store.session.can('dokyu')" x-cloak class="xl:col-span-4">
+                <div x-show="$store.session.can('dokyu')" x-cloak class="xl:col-span-3">
                 <x-ui.card class="h-full flex flex-col gap-4">
                     <div class="flex items-center justify-between gap-3">
-                        <h3 class="text-lg font-extrabold text-ink">Dokyu</h3>
-                        <a href="{{ route('admin.document-requests') }}" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
+                        <h3 class="text-[16px] font-bold text-ink">Dokyu</h3>
+                        <a href="{{ route('admin.document-requests') }}" class="shrink-0 whitespace-nowrap text-[12.5px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
                     </div>
                     <x-ui.clay-donut rows="docStatus" total-label="Total requests" empty="No Dokyu requests yet." />
                 </x-ui.card>
                 </div>
 
-                <div x-show="$store.session.can('tulong')" x-cloak class="xl:col-span-4">
+                <div x-show="$store.session.can('tulong')" x-cloak class="xl:col-span-3">
                 <x-ui.card class="h-full flex flex-col gap-4">
                     <div class="flex items-center justify-between gap-3">
-                        <h3 class="text-lg font-extrabold text-ink">Tulong</h3>
-                        <a href="{{ route('admin.assistance-requests') }}" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
+                        <h3 class="text-[16px] font-bold text-ink">Tulong</h3>
+                        <a href="{{ route('admin.assistance-requests') }}" class="shrink-0 whitespace-nowrap text-[12.5px] font-bold text-brand-600 hover:text-brand-700">View Details</a>
                     </div>
                     <x-ui.clay-donut rows="assistStatus" total-label="Total cases" empty="No Tulong requests yet." />
                 </x-ui.card>
                 </div>
 
+                {{-- Completion (Camalig design): how much of all requests is done,
+                     per module, as half gauges; what was rejected underneath. --}}
+                <div x-show="hasCounts" x-cloak class="xl:col-span-3">
+                <x-ui.card class="h-full flex flex-col gap-3">
+                    <div>
+                        <h3 class="text-[16px] font-bold text-ink">Completion</h3>
+                        <p class="mt-1 text-[12.5px] text-ink-muted">Share of all requests that are done</p>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center gap-3">
+                        <template x-for="g in completion" :key="g.key">
+                            <a :href="g.href" class="flex flex-col items-center gap-0.5 px-2.5 pt-4 pb-3.5 rounded-xl bg-well text-center hover:bg-brand-100 transition-colors">
+                                <span class="relative w-[150px] h-[84px]">
+                                    <svg viewBox="0 0 200 112" width="150" height="84" aria-hidden="true"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e3efe6" stroke-width="22" stroke-linecap="round"></path><path :d="g.arc" fill="none" :stroke="g.color" stroke-width="22" stroke-linecap="round"></path></svg>
+                                    <span class="absolute inset-x-0 bottom-0 text-[22px] font-extrabold tracking-[-.02em] text-ink tabular-nums" x-text="g.pct + '%'"></span>
+                                </span>
+                                <span class="mt-1 text-[13px] font-bold text-ink" x-text="g.label"></span>
+                                <span class="text-[12px] text-ink-muted" x-text="g.sub"></span>
+                            </a>
+                        </template>
+                    </div>
+                    <p x-show="rejectedText" class="px-3 py-2 rounded-[10px] bg-rose-50 text-[12px] text-rose-800" x-text="'Rejected so far: ' + rejectedText"></p>
+                </x-ui.card>
+                </div>
+
                 {{-- The switch is set before the session has loaded; once it has, it
                      starts on the first module this account can see. --}}
-                <div x-show="hasCounts" x-cloak class="xl:col-span-4" x-effect="if (brgyTab === 'all' && ($store.session.can('dokyu') || $store.session.can('tulong'))) brgyTab = $store.session.can('dokyu') ? 'dokyu' : 'tulong'">
-                <x-ui.card class="h-full flex flex-col gap-4">
-                    <div class="flex flex-col items-start gap-2.5">
-                        <h3 class="text-lg font-extrabold text-ink leading-tight">Open requests by barangay</h3>
-                        <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Module">
-                            <button type="button" role="tab" x-show="$store.session.can('dokyu')" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-3 py-1.5 rounded-[10px] text-[12px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
-                            <button type="button" role="tab" x-show="$store.session.can('tulong')" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-3 py-1.5 rounded-[10px] text-[12px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
+                <div x-show="hasCounts" x-cloak class="xl:col-span-3" x-effect="if (brgyTab === 'all' && ($store.session.can('dokyu') || $store.session.can('tulong'))) brgyTab = $store.session.can('dokyu') ? 'dokyu' : 'tulong'">
+                <x-ui.card class="h-full flex flex-col gap-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-[16px] font-bold text-ink leading-tight">By barangay</h3>
+                        <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-[3px] rounded-lg bg-canvas shrink-0" role="tablist" aria-label="Module">
+                            <button type="button" role="tab" x-show="$store.session.can('dokyu')" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="h-7 px-2.5 rounded-md text-[12px] font-bold transition-colors" :class="brgyTab === 'dokyu' ? 'bg-white text-ink shadow-[0_1px_3px_rgb(12_59_46/.12)]' : 'text-ink-muted hover:text-ink'">Dokyu</button>
+                            <button type="button" role="tab" x-show="$store.session.can('tulong')" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="h-7 px-2.5 rounded-md text-[12px] font-bold transition-colors" :class="brgyTab === 'tulong' ? 'bg-white text-ink shadow-[0_1px_3px_rgb(12_59_46/.12)]' : 'text-ink-muted hover:text-ink'">Tulong</button>
                         </div>
                     </div>
+                    <p x-show="barangayRows.length" class="text-[12.5px] text-ink-muted"><strong class="text-[22px] font-extrabold tracking-[-.02em] text-ink tabular-nums" x-text="barangayOpenTotal.toLocaleString('en-PH')"></strong> <span x-text="brgyTab === 'tulong' ? 'open Tulong cases' : 'open Dokyu requests'"></span></p>
                     {{-- The rows spread to the card's height beside the taller cards. --}}
                     <x-ui.clay-bars rows="barangayRows" x-show="barangayRows.length" />
-                    <div x-show="!barangayRows.length" class="flex-1 surface-pressed rounded-2xl px-4 py-5 text-center grid place-content-center">
+                    <div x-show="!barangayRows.length" class="flex-1 bg-well rounded-xl px-4 py-5 text-center grid place-content-center">
                         <p class="text-[13.5px] font-bold text-ink" x-text="{ dokyu: 'No open Dokyu requests', tulong: 'No open Tulong requests' }[brgyTab] || 'No open requests'"></p>
                         <p class="mt-1 text-[12px] text-ink-muted">Every request in your scope is released, completed or closed.</p>
                     </div>
                     {{-- The open requests of the module shown, one click away. --}}
                     <a x-show="brgyTab !== 'all'" :href="brgyTab === 'dokyu' ? '{{ route('admin.document-requests') }}?open=1' : '{{ route('admin.assistance-requests') }}?open=1'" class="inline-flex items-center gap-1 text-[13px] font-bold text-brand-600 hover:text-brand-700">
-                        <span x-text="brgyTab === 'dokyu' ? 'Open Dokyu requests' : 'Open Tulong requests'"></span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <span x-text="brgyTab === 'dokyu' ? 'Open Dokyu requests' : 'Open Tulong cases'"></span><i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </x-ui.card>
                 </div>
 
-                <x-admin.dashboards.alerts class="xl:col-span-4" x-show="$store.session.can('sakuna')" x-cloak />
-                <x-admin.dashboards.activity class="xl:col-span-4" />
+                <x-admin.dashboards.activity class="md:col-span-2 xl:col-span-8" />
+                <x-admin.dashboards.alerts class="md:col-span-2 xl:col-span-4" x-show="$store.session.can('sakuna')" x-cloak />
             </section>
 
             {{-- A role with no figures here still has its work and its activity. --}}

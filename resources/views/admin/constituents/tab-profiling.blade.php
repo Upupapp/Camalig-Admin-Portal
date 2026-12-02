@@ -44,7 +44,7 @@
 
         {{-- Donut chart card --}}
         <x-ui.card class="flex flex-col items-center gap-4">
-            <h3 class="text-lg font-extrabold text-ink self-start px-1">Status Breakdown</h3>
+            <h3 class="text-[16px] font-bold text-ink self-start px-1">Status Breakdown</h3>
 
             {{-- The dashboard's clay doughnut; the status colours mean something, so they stay. --}}
             <x-ui.clay-donut rows="barangayStatusBreakdown" total-label="Barangays" :keep-colors="true" empty="No barangay coverage data yet." class="w-full" />
@@ -52,7 +52,7 @@
 
         {{-- Coverage progress overview --}}
         <x-ui.card class="lg:col-span-2 flex flex-col gap-3">
-            <h3 class="text-lg font-extrabold text-ink mb-1">Overall Municipal Coverage</h3>
+            <h3 class="text-[16px] font-bold text-ink mb-1">Overall Municipal Coverage</h3>
 
             <div class="space-y-3">
                 {{-- Resident profiling bar --}}
@@ -119,9 +119,9 @@
     <x-ui.card class="overflow-hidden">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 border-b border-brand-600/10">
             <div>
-                <h3 class="text-lg font-extrabold text-ink">Barangay-Level Coverage</h3>
+                <h3 class="text-[16px] font-bold text-ink">Barangay-Level Coverage</h3>
                 <p class="text-xs text-ink-muted mt-0.5">
-                    <span x-text="isMunicipalScope ? barangayCoverage.length + ' barangays of Pilar' : 'Brgy. ' + $store.session.account?.scope"></span>
+                    <span x-text="isMunicipalScope ? barangayCoverage.length + ' barangays of Camalig' : 'Brgy. ' + $store.session.account?.scope"></span>
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -246,7 +246,7 @@
         {{-- Table footer --}}
         <div class="flex items-center justify-between gap-2 px-5 py-3 border-t border-brand-600/10 bg-well/50">
             <p class="text-xs text-ink-muted">
-                Showing <span class="font-semibold text-ink" x-text="barangayCoverage.length"></span> barangay(s) &mdash; Municipality of Pilar, Sorsogon
+                Showing <span class="font-semibold text-ink" x-text="barangayCoverage.length"></span> barangay(s) &mdash; Municipality of Camalig, Albay
             </p>
         </div>
     </x-ui.card>

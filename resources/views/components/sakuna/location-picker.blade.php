@@ -60,7 +60,7 @@
             <label class="sr-only" :for="$id('place-search')" x-text="t('Search for a place or address', 'Maghanap ng lugar o address')"></label>
             <div class="flex gap-2">
                 <input :id="$id('place-search')" type="search" x-model="query" maxlength="120" @keydown.enter.prevent="runSearch()"
-                    :placeholder="t('Search a place or address, e.g. Pilar Central School', 'Maghanap ng lugar o address')"
+                    :placeholder="t('Search a place or address, e.g. Camalig Municipal Hall', 'Maghanap ng lugar o address')"
                     class="flex-1 min-w-0 text-sm border border-slate-200 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors">
                 <button type="button" @click="runSearch()" :disabled="query.trim().length < 3 || searchState === 'searching'"
                     class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 px-3 py-2 rounded-2xl transition-colors disabled:opacity-50">

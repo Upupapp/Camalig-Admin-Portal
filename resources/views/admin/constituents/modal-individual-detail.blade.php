@@ -152,7 +152,7 @@
             <div class="flex flex-col gap-4">
 
                 {{-- Personal info --}}
-                <div class="surface-glass rounded-[26px] p-4">
+                <div class="surface-glass rounded-[14px] p-4">
                     <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-4">Personal Information</h3>
                     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
                         <div>
@@ -195,7 +195,7 @@
                 </div>
 
                 {{-- Address & Household --}}
-                <div class="surface-glass rounded-[26px] p-4">
+                <div class="surface-glass rounded-[14px] p-4">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em]">Address & Household</h3>
                         <div class="flex flex-wrap items-center gap-3">
@@ -235,7 +235,7 @@
                 </div>
 
                 {{-- Vulnerable Sector Tags --}}
-                <div class="surface-glass rounded-[26px] p-4" x-show="(selectedIndividual?.tags || []).length > 0">
+                <div class="surface-glass rounded-[14px] p-4" x-show="(selectedIndividual?.tags || []).length > 0">
                     <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Vulnerable Sector Classification</h3>
                     <div class="flex flex-wrap gap-2">
                         <template x-for="tag in (selectedIndividual?.tags || [])" :key="tag">
@@ -273,7 +273,7 @@
                 {{-- The Senior Citizen, PWD and Solo Parent IDs the LGU released to
                      this resident: number, validity, status (MSWDO forms,
                      2026-10-26). Releasing one also adds its sector above. --}}
-                <div class="surface-glass rounded-[26px] p-4" x-show="(selectedIndividual?.sector_ids || []).length > 0" x-cloak data-sector-ids>
+                <div class="surface-glass rounded-[14px] p-4" x-show="(selectedIndividual?.sector_ids || []).length > 0" x-cloak data-sector-ids>
                     <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">IDs issued by the LGU</h3>
                     <ul class="space-y-2">
                         <template x-for="sid in (selectedIndividual?.sector_ids || [])" :key="sid.sector + sid.id_number">
@@ -302,7 +302,7 @@
                 {{-- Documents and assistance received (owner, 2026-10-12): filed on
                      the portal or imported from an office's own records and matched
                      to this resident. GET /admin/residents/{ref}/requests. --}}
-                <div class="surface-glass rounded-[26px] p-4">
+                <div class="surface-glass rounded-[14px] p-4">
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em]">Dokyu &amp; Tulong Received</h3>
                         <span x-show="residentRequests.rows.length" x-cloak class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-brand-50 text-brand-700" x-text="residentRequests.rows.length"></span>
@@ -393,7 +393,7 @@
                      review, face-match state, and duplicate-account flagging
                      have no backend equivalent (CitizenVerificationController's
                      row carries only what's below) and are not reproduced here. --}}
-                <div class="surface-glass rounded-[26px] p-4" x-show="selectedIndividual?.citizen_account">
+                <div class="surface-glass rounded-[14px] p-4" x-show="selectedIndividual?.citizen_account">
                     <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-4">Citizen Portal Account</h3>
                     <dl class="space-y-2.5 mb-4">
                         <div class="flex justify-between items-center gap-2">
@@ -447,7 +447,7 @@
 
                 {{-- The resident's submitted Resident Profile: verify it, or send it
                      back with what to change. The resident is told either way. --}}
-                <div class="surface-glass rounded-[26px] p-4" x-show="mayReviewProfile && selectedIndividual">
+                <div class="surface-glass rounded-[14px] p-4" x-show="mayReviewProfile && selectedIndividual">
                     <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-2">Profile Sent by the Resident</h3>
                     <p class="text-xs leading-relaxed text-slate-600" x-show="selectedIndividual?.verification === 'For Validation'">Submitted for validation. Check the details on this record, then verify it or send it back with what to change.</p>
                     <p class="text-xs leading-relaxed text-emerald-700" x-show="selectedIndividual?.verification === 'Verified'" x-text="'Verified' + (selectedIndividual?.reviewed_by ? ' by ' + selectedIndividual.reviewed_by : '') + (selectedIndividual?.reviewed_at ? ' on ' + new Date(selectedIndividual.reviewed_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '') + '.'"></p>
@@ -462,7 +462,7 @@
                 </div>
 
                 {{-- Record actions --}}
-                <div class="surface-glass rounded-[26px] p-4" x-show="can('const_resident','delete')">
+                <div class="surface-glass rounded-[14px] p-4" x-show="can('const_resident','delete')">
                     <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">Record Actions</h3>
                     <div class="space-y-2">
                         <button type="button" class="w-full flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium text-slate-600 hover:bg-white/60 transition-colors" @click="lopen=false; openLifecycle(selectedIndividual, 'Transfer'); showIndividualDetail=false">
@@ -485,7 +485,7 @@
                  record from the audit log, who made it and each field before
                  and after. GET /admin/residents/{ref}/history, read only when
                  opened; component residentHistory. --}}
-            <div x-show="!editing" x-data="residentHistory" class="surface-glass rounded-[26px] p-4">
+            <div x-show="!editing" x-data="residentHistory" class="surface-glass rounded-[14px] p-4">
                 <div class="flex items-center justify-between gap-3">
                     <h3 class="text-[11px] font-bold text-ink-muted uppercase tracking-[.07em] flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i>Record History</h3>
                     <div class="flex items-center gap-1">

@@ -174,7 +174,7 @@ class Sweep1118web1Test extends TestCase
     {
         $tab = $this->part('tab-citizen-verification');
 
-        $this->assertStringContainsString('<div class="surface-glass rounded-[26px] p-1.5 w-fit max-w-full">', $tab);
+        $this->assertStringContainsString('<div class="surface-glass rounded-[14px] p-1.5 w-fit max-w-full">', $tab);
         $this->assertStringContainsString('<div class="inline-flex max-w-full overflow-x-auto items-center gap-1 surface-pressed rounded-xl p-1">', $tab);
         $this->assertStringContainsString('class="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap"', $tab);
     }

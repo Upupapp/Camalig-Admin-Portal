@@ -181,7 +181,7 @@
         aria-modal="true"
         @keydown.escape.window="showCreateDistribution = false">
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-xl">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>
@@ -287,7 +287,7 @@
     class="fixed inset-0 z-50 flex items-start justify-center p-4 bg-navy-950/60 backdrop-blur-sm overflow-y-auto"
     @click.self="reliefViewing = null" x-trap="reliefViewing" role="dialog" aria-modal="true" aria-labelledby="relief-view-title"
     @keydown.escape.window="reliefViewing = null">
-    <div class="bg-white rounded-[28px] shadow-float w-full max-w-lg my-auto">
+    <div class="bg-white rounded-[14px] shadow-float w-full max-w-lg my-auto">
         <div class="flex items-center justify-between px-6 py-4 border-b border-brand-600/10">
             <div>
                 <h3 id="relief-view-title" class="font-semibold text-ink-body" x-text="reliefViewing ? reliefViewing.item + ' for ' + reliefViewing.beneficiary : ''"></h3>

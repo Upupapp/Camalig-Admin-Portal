@@ -31,7 +31,7 @@ import { ApiError, toApiError } from './errors';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 const TIMEOUT_MS = Number(import.meta.env.VITE_API_TIMEOUT_MS || 15000);
-const TOKEN_KEY = 'pilar_token';
+const TOKEN_KEY = 'camalig_token';
 
 /** Named groups of in-flight requests, so navigation can cancel a whole screen. */
 const controllers = new Map();
@@ -82,7 +82,7 @@ const http = axios.create({
 
 // Demo mode (VITE_DEMO_MODE=true): there is no backend yet, so an in-browser
 // stand-in (./demo, its own lazily loaded chunk) answers every request with
-// Pilar sample data. Everything above and below this line is unchanged, so
+// Camalig sample data. Everything above and below this line is unchanged, so
 // turning the flag off points the same code at the real API.
 export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 if (DEMO_MODE) {

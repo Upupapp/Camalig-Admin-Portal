@@ -13,13 +13,13 @@
 <div
     x-data="{
         show: false,
-        init() { this.show = !localStorage.getItem('pilar_intro_{{ $id }}'); },
-        dismiss() { this.show = false; localStorage.setItem('pilar_intro_{{ $id }}', '1'); },
+        init() { this.show = !localStorage.getItem('camalig_intro_{{ $id }}'); },
+        dismiss() { this.show = false; localStorage.setItem('camalig_intro_{{ $id }}', '1'); },
     }"
     x-show="show"
     x-cloak
     x-transition
-    class="relative flex items-start gap-3 surface-glass-sm rounded-[22px] px-4 py-3.5 mb-4"
+    class="relative flex items-start gap-3 surface-glass-sm rounded-[14px] px-4 py-3.5 mb-4"
 >
     <span class="w-9 h-9 rounded-xl {{ $tile }} flex items-center justify-center shrink-0">
         <i data-lucide="{{ $icon }}" class="w-4 h-4"></i>

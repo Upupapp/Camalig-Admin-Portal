@@ -47,7 +47,7 @@
                             :aria-label="$store.lang.current === 'en' ? 'Replace watermark image' : 'Palitan ang larawan ng watermark'">
                     </label>
                     <button type="button" class="doc-toolbar-btn border border-slate-200" @click="removeWatermark()"><x-ui.t fil="Alisin ang Watermark" en="Remove Watermark" /></button>
-                    <button type="button" class="doc-toolbar-btn border border-slate-200" @click="restoreDefaultWatermark()"><x-ui.t fil="Ibalik ang Watermark ng Pilar" en="Restore Pilar Watermark" /></button>
+                    <button type="button" class="doc-toolbar-btn border border-slate-200" @click="restoreDefaultWatermark()"><x-ui.t fil="Ibalik ang Watermark ng Camalig" en="Restore Camalig Watermark" /></button>
                 </div>
             </div>
 

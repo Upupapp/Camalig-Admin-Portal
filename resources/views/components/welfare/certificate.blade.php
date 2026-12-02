@@ -14,7 +14,7 @@
      language toggle. The staff site is English only. --}}
 @props(['bilingual' => false])
 @php
-    $certByKey = collect(config('pilar_tulong_types.types'))
+    $certByKey = collect(config('camalig_tulong_types.types'))
         ->filter(fn ($t) => ! empty($t['key']) && ! empty($t['certificate']))
         ->mapWithKeys(fn ($t) => [$t['key'] => $t['certificate']])
         ->all();
@@ -31,18 +31,18 @@
                             <article class="cert-paper" :aria-label="cert.title">
                                 <div class="cert-frame">
                                     <div class="cert-head">
-                                        <img src="{{ asset('images/pilar/pilar-seal.png') }}" alt="Seal of the Municipality of Pilar" class="cert-seal">
+                                        <img src="{{ asset('images/camalig/camalig-seal.png') }}" alt="Seal of the Municipality of Camalig" class="cert-seal">
                                         <div class="cert-lgu">
                                             <p>Republic of the Philippines</p>
-                                            <p>Province of Sorsogon</p>
-                                            <strong>MUNICIPALITY OF PILAR</strong>
+                                            <p>Province of Albay</p>
+                                            <strong>MUNICIPALITY OF CAMALIG</strong>
                                             <p x-text="cert.office"></p>
                                         </div>
                                     </div>
                                     <h2 class="cert-title" x-text="cert.title"></h2>
                                     <p class="cert-subtitle" x-show="cert.subtitle" x-text="cert.subtitle"></p>
                                     <p class="cert-body"><template x-for="(part, partIndex) in cert.parts" :key="partIndex"><span><strong x-show="part.strong" x-text="part.text"></strong><span x-show="!part.strong" x-text="part.text"></span></span></template></p>
-                                    <p class="cert-given" x-show="cert.given" x-text="'Given this ' + cert.given + ' at the Municipality of Pilar, Sorsogon, Philippines.'"></p>
+                                    <p class="cert-given" x-show="cert.given" x-text="'Given this ' + cert.given + ' at the Municipality of Camalig, Albay, Philippines.'"></p>
                                     <div class="cert-signs">
                                         <template x-for="(s, signIndex) in cert.signatories" :key="signIndex">
                                             <div class="cert-sign">

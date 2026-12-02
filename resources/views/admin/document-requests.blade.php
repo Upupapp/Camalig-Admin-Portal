@@ -1,5 +1,5 @@
 @php
-    $barangays = config('pilar.barangays');
+    $barangays = config('camalig.barangays');
     // Lookup tables only. The queue itself comes from the API after paint
     // (GET /admin/dokyu/requests). This page used to render a fixture queue
     // with requirements and form answers synthesized here at build time, so
@@ -7,17 +7,17 @@
     // actually filed from the app or the portal.
     $__fixtures = require base_path('resources/data/admin/document-requests.php');
     $barangayCatalog = $__fixtures['barangayCatalog'];
-    foreach (config('pilar_barangay_documents') as $info) {
+    foreach (config('camalig_barangay_documents') as $info) {
         $barangayCatalog[$info['label']] = ['label' => $info['label'], 'seal' => $info['seal'], 'officials' => $info['officials']];
     }
     $requests = [];
-    $validationGuide = config('pilar_validation_guide');
+    $validationGuide = config('camalig_validation_guide');
     $typeToServiceGuideKey = $__fixtures['typeToServiceGuideKey'];
     $dokyuClassification = $__fixtures['dokyuClassification'];
     // The question set per service, keyed by service name, aliases resolved:
     // the same specs the app's wizard asks, so the Process screen can label
     // every answer in a request's form_data.
-    $formSpecs = config('pilar_service_form_specs');
+    $formSpecs = config('camalig_service_form_specs');
     $formSpecsByType = collect($formSpecs)
         ->map(fn ($spec) => ($spec['alias'] ?? null) ? ($formSpecs[$spec['alias']] ?? null) : $spec)
         ->filter()
@@ -28,8 +28,8 @@
     // own form spec instead; formStepsFor() tells them apart by the answers.
     // Dokyu documents only: this page lists no Tulong request, and the Tulong
     // questions (the MPESO papers', 2026-11-03) put it over its weight budget.
-    $wizardFieldsByKey = collect(config('pilar_municipal_documents.documents'))
-        ->concat(collect(config('pilar_barangay_documents'))->first()['documents'] ?? [])
+    $wizardFieldsByKey = collect(config('camalig_municipal_documents.documents'))
+        ->concat(collect(config('camalig_barangay_documents'))->first()['documents'] ?? [])
         ->filter(fn ($d) => ! empty($d['key']) && ! empty($d['fields']))
         ->mapWithKeys(fn ($d) => [$d['key'] => collect($d['fields'])
             ->map(fn ($f) => ['key' => $f['key'], 'label' => $f['label'] ?? $f['key'], 'type' => $f['type'] ?? 'text'])
@@ -38,15 +38,15 @@
     // Service key -> this catalog's name, for the lookups below that are keyed
     // by name: the backend's display name differs for some services (TUPAD,
     // ERPAT), its key does not.
-    $catalogNameByKey = collect(config('pilar_municipal_documents.documents'))
-        ->concat(collect(config('pilar_barangay_documents'))->first()['documents'] ?? [])
-        ->concat(config('pilar_tulong_types.types'))
+    $catalogNameByKey = collect(config('camalig_municipal_documents.documents'))
+        ->concat(collect(config('camalig_barangay_documents'))->first()['documents'] ?? [])
+        ->concat(config('camalig_tulong_types.types'))
         ->filter(fn ($d) => ! empty($d['key']))
         ->pluck('name', 'key')
         ->all();
-    $referencePdfByType = collect(config('pilar_municipal_documents.documents'))
-        ->concat(config('pilar_barangay_documents.calongay.documents'))
-        ->concat(config('pilar_tulong_types.types'))
+    $referencePdfByType = collect(config('camalig_municipal_documents.documents'))
+        ->concat(config('camalig_barangay_documents.ilawod.documents'))
+        ->concat(config('camalig_tulong_types.types'))
         ->filter(fn ($d) => !empty($d['reference_pdf']))
         ->pluck('reference_pdf', 'name')
         ->map(fn ($path) => asset($path));
@@ -58,16 +58,16 @@
     // Dokyu document templates (Canva-style "pick a design" library) — the
     // seal images referenced here are real assets extracted directly from
     // the official reference letterheads found on disk at
-    // Pilar-Mobile-App/Reference_forms/Pilar File/*.docx (each
+    // Camalig-Mobile-App/Reference_forms/Camalig File/*.docx (each
     // .docx is itself a zip archive; its embedded seal images were pulled
     // from word/media/ and copied as-is into
-    // public/images/pilar/templates/ — never redrawn or invented).
-    // Barangay Calongay's real seal + a real Pilar municipal seal
+    // public/images/camalig/templates/ — never redrawn or invented).
+    // Barangay Ilawod's real seal + a real Camalig municipal seal
     // variant both came from "BRGY.CLEARANCE NEW .docx" / "Barangay
-    // Certification.docx"; Barangay Mercedes's real seal came from the same
+    // Certification.docx"; Barangay Pariaan's real seal came from the same
     // Certification reference. Only these two barangays had an actual
     // distinct seal in the reference files — no other barangay design was
-    // fabricated to pad this list. 'pilar_standard' is the existing,
+    // fabricated to pad this list. 'camalig_standard' is the existing,
     // already-approved default paper — kept completely unchanged, still
     // what every new/never-templated request starts from.
     //
@@ -77,7 +77,7 @@
     // extractable image files, so they're recreated in CSS rather than
     // faked as a fabricated raster asset).
     //
-    // watermarkOpacity is per-template on purpose: Pilar Standard's own
+    // watermarkOpacity is per-template on purpose: Camalig Standard's own
     // watermark is deliberately a near-invisible 5% authenticity mark
     // (already-approved, unchanged), but the barangay letterheads' whole
     // point is a clearly visible seal watermark — that's the actual "full
@@ -211,7 +211,7 @@
             // resources/js/dokyu-editor.js for why this never affects the
             // real document, print, PDF, or the overflow check.
             zoomLevel: 100,
-            defaultWatermarkSrc: @js(asset('images/pilar/pilar-seal.png')),
+            defaultWatermarkSrc: @js(asset('images/camalig/camalig-seal.png')),
             // Template library (document-editor-template-sidebar.blade.php)
             // — see the $dokyuTemplates comment above in this file's own
             // @php block for exactly which real reference files each
@@ -220,13 +220,13 @@
             dokyuTemplates: @js($dokyuTemplates),
             templateSidebarCollapsed: false,
             barangayCatalog: @js($barangayCatalog),
-            docTypeLookup: @js(config('pilar_document_type_lookup')),
+            docTypeLookup: @js(config('camalig_document_type_lookup')),
             // Mirrors citizen/document-requests.blade.php's own resolvedDocument/
             // documentReady/printDocument/downloadDocument — same #dp-print-area /
             // dp-printing convention (shared print CSS in app.css), so staff can
             // preview, print, or download the prepared document from the Process
             // tab itself before handing it over, not just the blank Reference
-            // Form. Falls back to docTypeLookup (config/pilar_document_type_lookup.php)
+            // Form. Falls back to docTypeLookup (config/camalig_document_type_lookup.php)
             // for any request that never had a hand-authored formSnapshot — see
             // that config file's own header comment for why almost none of the
             // seeded queue does, and what the fallback synthesizes instead.
@@ -279,7 +279,7 @@
                 // Every field the citizen supposedly answered in the mobile
                 // app's own request wizard is already synthesized onto this
                 // request as r.form_steps (see $synthesizeFormAnswer in this
-                // file's own @php block, sourced from config/pilar_service_form_specs.php
+                // file's own @php block, sourced from config/camalig_service_form_specs.php
                 // — real Mobile Main formSpecs, not invented). That system
                 // uses the mobile app's own camelCase field keys
                 // (businessNature, capitalAmount, residencyType...); this
@@ -351,7 +351,7 @@
             // live outside it, so this schedules its own snapshot the same
             // way setWatermarkOpacity() etc. already do.
             get activeTemplateKey() {
-                return (this.selected && this.selected.templateKey) || 'pilar_standard';
+                return (this.selected && this.selected.templateKey) || 'camalig_standard';
             },
             applyTemplate(key) {
                 const tpl = this.dokyuTemplates.find((t) => t.key === key);
@@ -380,7 +380,7 @@
             // A real bug exists where an <img> src change inside
             // .doc-content can fail to survive Save -> Close -> Reopen — a
             // header seal set by applyTemplate() reverts to the default
-            // Pilar seal in the live DOM even though
+            // Camalig seal in the live DOM even though
             // this.selected.templateKey itself persists correctly (full
             // diagnosis in the final report; extensive testing ruled out
             // the obvious causes — snapshot size, data: vs http: URLs,
@@ -456,7 +456,7 @@
             },
             // Cancel, and closing the window while editing, put the document back
             // as it was. Restoring the same string does not redraw x-html, so
-            // the edited text stayed on the page and in the print (Pilar
+            // the edited text stayed on the page and in the print (Camalig
             // bugs QA, 2026-10-06): the editor's content is reset directly.
             cancelDocumentEdits() {
                 if (this.selected) {
@@ -1545,7 +1545,7 @@
                     restoreColors = window.DokyuEditor.sanitizeExportColors(document.body);
                     const saving = html2pdf().set({
                         margin: 0,
-                        filename: 'Pilar-' + docName + '-' + citizenName + '.pdf',
+                        filename: 'Camalig-' + docName + '-' + citizenName + '.pdf',
                         image: { type: 'jpeg', quality: 0.98 },
                         html2canvas: {
                             scale: 2, useCORS: true, allowTaint: false, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff',
@@ -2154,7 +2154,7 @@
                  video rehearsal 2026-11-21). --}}
             rejectReasons: ['Missing information', 'Does not meet requirement', 'Other'],
             // Plain-language read on what to do next, shown in the System
-            // Advice panel beside the stepper — mirrors the Pilar Mobile
+            // Advice panel beside the stepper — mirrors the Camalig Mobile
             // app's own VerificationStatusPanel pattern (icon + title +
             // explanation) so the admin isn't left to infer it from the raw
             // requirement statuses alone.
@@ -2217,7 +2217,7 @@
                 return this.selected && ['Under Verification', 'Under Review', 'Resubmitted'].includes(this.selected.status) && this.may('reject');
             },
             // Approve waits until every document is accepted, as the server
-            // does (Pilar bugs QA, 2026-10-06: a permit reached Released
+            // does (Camalig bugs QA, 2026-10-06: a permit reached Released
             // with 2 of 7 documents checked). '' when nothing holds it back.
             // A flagged document does not unblock it: the resident replaces it
             // and the officer approves the new file, so the footer says who is
@@ -2489,7 +2489,7 @@
             <x-ui.stat-card layout="compact" :href="route('admin.analytics')" label="Avg. Processing Time" value="—" valueBind="avgProcessingLabel" icon="timer" color="purple" sublabel="No request released yet" sublabelBind="avgProcessingNote" :delay="120" />
         </div>
 
-        <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+        <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
             <div class="flex flex-wrap items-center gap-2">
                 <div class="relative flex-1 min-w-[200px]">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -2761,7 +2761,7 @@
 
                     {{-- Payment method + Official Payment Receipt — same source of
                          truth and same visual design as the dedicated Payments
-                         page and the Pilar Mobile app, so a processor never
+                         page and the Camalig Mobile app, so a processor never
                          has to leave this modal to see how (and whether) this
                          request's fee was settled. Shown for every Dokyu request
                          once a payment method has actually been chosen (not for
@@ -2961,7 +2961,7 @@
                     </div>
 
                     {{-- RIGHT — System Advice, isolated (never scrolls). Mirrors
-                         the Pilar Mobile app's own VerificationStatusPanel
+                         the Camalig Mobile app's own VerificationStatusPanel
                          pattern: icon + title + plain-language explanation,
                          so the admin always has a read on what to do next
                          regardless of how far they've scrolled the middle
@@ -3156,7 +3156,7 @@
                         </a>
                         {{-- A PDF is read here: PDF.js draws its pages from the file's data, so the
                              file is never opened on the portal's origin and runs nothing
-                             (Pilar bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
+                             (Camalig bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
                         <div x-data="pdfPreview" x-effect="show(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-show="!previewDoc?.preview_asset && previewKind(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-cloak class="rounded-xl border border-slate-200 bg-slate-100 max-h-[calc(60vh/var(--ui-zoom))] overflow-y-auto p-2 mb-3">
                             <p x-show="loading" class="text-xs text-ink-muted text-center py-8">Opening the document…</p>
                             <p x-show="failed" x-cloak class="text-xs text-rose-600 text-center py-8">This file could not be shown here. Use Download the file.</p>

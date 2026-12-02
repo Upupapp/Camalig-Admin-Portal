@@ -13,7 +13,7 @@
 
     <div x-show="loading && !data" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
         @for ($i = 0; $i < 6; $i++)
-            <div class="surface-glass rounded-[22px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
+            <div class="surface-glass rounded-[14px] min-h-[120px] p-4 space-y-3"><x-ui.skeleton class="h-3 w-24" /><x-ui.skeleton class="h-9 w-16" /></div>
         @endfor
     </div>
     <div x-show="failed" x-cloak>
@@ -38,7 +38,7 @@
                 <x-ui.card class="xl:col-span-5 flex flex-col gap-3">
                     <div class="flex items-end justify-between gap-3">
                         <div>
-                            <h3 class="text-lg font-extrabold text-ink">Ready to claim</h3>
+                            <h3 class="text-[16px] font-bold text-ink">Ready to claim</h3>
                             <p class="text-[12.5px] text-ink-muted">Oldest first</p>
                         </div>
                         <a href="{{ $docs }}?status=Mark%20to%20Release" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View All</a>
@@ -67,12 +67,12 @@
                     <x-ui.card class="flex-1 flex flex-col gap-3">
                         <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                             <div>
-                                <h3 class="text-lg font-extrabold text-ink" x-text="charts.daily && charts.daily.weekly ? 'Requests filed, week by week' : 'Requests filed, day by day'"></h3>
+                                <h3 class="text-[16px] font-bold text-ink" x-text="charts.daily && charts.daily.weekly ? 'Requests filed, week by week' : 'Requests filed, day by day'"></h3>
                                 <p class="text-[12.5px] text-ink-muted" x-text="data.period.label"></p>
                             </div>
                             <p class="flex items-center gap-3 text-[12.5px] font-semibold text-ink-body">
-                                <span x-show="$store.session.can('dokyu')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#2a82e0]"></span>Dokyu</span>
-                                <span x-show="$store.session.can('tulong')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#f29d12]"></span>Tulong</span>
+                                <span x-show="$store.session.can('dokyu')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#3f8060]"></span>Dokyu</span>
+                                <span x-show="$store.session.can('tulong')" class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[3px] bg-[#e0a100]"></span>Tulong</span>
                             </p>
                         </div>
                         <x-ui.clay-columns data="daily" :stacked="true" last-label="Today" label="Dokyu and Tulong requests filed in each day of the period" />
@@ -80,7 +80,7 @@
 
                     <x-ui.card class="flex flex-col gap-3">
                         <div>
-                            <h3 class="text-lg font-extrabold text-ink">How requests came in</h3>
+                            <h3 class="text-[16px] font-bold text-ink">How requests came in</h3>
                             <p class="text-[12.5px] text-ink-muted" x-text="'In the period · ' + plural(channelTotal, 'request', 'requests')"></p>
                         </div>
                         <div x-show="channels.length" role="img" :aria-label="channels.map((r) => r.label + ' ' + r.value).join(', ')" class="flex gap-[3px] h-3 rounded-full overflow-hidden">
@@ -106,7 +106,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-[18px]">
                 <x-ui.card class="md:col-span-2 xl:col-span-6 flex flex-col gap-2" x-show="lists.appointments_today">
                     <div class="flex items-center justify-between gap-3">
-                        <h3 class="text-lg font-extrabold text-ink">Appointments today</h3>
+                        <h3 class="text-[16px] font-bold text-ink">Appointments today</h3>
                         <a href="{{ route('admin.appointments') }}" class="shrink-0 whitespace-nowrap text-[13px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                     </div>
                     <div class="flex-1 flex flex-col">
@@ -129,16 +129,16 @@
                 </x-ui.card>
 
                 <x-ui.card class="xl:col-span-3 flex flex-col">
-                    <h3 class="text-lg font-extrabold text-ink mb-4">Open requests by office</h3>
+                    <h3 class="text-[16px] font-bold text-ink mb-4">Open requests by office</h3>
                     <x-ui.clay-bars rows="officeRows.slice(0, 6)" empty="No open requests." />
                 </x-ui.card>
 
                 <x-ui.card class="xl:col-span-3 flex flex-col gap-3" x-effect="if (brgyTab === 'all' && ($store.session.can('dokyu') || $store.session.can('tulong'))) brgyTab = $store.session.can('dokyu') ? 'dokyu' : 'tulong'">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-lg font-extrabold text-ink leading-tight">Open by barangay</h3>
+                        <h3 class="text-[16px] font-bold text-ink leading-tight">Open by barangay</h3>
                         <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Module">
-                            <button type="button" role="tab" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-2.5 py-1 rounded-[10px] text-[11.5px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
-                            <button type="button" role="tab" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-2.5 py-1 rounded-[10px] text-[11.5px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
+                            <button type="button" role="tab" :aria-selected="brgyTab === 'dokyu'" @click="brgyTab = 'dokyu'" class="px-2.5 py-1 rounded-[10px] text-[11.5px] transition-all duration-200" :class="brgyTab === 'dokyu' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Dokyu</button>
+                            <button type="button" role="tab" :aria-selected="brgyTab === 'tulong'" @click="brgyTab = 'tulong'" class="px-2.5 py-1 rounded-[10px] text-[11.5px] transition-all duration-200" :class="brgyTab === 'tulong' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'font-semibold text-ink-muted hover:text-ink'">Tulong</button>
                         </div>
                     </div>
                     <x-ui.clay-bars rows="barangayRows.slice(0, 6)" empty="No open requests." />

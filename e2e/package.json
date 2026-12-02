@@ -1,7 +1,7 @@
 {
-    "name": "pilar-e2e",
+    "name": "camalig-e2e",
     "private": true,
-    "description": "Browser end-to-end checks of the Pilar website (see README.md). Not part of the site build.",
+    "description": "Browser end-to-end checks of the Camalig website (see README.md). Not part of the site build.",
     "scripts": {
         "test": "node run.cjs"
     },

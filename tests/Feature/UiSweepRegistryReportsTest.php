@@ -101,7 +101,7 @@ class UiSweepRegistryReportsTest extends TestCase
         $desk = $this->source('resources/views/components/admin/scope/appointments.blade.php');
 
         $this->assertStringContainsString('<div x-show="!sFailed && schedules.length" class="grid gap-4 items-start lg:grid-cols-2 lg:[&>article:last-of-type:nth-of-type(odd)]:col-span-2">', $desk);
-        $this->assertStringContainsString('<article class="@container surface-glass rounded-[22px]', $desk);
+        $this->assertStringContainsString('<article class="@container surface-glass rounded-[14px]', $desk);
         $this->assertStringContainsString('<dl class="grid grid-cols-2 @xl:grid-cols-3 @4xl:grid-cols-6 gap-x-4', $desk);
     }
 

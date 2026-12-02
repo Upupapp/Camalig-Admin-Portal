@@ -46,7 +46,7 @@
         <ul x-show="slRows.length" x-cloak class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <template x-for="s in slRows" :key="s.ref">
                 <li>
-                    <button type="button" @click="slOpen(s)" class="w-full text-left surface-glass rounded-[22px] p-4 hover:shadow-glass transition-shadow flex items-start gap-3">
+                    <button type="button" @click="slOpen(s)" class="w-full text-left surface-glass rounded-[14px] p-4 hover:shadow-glass transition-shadow flex items-start gap-3">
                         <span class="w-12 shrink-0 rounded-xl bg-brand-50 text-brand-700 text-center py-1.5">
                             <span class="block text-[10px] font-bold uppercase" x-text="day(s.date).split(' ')[0]"></span>
                             <span class="block text-lg font-extrabold leading-none" x-text="String(s.date || '').slice(8, 10)"></span>

@@ -6,9 +6,9 @@
     // exist, who is assigned to them, and what each role is actually
     // granted — all three now come from GET /admin/roles and GET /admin/users
     // (production-readiness programme, 2026-09-25). The role list used to be
-    // config('pilar_rbac.roles') with a hand-maintained `users` count
+    // config('camalig_rbac.roles') with a hand-maintained `users` count
     // baked in ("46 personnel") that could never match reality.
-    $permissionModules = config('pilar_rbac.permission_modules');
+    $permissionModules = config('camalig_rbac.permission_modules');
     // The Dokyu & Tulong Matrix (sweep 2026-11-18): the submodules of the
     // three modules it reads the roles' grants for, and where each built-in
     // role's rows come from (the server's Scope.php: department and MDRRMO
@@ -91,7 +91,7 @@
                     @click="go('{{ $tabKey }}')"
                     @if($tabKey === 'departments') x-show="$store.session.canPerm('um_personnel', 'view')" x-cloak @endif
                     class="shrink-0 whitespace-nowrap px-3.5 py-1.5 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5"
-                    :class="tab === '{{ $tabKey }}' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(11_23_48/.08)]' : 'text-ink-muted hover:text-ink'"
+                    :class="tab === '{{ $tabKey }}' ? 'bg-white/85 text-brand-600 font-bold shadow-[0_1px_2px_rgb(12_59_46/.08)]' : 'text-ink-muted hover:text-ink'"
                     :aria-current="tab === '{{ $tabKey }}' ? 'page' : null"
                 ><i data-lucide="{{ $tabIcon }}" class="w-3.5 h-3.5"></i>{{ $tabLabel }}</button>
             @endforeach
@@ -233,7 +233,7 @@
                 <x-ui.stat-card layout="compact" label="Archived or Rejected" valueBind="archivedCount" icon="user-x" color="slate" :delay="120" sublabel="Cannot sign in" />
             </div>
 
-            <div class="surface-glass rounded-[26px] p-3 mb-4 flex flex-wrap items-center gap-2">
+            <div class="surface-glass rounded-[14px] p-3 mb-4 flex flex-wrap items-center gap-2">
                 <div class="relative flex-1 min-w-[200px]">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input aria-label="Search personnel" type="text" x-model="search" placeholder="Search personnel..." class="w-full pl-9 pr-3 py-2 text-xs rounded-2xl focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
@@ -491,7 +491,7 @@
                                 <x-ui.input name="first_name" label="First Name" placeholder="Angeline" x-model="form.firstName" />
                                 <x-ui.input name="last_name" label="Last Name" placeholder="Mercado" x-model="form.lastName" />
                             </div>
-                            <x-ui.input name="email" type="email" label="Work Email" icon="mail" placeholder="angeline.mercado@pilar.gov.ph" x-model="form.email" />
+                            <x-ui.input name="email" type="email" label="Work Email" icon="mail" placeholder="angeline.mercado@camalig.gov.ph" x-model="form.email" />
                             <x-ui.input name="password" type="password" label="Temporary Password" icon="lock" placeholder="At least 10 characters" x-model="form.password" />
                             <div>
                                 <label class="block text-sm font-medium text-slate-700 mb-1.5" for="department">Department</label>
@@ -536,7 +536,7 @@
                                 >
                                     <span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-2"><i data-lucide="landmark" class="w-4.5 h-4.5"></i></span>
                                     <p class="text-xs font-semibold text-ink">Municipal</p>
-                                    <p class="text-[10.5px] text-ink-muted mt-0.5 leading-snug">Municipality-wide access across all 49 barangays.</p>
+                                    <p class="text-[10.5px] text-ink-muted mt-0.5 leading-snug">Municipality-wide access across all 50 barangays.</p>
                                 </button>
                                 <button
                                     type="button" @click="form.scope = 'barangay'"
@@ -575,7 +575,7 @@
                             <div class="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5" :class="form.scope === 'municipal' ? 'border-brand-100 bg-brand-50/60' : 'border-purple-100 bg-purple-50/60'">
                                 <i :data-lucide="form.scope === 'municipal' ? 'landmark' : 'map-pin'" class="w-4 h-4 shrink-0" :class="form.scope === 'municipal' ? 'text-brand-600' : 'text-purple-600'"></i>
                                 <p class="text-xs font-medium" :class="form.scope === 'municipal' ? 'text-brand-700' : 'text-purple-700'">
-                                    <span x-show="form.scope === 'municipal'">Municipality-wide access — can view and manage data across all 49 barangays.</span>
+                                    <span x-show="form.scope === 'municipal'">Municipality-wide access — can view and manage data across all 50 barangays.</span>
                                     <span x-show="form.scope === 'barangay'">Barangay-restricted access — will only see data belonging to Brgy. <span x-text="form.barangay"></span>.</span>
                                 </p>
                             </div>
@@ -696,7 +696,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" x-show="!loading && !failed">
                 <template x-for="role in roles" :key="role.key">
-                    <div class="surface-glass rounded-[26px] p-4 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-[220ms] ease-standard">
+                    <div class="surface-glass rounded-[14px] p-4 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-[220ms] ease-standard">
                         <div class="flex items-start justify-between">
                             <div class="flex items-center gap-3">
                                 <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" :class="role.color || 'text-slate-600 bg-slate-50'">
@@ -865,7 +865,7 @@
 
             <!-- Role description + permission tree -->
             <div class="lg:col-span-6 space-y-4" x-show="!loading && !failed && selectedRole">
-                <div class="surface-glass rounded-[26px] p-4">
+                <div class="surface-glass rounded-[14px] p-4">
                     <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" :class="selectedRole?.color || 'text-slate-600 bg-slate-50'">
@@ -898,7 +898,7 @@
                     <p class="text-xs text-ink-muted mt-3 leading-relaxed" x-text="selectedRole?.description"></p>
                 </div>
 
-                <div class="surface-glass rounded-[26px] p-4">
+                <div class="surface-glass rounded-[14px] p-4">
                     <div class="flex items-center justify-between mb-3">
                         <p class="text-xs font-semibold text-ink">Module Permissions</p>
                         <p class="text-[10.5px] text-ink-muted" x-show="!selectedRole?.editable">Read-only — system role</p>
@@ -909,7 +909,7 @@
 
             <!-- Sticky permission summary -->
             <div class="lg:col-span-3 lg:sticky lg:top-4 space-y-4" x-show="!loading && !failed && selectedRole">
-                <div class="surface-glass rounded-[26px] p-4">
+                <div class="surface-glass rounded-[14px] p-4">
                     <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted mb-3">Permission Summary</p>
                     <div class="flex items-end gap-1.5 mb-1">
                         <span class="text-2xl font-semibold text-ink" x-text="totalGranted()"></span>
@@ -934,7 +934,7 @@
                     </div>
                 </div>
 
-                <div class="surface-glass rounded-[26px] p-4">
+                <div class="surface-glass rounded-[14px] p-4">
                     <p class="text-[11px] font-bold uppercase tracking-[.07em] text-ink-muted mb-3">Accessible Modules</p>
                     <div class="flex flex-wrap gap-1.5" x-show="accessedModules().length > 0">
                         <template x-for="mod in accessedModules()" :key="mod.key">

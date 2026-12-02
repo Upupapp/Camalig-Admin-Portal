@@ -1,7 +1,7 @@
 {{-- ============================= AUDIT LOGS =============================
      Filtered and paged on the server (scope round 2026-10-15): who (name or
      employee ID), which record (its reference or name, type, ID), module,
-     action and dates in Pilar; each entry's before and after, field by
+     action and dates in Camalig; each entry's before and after, field by
      field; and the filtered log as CSV (um_audit export). The tab searched
      only the hundred entries it had loaded. auditLogTab in
      resources/js/scope-admin-settings.js. --}}
@@ -111,7 +111,7 @@
                     </template>
                 </tbody>
             </x-ui.table>
-            <div x-show="!rows.length" class="surface-glass rounded-[26px] mt-3">
+            <div x-show="!rows.length" class="surface-glass rounded-[14px] mt-3">
                 <x-ui.empty-state icon="scroll-text" title="No entries" description="Nothing in the log matches these filters." />
             </div>
             {{-- Server pages: pageInfo, pageOf, pageCount and turnPage are auditLogTab's. --}}

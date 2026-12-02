@@ -337,7 +337,7 @@ export function sakunaReport() {
             const push = (row, h) => { sum.rows.push(row); if (h) sum.heights[sum.rows.length - 1] = h; return sum.rows.length - 1; };
             const span = (r, from = 'A') => sum.merges.push(from + (r + 1) + ':F' + (r + 1));
             span(push([{ v: d.title, s: S.title }], 26));
-            span(push([{ v: 'Municipality of Pilar  ·  Municipal Disaster Risk Reduction and Management Office', s: S.subtitle }]));
+            span(push([{ v: 'Municipality of Camalig  ·  Municipal Disaster Risk Reduction and Management Office', s: S.subtitle }]));
             push([]);
             [...this.filterLines(d).slice(1), ['Data as of', new Date(d.summary.as_of).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })]].forEach(([k, v]) => span(push([{ v: k, s: S.label }, v]), 'B'));
             push([]);
@@ -431,7 +431,7 @@ export function sakunaReport() {
 // ------------------------------------------------ One incident's printed report
 
 const TZ = 'Asia/Manila';
-/** 'Nov 5, 2026, 3:04 PM', as the time it is in Pilar. */
+/** 'Nov 5, 2026, 3:04 PM', as the time it is in Camalig. */
 const manilaWhen = (iso) => (iso ? new Date(iso).toLocaleString('en-US', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }) : '');
 const stepWords = { report: 'Reported', validate: 'Validated', assign: 'Assigned', dispatch: 'Dispatched', escalate: 'Escalated', resolve: 'Resolved', close: 'Closed', deploy: 'Deployed', return: 'Returned' };
 const personKinds = { missing: 'Missing person', deceased: 'Deceased person', unidentified: 'Unidentified body' };

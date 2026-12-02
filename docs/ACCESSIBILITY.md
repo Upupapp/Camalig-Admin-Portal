@@ -47,7 +47,7 @@ reader announces (the accessibility tree):
 | Resident sign-in | First Tab: "Lumaktaw sa nilalaman" (skip link). Fields announce "Resident ID, Email, o Mobile" and "Password". The eye button announces "Ipakita ang password", then "Itago ang password" (pressed). Enter signs in. |
 | Dashboard to Dokyu, the new-request window | Dokyu reached in 3 Tabs. The skip link moves focus to the content. The window announces "Bagong Kahilingan sa Dokyu" and takes focus. 25 Tabs stay inside it. Escape closes it and focus returns to the button that opened it. |
 | Emergency, incident report | "Mag-ulat" opens the report with focus inside. Escape closes it and focus returns. |
-| Directory, Emergency tab | The hotlines are reached, each announced as "Tawagan ang MDRRMO Pilar, (056) 333-1090". |
+| Directory, Emergency tab | The hotlines are reached, each announced as "Tawagan ang MDRRMO Camalig, (052) 484-1931". |
 | Staff sign-in and a request | Enter signs in. Tab reaches "Process" in the queue. Enter opens the request with focus inside, and Escape returns focus to "Process". |
 
 One problem was found and fixed: the full-screen Dokyu window did not take focus when it

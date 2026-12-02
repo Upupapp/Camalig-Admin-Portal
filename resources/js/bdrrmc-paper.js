@@ -1,5 +1,5 @@
-// The six BDRRMC capture forms as Barangay Calongay's paper files lay them
-// out (public/documents/email documents/CALONGAY BDRRMC), owner decision
+// The six BDRRMC capture forms as Barangay Ilawod's paper files lay them
+// out (the barangay BDRRMC forms the LGU emailed), owner decision
 // 2026-10-27: entry, printing and reprinting all draw the paper form from this
 // one description, so the three cannot drift apart.
 //

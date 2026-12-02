@@ -6,7 +6,7 @@ use Tests\TestCase;
 
 /**
  * The offices' emailed papers (public/documents/email documents, 2026-11-03):
- * Barangay Calongay's certificates, profile and officials; the MHRMO and
+ * Barangay Ilawod's certificates, profile and officials; the MHRMO and
  * MGSO internal forms with their office parts, printed as their papers.
  */
 class OfficePapersTest extends TestCase
@@ -18,7 +18,7 @@ class OfficePapersTest extends TestCase
 
     private function barangayDocument(string $key): array
     {
-        return collect(config('pilar_barangay_documents.calongay.documents'))->firstWhere('key', $key);
+        return collect(config('camalig_barangay_documents.ilawod.documents'))->firstWhere('key', $key);
     }
 
     public function test_each_certificate_signs_as_its_paper(): void
@@ -45,7 +45,7 @@ class OfficePapersTest extends TestCase
 
     public function test_internal_forms_follow_the_office_papers(): void
     {
-        $offices = config('pilar_internal_forms.offices');
+        $offices = config('camalig_internal_forms.offices');
         $this->assertSame(25, array_sum(array_map(fn ($o) => count($o['forms']), $offices)));
 
         $types = ['text', 'number', 'date', 'time', 'textarea', 'select', 'checkbox', 'checkbox-group', 'table'];

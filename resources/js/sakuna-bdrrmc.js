@@ -19,7 +19,7 @@ import { PAPER, captionRow, headerRows, leavesOf, storedKeys, totalCells } from 
 const TZ = 'Asia/Manila';
 const BRACKETS = ['pre03', 'pre46', 'ch712', 'yth1317', 'ad1859', 'sc60'];
 
-/** Now, as a datetime-local value in Pilar's time. */
+/** Now, as a datetime-local value in Camalig's time. */
 function manilaNow() {
     const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
         timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -27,7 +27,7 @@ function manilaNow() {
     return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }
 
-/** An ISO instant as Pilar reads it, e.g. "Oct 27, 2026, 9:00 AM". */
+/** An ISO instant as Camalig reads it, e.g. "Oct 27, 2026, 9:00 AM". */
 function manilaText(iso) {
     if (!iso) return '';
     const d = new Date(iso);
@@ -50,7 +50,7 @@ function clockTime(value) {
     return `${((h + 11) % 12) + 1}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
-/** An instant's date and time in Pilar, for the paper's "As of Date / Time". */
+/** An instant's date and time in Camalig, for the paper's "As of Date / Time". */
 function manilaParts(iso) {
     if (!iso) return { date: '', time: '' };
     const d = new Date(iso);
@@ -505,7 +505,7 @@ function bdrrmcRecords() {
         viewHeading() {
             const v = this.viewing;
             if (!v) return [];
-            const place = (v.barangay ? 'Barangay ' + v.barangay + ', ' : '') + 'Pilar, Sorsogon';
+            const place = (v.barangay ? 'Barangay ' + v.barangay + ', ' : '') + 'Camalig, Albay';
             if (v.form === 'rds') return ['Republic of the Philippines', place];
             if (v.form === 'evacuees') return [];
             return ['Barangay Disaster Risk Reduction and Management Committee', place];

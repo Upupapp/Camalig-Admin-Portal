@@ -66,7 +66,7 @@
                     color: 'indigo',
                     icon: 'arrow-right-from-line',
                     title: 'Transfer Resident',
-                    desc: 'Move this resident to another barangay within Pilar. A transfer record will be created and the record will be updated accordingly.',
+                    desc: 'Move this resident to another barangay within Camalig. A transfer record will be created and the record will be updated accordingly.',
                     confirmLabel: 'Confirm Transfer',
                 },
                 Deceased: {
@@ -205,7 +205,7 @@
                         required
                     >
                         <option value="" disabled selected>Select destination barangay</option>
-                        @foreach(config('pilar.barangays') as $brgy)
+                        @foreach(config('camalig.barangays') as $brgy)
                             <option value="{{ $brgy }}">{{ $brgy }}</option>
                         @endforeach
                     </select>

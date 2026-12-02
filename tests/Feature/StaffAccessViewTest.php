@@ -26,7 +26,7 @@ class StaffAccessViewTest extends TestCase
     public function test_each_tab_has_a_staff_access_view_that_is_exported(): void
     {
         require_once base_path('build/export_manifest.php');
-        $exported = pilar_export_routes(app('router')->getRoutes());
+        $exported = camalig_export_routes(app('router')->getRoutes());
 
         foreach (['/admin/document-requests/staff-access' => 'Dokyu', '/admin/assistance-requests/staff-access' => 'Tulong'] as $uri => $tab) {
             $this->assertArrayHasKey($uri, $exported, $uri.' is written to dist/');

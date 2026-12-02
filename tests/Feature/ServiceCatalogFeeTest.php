@@ -41,9 +41,9 @@ class ServiceCatalogFeeTest extends TestCase
         $missing = [];
 
         $sources = [
-            'municipal' => config('pilar_municipal_documents.documents'),
-            'tulong' => config('pilar_tulong_types.types'),
-            'barangay' => config('pilar_barangay_documents.calongay.documents'),
+            'municipal' => config('camalig_municipal_documents.documents'),
+            'tulong' => config('camalig_tulong_types.types'),
+            'barangay' => config('camalig_barangay_documents.ilawod.documents'),
         ];
 
         foreach ($sources as $label => $entries) {

@@ -9,7 +9,7 @@ use Tests\TestCase;
  * Renders every service form from its spec and checks what the spec promises.
  *
  * TAB 07 asks for 28 services to be rendered FROM
- * config/pilar_service_form_specs.php rather than hand-written, which is
+ * config/camalig_service_form_specs.php rather than hand-written, which is
  * only maintainable if the renderer actually covers every field the spec can
  * contain. Measured: 25 services, 45 steps, 230 fields, 8 field types.
  *
@@ -29,7 +29,7 @@ class SpecFormTest extends TestCase
 
     private function specs(): array
     {
-        return config('pilar_service_form_specs');
+        return config('camalig_service_form_specs');
     }
 
     private function render(array $spec): string

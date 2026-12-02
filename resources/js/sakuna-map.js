@@ -25,7 +25,7 @@ import '../css/sakuna-map.css';
 
 const env = import.meta.env;
 
-// Pilar, Sorsogon: the town (OpenStreetMap node 198506055). Where a map
+// Camalig, Albay: the town (OpenStreetMap node 198506055). Where a map
 // opens when there is nothing on it yet.
 export const HOME = { lat: 12.9244, lng: 123.6756 };
 const HOME_ZOOM = 13;
@@ -199,7 +199,7 @@ let lastGeocode = 0;
 /**
  * Address search for staff, on the button only (never as-you-type: the
  * public Nominatim service allows one request a second and no autocomplete),
- * biased to Pilar and kept to the Philippines.
+ * biased to Camalig and kept to the Philippines.
  */
 async function geocode(query) {
     const wait = lastGeocode + 1100 - Date.now();

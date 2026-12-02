@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Pilar Web Platform — shared static-export manifest.
+ * Camalig Web Platform — shared static-export manifest.
  *
  * Required by BOTH export.php (the deploy artifact) and the drift gate in
  * tests/Feature/ExportManifestTest.php, so the exporter and the test that
@@ -10,7 +10,7 @@
  * PDFs) reach production.
  */
 
-if (!function_exists('pilar_map_origins')) {
+if (!function_exists('camalig_map_origins')) {
     /**
      * The hosts Sakuna's maps reach (2026-10-26): the map tiles and the staff
      * address search, read from the same VITE_ settings the bundle is built
@@ -20,7 +20,7 @@ if (!function_exists('pilar_map_origins')) {
      *
      * @return array{tiles: ?string, geocoder: ?string}
      */
-    function pilar_map_origins(): array
+    function camalig_map_origins(): array
     {
         $setting = function (string $key, string $default): string {
             $value = getenv($key);
@@ -39,7 +39,7 @@ if (!function_exists('pilar_map_origins')) {
     }
 }
 
-if (!function_exists('pilar_response_headers')) {
+if (!function_exists('camalig_response_headers')) {
     /**
      * Netlify `_headers` for the exported site (live test 2026-10-07):
      * PR-1, the site sent HSTS only (no CSP, no frame-ancestors, no nosniff,
@@ -50,9 +50,9 @@ if (!function_exists('pilar_response_headers')) {
      * search in connect-src, and the page's own location (geolocation=self)
      * so a resident can pin an emergency from their phone.
      */
-    function pilar_response_headers(string $apiOrigin, ?array $map = null): string
+    function camalig_response_headers(string $apiOrigin, ?array $map = null): string
     {
-        $map ??= pilar_map_origins();
+        $map ??= camalig_map_origins();
         $tiles = $map['tiles'] ? ' '.$map['tiles'] : '';
         $geocoder = $map['geocoder'] ? ' '.$map['geocoder'] : '';
         $csp = implode('; ', [
@@ -92,11 +92,11 @@ if (!function_exists('pilar_response_headers')) {
     }
 }
 
-if (!function_exists('pilar_export_skip_uris')) {
+if (!function_exists('camalig_export_skip_uris')) {
     /**
      * URIs the router exposes that are not pages and must not be exported.
      */
-    function pilar_export_skip_uris(): array
+    function camalig_export_skip_uris(): array
     {
         return [
             'up',
@@ -112,7 +112,7 @@ if (!function_exists('pilar_export_skip_uris')) {
      * Every directory the views reference under public/ must appear here or the
      * asset 404s in production while working perfectly on `artisan serve`.
      */
-    function pilar_export_assets(): array
+    function camalig_export_assets(): array
     {
         return [
             'public/build'     => 'dist/build',
@@ -126,9 +126,9 @@ if (!function_exists('pilar_export_skip_uris')) {
      * Derive URI => dist-relative output path for every statically exportable
      * route. Never hand-maintain this list.
      */
-    function pilar_export_routes(iterable $routeCollection): array
+    function camalig_export_routes(iterable $routeCollection): array
     {
-        $skip   = pilar_export_skip_uris();
+        $skip   = camalig_export_skip_uris();
         $routes = [];
 
         foreach ($routeCollection as $route) {
@@ -146,7 +146,7 @@ if (!function_exists('pilar_export_skip_uris')) {
             if (str_starts_with($uri, '_') || str_starts_with($uri, 'storage/')) {
                 continue;
             }
-            if (str_starts_with($uri, 'partials/')) {  // not a page: pilar_export_partials()
+            if (str_starts_with($uri, 'partials/')) {  // not a page: camalig_export_partials()
                 continue;
             }
 
@@ -167,7 +167,7 @@ if (!function_exists('pilar_export_skip_uris')) {
      * page: no index.html, so the gate's page count and the accessibility run
      * see pages only.
      */
-    function pilar_export_partials(iterable $routeCollection): array
+    function camalig_export_partials(iterable $routeCollection): array
     {
         $partials = [];
 

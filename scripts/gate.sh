@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Pilar Web Platform — the gate.
+# Camalig Web Platform — the gate.
 #
 # There is no CI on this project by standing instruction, so this script IS the
 # gate and a push to main IS the deploy (see DEPLOY_PROTOCOL.md). It is wired to
@@ -31,7 +31,7 @@ record_verified_tree() {
   local now
   now="$(worktree_tree)"
   if [ -n "$TREE_AT_START" ] && [ "$now" = "$TREE_AT_START" ]; then
-    echo "$now $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$(git rev-parse --git-path pilar-verified-trees)"
+    echo "$now $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$(git rev-parse --git-path camalig-verified-trees)"
     echo "Recorded: this exact code passed; pushing it will not run the gate again."
   else
     echo "Not recorded: files changed while the gate ran, so the next push runs it again."
@@ -65,33 +65,33 @@ if [ -z "$PHP_BIN" ]; then
   exit 1
 fi
 
-echo "=== Pilar gate @ $(git rev-parse --short HEAD 2>/dev/null || echo unknown) ==="
+echo "=== Camalig gate @ $(git rev-parse --short HEAD 2>/dev/null || echo unknown) ==="
 echo "    php: $("$PHP_BIN" -r 'echo PHP_VERSION;' 2>/dev/null)"
 
 # 1. Vite build. Must run BEFORE the tests: public/build is gitignored, so a
 #    fresh checkout has no manifest and every route 500s with "Vite manifest
 #    not found" -- which reads like a catastrophe that is not there.
 say "vite build"
-if npm run build </dev/null >/tmp/pilar-gate-build.log 2>&1; then
+if npm run build </dev/null >/tmp/camalig-gate-build.log 2>&1; then
   pass "vite build"
 else
-  fail "vite build"; tail -25 /tmp/pilar-gate-build.log
+  fail "vite build"; tail -25 /tmp/camalig-gate-build.log
 fi
 
 # 2. Formatting.
 say "pint --test"
-if "$PHP_BIN" vendor/bin/pint --test </dev/null >/tmp/pilar-gate-pint.log 2>&1; then
+if "$PHP_BIN" vendor/bin/pint --test </dev/null >/tmp/camalig-gate-pint.log 2>&1; then
   pass "pint --test"
 else
-  fail "pint --test"; tail -5 /tmp/pilar-gate-pint.log
+  fail "pint --test"; tail -5 /tmp/camalig-gate-pint.log
 fi
 
 # 3. The suite, which carries the route-render and export-drift gates.
 say "phpunit (route render + export drift gates)"
-if "$PHP_BIN" artisan test </dev/null >/tmp/pilar-gate-test.log 2>&1; then
+if "$PHP_BIN" artisan test </dev/null >/tmp/camalig-gate-test.log 2>&1; then
   pass "phpunit"
 else
-  fail "phpunit"; tail -40 /tmp/pilar-gate-test.log
+  fail "phpunit"; tail -40 /tmp/camalig-gate-test.log
 fi
 
 # 4. The deploy artifact itself.
@@ -102,16 +102,16 @@ rm -rf dist
 # origin serves pages whose every stylesheet and script 404s, and the site looks
 # like unstyled HTML rather than like a broken build.
 GATE_APP_URL="${APP_URL:-http://gate.invalid}"
-if APP_URL="$GATE_APP_URL" "$PHP_BIN" export.php </dev/null >/tmp/pilar-gate-export.log 2>&1; then
+if APP_URL="$GATE_APP_URL" "$PHP_BIN" export.php </dev/null >/tmp/camalig-gate-export.log 2>&1; then
   pass "static export"
 else
-  fail "static export"; tail -25 /tmp/pilar-gate-export.log
+  fail "static export"; tail -25 /tmp/camalig-gate-export.log
 fi
 
 # 5. Assertions ON dist/, not on the exporter's own summary.
 say "dist/ assertions"
 PAGES=$(find dist -name index.html 2>/dev/null | wc -l | tr -d ' ')
-ROUTES=$("$PHP_BIN" -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); require "build/export_manifest.php"; echo count(pilar_export_routes(app("router")->getRoutes()));' 2>/dev/null)
+ROUTES=$("$PHP_BIN" -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); require "build/export_manifest.php"; echo count(camalig_export_routes(app("router")->getRoutes()));' 2>/dev/null)
 echo "   routes derived: ${ROUTES:-?}   pages in dist/: $PAGES"
 if [ -n "$ROUTES" ] && [ "$PAGES" = "$ROUTES" ]; then
   pass "every derived route reached dist/ ($PAGES)"
@@ -131,10 +131,10 @@ RAWX=$(grep -rlE '<x-[a-z]' dist --include='*.html' 2>/dev/null | head -5)
 # Every Alpine expression in the rendered pages must parse. A stray double quote
 # inside x-data="..." ends the attribute and prints the component as page text,
 # and nothing above notices: the page still renders and exports.
-if node scripts/check-alpine.mjs dist </dev/null >/tmp/pilar-gate-alpine.log 2>&1; then
-  pass "every Alpine expression parses ($(grep -oE '[0-9]+ Alpine expressions' /tmp/pilar-gate-alpine.log | grep -oE '[0-9]+'))"
+if node scripts/check-alpine.mjs dist </dev/null >/tmp/camalig-gate-alpine.log 2>&1; then
+  pass "every Alpine expression parses ($(grep -oE '[0-9]+ Alpine expressions' /tmp/camalig-gate-alpine.log | grep -oE '[0-9]+'))"
 else
-  fail "Alpine expressions that do not parse"; tail -20 /tmp/pilar-gate-alpine.log
+  fail "Alpine expressions that do not parse"; tail -20 /tmp/camalig-gate-alpine.log
 fi
 
 # The Master Commands state RBAC COUNTS by hand -- the triple count alone
@@ -148,10 +148,10 @@ fi
 # prose -- which is how a gate earns a reputation for crying wolf and stops
 # being read. A documented number is accepted if it equals ANY real count of
 # that kind; 485 is caught because it is no longer any of them.
-RBAC_SETS=$("$PHP_BIN" -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $m=config("pilar_rbac.permission_modules"); $tr=[]; $su=[]; $gt=0; $gs=0; foreach($m as $x){ $t=0; foreach($x["submodules"] as $y){ $t+=count($y["perms"]); } $tr[]=$t; $su[]=count($x["submodules"]); $gt+=$t; $gs+=count($x["submodules"]); } $tr[]=$gt; $su[]=$gs; echo implode(",",array_unique($tr))."|".implode(",",array_unique($su))."|".count(config("pilar_rbac.permission_types"))."|".count($m);' 2>/dev/null)
+RBAC_SETS=$("$PHP_BIN" -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $m=config("camalig_rbac.permission_modules"); $tr=[]; $su=[]; $gt=0; $gs=0; foreach($m as $x){ $t=0; foreach($x["submodules"] as $y){ $t+=count($y["perms"]); } $tr[]=$t; $su[]=count($x["submodules"]); $gt+=$t; $gs+=count($x["submodules"]); } $tr[]=$gt; $su[]=$gs; echo implode(",",array_unique($tr))."|".implode(",",array_unique($su))."|".count(config("camalig_rbac.permission_types"))."|".count($m);' 2>/dev/null)
 
 if [ -z "$RBAC_SETS" ]; then
-  fail "could not read the RBAC counts out of config/pilar_rbac.php"
+  fail "could not read the RBAC counts out of config/camalig_rbac.php"
 else
   VALID_TRIPLES=",$(echo "$RBAC_SETS" | cut -d"|" -f1),"
   VALID_SUBS=",$(echo "$RBAC_SETS" | cut -d"|" -f2),"
@@ -179,7 +179,7 @@ else
     done
   }
 
-  for DOC in PILAR_BACKEND_MASTER_COMMAND.md PILAR_FRONTEND_MASTER_COMMAND.md; do
+  for DOC in CAMALIG_BACKEND_MASTER_COMMAND.md CAMALIG_FRONTEND_MASTER_COMMAND.md; do
     [ -f "$DOC" ] || continue
     check_in_set "$DOC" "[0-9]+ permission triples" "$VALID_TRIPLES" "permission triples"
     check_in_set "$DOC" "[0-9]+ triples"            "$VALID_TRIPLES" "triples"
@@ -202,7 +202,7 @@ fi
 # The phpunit summary is ANSI-coloured, so escape codes sit between 'Tests:'
 # and the number. Match the contiguous '<n> passed' instead of anchoring on the
 # label.
-ACTUAL_TESTS=$(grep -aoE '[0-9]+ passed' /tmp/pilar-gate-test.log 2>/dev/null | grep -oE '[0-9]+' | tail -1)
+ACTUAL_TESTS=$(grep -aoE '[0-9]+ passed' /tmp/camalig-gate-test.log 2>/dev/null | grep -oE '[0-9]+' | tail -1)
 
 if [ -z "$ACTUAL_TESTS" ]; then
   fail "could not read the test count out of the phpunit run"
@@ -239,7 +239,7 @@ fi
 # -- Page-weight budget (certification gate 8) -------------------------------
 # These are gzipped, because that is what crosses the wire: Netlify serves
 # dist/ compressed, and the audience is an LGU and its residents on mobile data
-# in Sorsogon. Measured 2026-09-03, then set just above the worst route so a
+# in Albay. Measured 2026-09-03, then set just above the worst route so a
 # regression bites while today's tree passes:
 #
 #   worst HTML gz          100 KB   (admin/constituents family)
@@ -301,11 +301,11 @@ PDFS=$(find dist/documents -name '*.pdf' 2>/dev/null | wc -l | tr -d ' ')
 # closes a dialog). Offline: the site from dist/, the API from sample data.
 # Needs Chrome or Edge (CHROME=/path to point at one) and `npm install`.
 say "accessibility: axe WCAG 2.2 AA + keyboard"
-if MSYS_NO_PATHCONV=1 PHP="$PHP_BIN" node scripts/a11y.mjs </dev/null >/tmp/pilar-gate-a11y.log 2>&1; then
-  pass "$(grep -o 'pages checked: [0-9]*' /tmp/pilar-gate-a11y.log), none failing"
+if MSYS_NO_PATHCONV=1 PHP="$PHP_BIN" node scripts/a11y.mjs </dev/null >/tmp/camalig-gate-a11y.log 2>&1; then
+  pass "$(grep -o 'pages checked: [0-9]*' /tmp/camalig-gate-a11y.log), none failing"
 else
-  fail "accessibility: $(grep -o 'failing: [0-9]*' /tmp/pilar-gate-a11y.log || echo 'did not run') page(s) -- see /tmp/pilar-gate-a11y.log"
-  grep -E '^FAIL|axe (serious|critical)|keyboard:|FAILED TO RUN' /tmp/pilar-gate-a11y.log | head -25
+  fail "accessibility: $(grep -o 'failing: [0-9]*' /tmp/camalig-gate-a11y.log || echo 'did not run') page(s) -- see /tmp/camalig-gate-a11y.log"
+  grep -E '^FAIL|axe (serious|critical)|keyboard:|FAILED TO RUN' /tmp/camalig-gate-a11y.log | head -25
 fi
 
 echo ""

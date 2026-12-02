@@ -27,9 +27,9 @@ class ExportManifestTest extends TestCase
     {
         // Pages, plus the lazy partials (windows kept out of their page's HTML,
         // 2026-11-25), which the export writes as files of their own.
-        $exported = pilar_export_routes(app('router')->getRoutes())
-            + pilar_export_partials(app('router')->getRoutes());
-        $skip = pilar_export_skip_uris();
+        $exported = camalig_export_routes(app('router')->getRoutes())
+            + camalig_export_partials(app('router')->getRoutes());
+        $skip = camalig_export_skip_uris();
 
         $missing = [];
 
@@ -60,7 +60,7 @@ class ExportManifestTest extends TestCase
 
     public function test_the_export_map_is_not_vacuous(): void
     {
-        $exported = pilar_export_routes(app('router')->getRoutes());
+        $exported = camalig_export_routes(app('router')->getRoutes());
 
         $this->assertGreaterThanOrEqual(55, count($exported),
             'The export map collapsed. A gate that exports nothing passes every other assertion here.');
@@ -69,7 +69,7 @@ class ExportManifestTest extends TestCase
 
     public function test_every_public_directory_is_either_exported_or_deliberately_excluded(): void
     {
-        $assets = pilar_export_assets();
+        $assets = camalig_export_assets();
 
         // Directories that exist only to serve the local PHP runtime, which has
         // no counterpart in a static export.
@@ -90,7 +90,7 @@ class ExportManifestTest extends TestCase
 
         $this->assertSame([], $unmapped, sprintf(
             'public/%s is served locally but never copied into dist/, so every asset in it 404s in '
-            .'production. Add it to pilar_export_assets() or to the notDeployed list.',
+            .'production. Add it to camalig_export_assets() or to the notDeployed list.',
             implode(', public/', $unmapped)
         ));
     }
@@ -99,7 +99,7 @@ class ExportManifestTest extends TestCase
     {
         // F-002: 16 reference-form PDFs are rendered in a live <iframe> on the
         // admin request screens and were never copied into dist/.
-        $this->assertArrayHasKey('public/documents', pilar_export_assets());
+        $this->assertArrayHasKey('public/documents', camalig_export_assets());
         // The PDFs sit under documents/reference-forms/, so this must recurse:
         // a flat glob reports zero and turns a working export into a red gate.
         $pdfs = new RegexIterator(

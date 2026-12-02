@@ -7,14 +7,14 @@
 import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int, daysAgo, dateOnly, person, BARANGAYS, fixtures } from '../core';
 
 const F = fixtures;
-const ACCOUNTS = F.pilar_rbac?.accounts || [];
-const LOOKUP = F.pilar_document_type_lookup || {};
-const SPECS = F.pilar_service_form_specs || {};
+const ACCOUNTS = F.camalig_rbac?.accounts || [];
+const LOOKUP = F.camalig_document_type_lookup || {};
+const SPECS = F.camalig_service_form_specs || {};
 const DR = F.data_document_requests || {};
-const CITIZENS = F.pilar_citizens?.accounts || [];
+const CITIZENS = F.camalig_citizens?.accounts || [];
 const PHOTOS = F.data_constituents?.residentPhotoAsset || {};
 const ID_IMAGES = F.data_constituents?.residentIdImageAsset || {};
-const REASONS = F.pilar_validation_guide?.standard_reasons || [];
+const REASONS = F.camalig_validation_guide?.standard_reasons || [];
 
 const BARANGAY_OFFICE = 'Barangay Office';
 const TERMINAL = ['Rejected', 'Released', 'Completed', 'Archived', 'Cancelled'];
@@ -122,7 +122,7 @@ async function uploaded(config, keys = []) {
 function me() {
     let id = null;
     try {
-        id = localStorage.getItem('pilar_demo_v1:signed_in') || sessionStorage.getItem('pilar_demo_v1:signed_in');
+        id = localStorage.getItem('camalig_demo_v1:signed_in') || sessionStorage.getItem('camalig_demo_v1:signed_in');
     } catch {
         id = null;
     }
@@ -234,10 +234,10 @@ function base() {
             }],
         });
     };
-    (F.pilar_municipal_documents?.documents || []).forEach((d) => add(d, 'dokyu'));
-    const firstBarangay = Object.values(F.pilar_barangay_documents || {})[0] || {};
+    (F.camalig_municipal_documents?.documents || []).forEach((d) => add(d, 'dokyu'));
+    const firstBarangay = Object.values(F.camalig_barangay_documents || {})[0] || {};
     (firstBarangay.documents || []).forEach((d) => add({ ...d, office: BARANGAY_OFFICE }, 'dokyu'));
-    (F.pilar_tulong_types?.types || []).forEach((t) => add(t, 'tulong'));
+    (F.camalig_tulong_types?.types || []).forEach((t) => add(t, 'tulong'));
 
     // A second published version on a few types, so History compares something.
     const bump = (key, changeOld, days, by) => {
@@ -250,7 +250,7 @@ function base() {
     };
     bump('brgy_clearance', (o) => { o.fee = '₱20.00'; }, 150, 'Juan Dela Cruz');
     bump('dokyu_rpt', (o) => { o.requirements = o.requirements.slice(0, -1); }, 95, 'Ferdinand Cortez');
-    bump('dokyu_residency', (o) => { o.days = '3-5 working days'; }, 60, 'Marivic Ong');
+    bump('dokyu_residency', (o) => { o.days = '3-5 working days'; }, 60, 'Ernesto A. Espinas');
     BASE = out;
     return out;
 }
@@ -412,8 +412,8 @@ const SECTOR_IDS = {
     msw_solo_parent_id: { label: 'Solo Parent ID number', pattern: null, validity_months: 12 },
 };
 
-const OCCUPATIONS = ['Fisherman', 'Farmer', 'Sari-sari store owner', 'Tricycle driver', 'Public school teacher', 'Housekeeper', 'Construction worker', 'Market vendor', 'Barangay health worker', 'Copra buyer'];
-const BUSINESSES = ['Gordola Sari-Sari Store', 'Lagarde Bakeshop', 'Pilar Bay Eatery', 'Habla Rice Trading', 'Dioneda Fish Dealer', 'Espinas Hardware & Construction Supply', 'Gamba Carinderia'];
+const OCCUPATIONS = ['Rice farmer', 'Farmer', 'Sari-sari store owner', 'Tricycle driver', 'Public school teacher', 'Housekeeper', 'Construction worker', 'Market vendor', 'Barangay health worker', 'Copra buyer'];
+const BUSINESSES = ['Gordola Sari-Sari Store', 'Lagarde Bakeshop', 'Mayon View Pinangat House', 'Habla Rice Trading', 'Nieva Pili Delicacies', 'Espinas Hardware & Construction Supply', 'Gamba Carinderia'];
 
 function applicantFromCitizen(c) {
     const bd = new Date(c.birthdate);
@@ -469,7 +469,7 @@ function requirementLabels(svc) {
 
 function fileFor(label, row, n = 0) {
     if (isIdLabel(label)) {
-        const url = row.applicant.id_image || `/images/pilar/residents/citizen-${pad(1 + ((row.id + n) % 10))}-id.png`;
+        const url = row.applicant.id_image || `/images/camalig/residents/citizen-${pad(1 + ((row.id + n) % 10))}-id.png`;
         const ext = url.split('.').pop().toLowerCase();
         return { name: `valid-id-${slug(row.applicant.last_name)}.${ext}`, url, mime: ext === 'jpg' ? 'image/jpeg' : 'image/' + ext, size: 182000 + n * 911, scan_status: 'clean' };
     }
@@ -504,7 +504,7 @@ function answerFor(r, f, row) {
         return pick(r, opts);
     }
     const both = k + ' ' + lab;
-    if (/birth.?place|place.?of.?birth/.test(both)) return 'Pilar, Sorsogon';
+    if (/birth.?place|place.?of.?birth/.test(both)) return 'Camalig, Albay';
     if (t === 'date' || /date|dob|birth/.test(k)) {
         if (/birth|dob/.test(both) && !/death|marriage/.test(both)) return a.birthdate;
         return dateOnly(daysAgo(int(r, 30, 900), r));
@@ -519,7 +519,7 @@ function answerFor(r, f, row) {
         if (/business|trade|store/.test(both)) return pick(r, BUSINESSES);
         return a.name;
     }
-    if (/address|residence/.test(both)) return `${a.purok}, Brgy. ${row.barangay}, Pilar, Sorsogon`;
+    if (/address|residence/.test(both)) return `${a.purok}, Brgy. ${row.barangay}, Camalig, Albay`;
     if (/contact|mobile|phone|cellphone/.test(both)) return a.mobile;
     if (/religion/.test(k)) return pick(r, ['Roman Catholic', 'Roman Catholic', 'Iglesia ni Cristo', 'Born Again Christian']);
     if (/occupation|work|employment|profession/.test(k)) return pick(r, OCCUPATIONS);
@@ -586,7 +586,7 @@ function makeDoc(row, seq, at, r, extra = {}) {
                                 : row.service_key === 'locational_clearance' ? 'MPDO'
                                     : row.service_key === 'municipal_pet_registration' ? 'AGRI' : 'DOC';
     return {
-        control_number: `PLR-${code}-${issuedOn.slice(0, 4)}-${pad(seq, 5)}`,
+        control_number: `CML-${code}-${issuedOn.slice(0, 4)}-${pad(seq, 5)}`,
         document_type: row.service_key,
         serial: serial(r),
         issued_on: issuedOn,
@@ -746,12 +746,12 @@ function seedRequests() {
     const statuses = shuffle(r, Object.entries(PLAN).flatMap(([status, n]) => Array(n).fill(status)));
     const citizens = CITIZENS.slice();
     let residentNo = 1101;
-    const nextPerson = () => applicantFromPerson(person(r), `PLR-RES-2025-${residentNo++}`);
+    const nextPerson = () => applicantFromPerson(person(r), `CML-RES-2025-${residentNo++}`);
     const skeletons = statuses.map((status, i) => {
         const fxRow = fx[i] || { type: pick(r, types), barangay: pick(r, BARANGAYS) };
         const applicant = i % 4 === 1 && citizens.length ? applicantFromCitizen(citizens.shift()) : nextPerson();
         if (!BARANGAYS.includes(applicant.barangay)) applicant.barangay = BARANGAYS.includes(fxRow.barangay) ? fxRow.barangay : pick(r, BARANGAYS);
-        if (!applicant.account_no.startsWith('PLR-RES-2024') && !CITIZENS.some((c) => c.id === applicant.ref) && BARANGAYS.includes(fxRow.barangay)) applicant.barangay = fxRow.barangay;
+        if (!applicant.account_no.startsWith('CML-RES-2024') && !CITIZENS.some((c) => c.id === applicant.ref) && BARANGAYS.includes(fxRow.barangay)) applicant.barangay = fxRow.barangay;
         const [lo, hi] = AGE[status];
         return { status, type: fxRow.type, barangay: fxRow.barangay, applicant, submitted: ago(int(r, lo, hi), r), channel: r() < 0.7 ? 'online' : 'walk_in' };
     });
@@ -1300,7 +1300,7 @@ on('post', '/dokyu/requests', ({ body }) => {
     const svc = svcByKey(body?.service_key) || svcByKey('brgy_clearance');
     if (!svc || svc.type !== 'dokyu') fail(422, 'Choose a document to request.', { service_key: ['Required.'] });
     const rows = requests();
-    const citizen = CITIZENS[0] ? applicantFromCitizen(CITIZENS[0]) : applicantFromPerson(person(rng(1)), 'PLR-RES-2025-1001');
+    const citizen = CITIZENS[0] ? applicantFromCitizen(CITIZENS[0]) : applicantFromPerson(person(rng(1)), 'CML-RES-2025-1001');
     const name = Object.entries(LOOKUP).find(([, v]) => v.docKey === svc.key)?.[0] || svc.name;
     const { service_key: _k, ...answers } = body || {};
     const row = {
@@ -1455,8 +1455,8 @@ const PAPERS = [
     { type: 'Barangay Clearance', category: 'Barangay Records', issuer: 'Barangay Hall', pdf: 'barangay-certification.pdf' },
     { type: 'Certificate of Indigency', category: 'Barangay Records', issuer: 'Barangay Hall', pdf: 'barangay-certification.pdf' },
     { type: 'Business Permit', category: 'Business', issuer: 'Business Permits & Licensing Office', pdf: 'business-permit-form.pdf' },
-    { type: 'PWD Registration Form', category: 'Social Welfare', issuer: 'MSWDO Pilar', pdf: 'pwd-id-prpwd.pdf' },
-    { type: 'Solo Parent Application', category: 'Social Welfare', issuer: 'MSWDO Pilar', pdf: 'solo-parent-application.pdf' },
+    { type: 'PWD Registration Form', category: 'Social Welfare', issuer: 'MSWDO Camalig', pdf: 'pwd-id-prpwd.pdf' },
+    { type: 'Solo Parent Application', category: 'Social Welfare', issuer: 'MSWDO Camalig', pdf: 'solo-parent-application.pdf' },
 ];
 
 function seedPapeles() {
@@ -1478,7 +1478,7 @@ function seedPapeles() {
                 citizen_barangay: o.barangay,
                 citizen_sex: o.sex,
                 citizen_birthdate: o.birthdate,
-                citizen_address: `${o.purok}, Brgy. ${o.barangay}, Pilar, Sorsogon`,
+                citizen_address: `${o.purok}, Brgy. ${o.barangay}, Camalig, Albay`,
                 status,
                 uploaded: uploadedAt,
                 verified_at: status === 'Approved' ? later(uploadedAt, int(r, 4, 72)) : null,
@@ -1574,13 +1574,13 @@ const APPT_STATUSES = ['Booked', 'Confirmed', 'Completed', 'Cancelled', 'No Show
 const APPT_ACTIVE = ['Booked', 'Confirmed'];
 
 const SCHEDULE_SEED = [
-    { office: 'Office of the Municipal Civil Registrar', barangay: null, service_key: null, label: 'Civil registry window', weekdays: [1, 2, 3, 4, 5], start_time: '08:00', end_time: '12:00', slot_minutes: 30, capacity: 3, book_days_ahead: 30, location: 'Ground floor, Pilar Municipal Hall', notes: 'Bring the registry number of the record if you have it.', active: true },
-    { office: "Municipal Treasurer's Office", barangay: null, service_key: 'dokyu_cedula', label: 'Cedula and tax payments', weekdays: [1, 2, 3, 4, 5], start_time: '08:00', end_time: '16:00', slot_minutes: 20, capacity: 4, book_days_ahead: 30, location: 'Window 2, Treasury, Pilar Municipal Hall', notes: "Bring last year's cedula and proof of income.", active: true },
-    { office: 'Office of Senior Citizens Affairs', barangay: null, service_key: 'osca_senior_citizen', label: 'Senior Citizen ID photo capture', weekdays: [2, 4], start_time: '09:00', end_time: '12:00', slot_minutes: 30, capacity: 2, book_days_ahead: 45, location: 'OSCA office, Pilar Municipal Hall', notes: 'Bring a birth certificate or any ID showing the date of birth.', active: true },
-    { office: 'Municipal Social Welfare & Development Office', barangay: null, service_key: 'msw_pwd_id', label: 'PWD ID assessment', weekdays: [1, 3, 5], start_time: '13:00', end_time: '16:00', slot_minutes: 30, capacity: 2, book_days_ahead: 30, location: 'MSWDO, 2nd floor, Pilar Municipal Hall', notes: 'Bring the medical certificate or clinical abstract.', active: true },
-    { office: 'Business Permits & Licensing Office', barangay: null, service_key: 'dokyu_business_renewal', label: 'Business permit assessment', weekdays: [1, 2, 3, 4, 5], start_time: '08:00', end_time: '15:00', slot_minutes: 30, capacity: 3, book_days_ahead: 20, location: 'BPLO, Pilar Municipal Hall', notes: "Bring last year's permit and the sworn declaration of gross receipts.", active: true },
-    { office: BARANGAY_OFFICE, barangay: 'Calongay', service_key: 'brgy_clearance', label: 'Barangay clearance signing', weekdays: [1, 3, 5], start_time: '08:00', end_time: '11:00', slot_minutes: 15, capacity: 2, book_days_ahead: 14, location: 'Barangay Hall, Calongay', notes: 'The Punong Barangay signs from 8 to 11 in the morning.', active: true },
-    { office: BARANGAY_OFFICE, barangay: 'Dao', service_key: null, label: 'Barangay hall consultations', weekdays: [2, 4], start_time: '13:00', end_time: '16:00', slot_minutes: 30, capacity: 1, book_days_ahead: 14, location: 'Barangay Hall, Dao', notes: null, active: false },
+    { office: 'Office of the Municipal Civil Registrar', barangay: null, service_key: null, label: 'Civil registry window', weekdays: [1, 2, 3, 4, 5], start_time: '08:00', end_time: '12:00', slot_minutes: 30, capacity: 3, book_days_ahead: 30, location: 'Ground floor, Camalig Municipal Hall', notes: 'Bring the registry number of the record if you have it.', active: true },
+    { office: "Municipal Treasurer's Office", barangay: null, service_key: 'dokyu_cedula', label: 'Cedula and tax payments', weekdays: [1, 2, 3, 4, 5], start_time: '08:00', end_time: '16:00', slot_minutes: 20, capacity: 4, book_days_ahead: 30, location: 'Window 2, Treasury, Camalig Municipal Hall', notes: "Bring last year's cedula and proof of income.", active: true },
+    { office: 'Office of Senior Citizens Affairs', barangay: null, service_key: 'osca_senior_citizen', label: 'Senior Citizen ID photo capture', weekdays: [2, 4], start_time: '09:00', end_time: '12:00', slot_minutes: 30, capacity: 2, book_days_ahead: 45, location: 'OSCA office, Camalig Municipal Hall', notes: 'Bring a birth certificate or any ID showing the date of birth.', active: true },
+    { office: 'Municipal Social Welfare & Development Office', barangay: null, service_key: 'msw_pwd_id', label: 'PWD ID assessment', weekdays: [1, 3, 5], start_time: '13:00', end_time: '16:00', slot_minutes: 30, capacity: 2, book_days_ahead: 30, location: 'MSWDO, 2nd floor, Camalig Municipal Hall', notes: 'Bring the medical certificate or clinical abstract.', active: true },
+    { office: 'Business Permits & Licensing Office', barangay: null, service_key: 'dokyu_business_renewal', label: 'Business permit assessment', weekdays: [1, 2, 3, 4, 5], start_time: '08:00', end_time: '15:00', slot_minutes: 30, capacity: 3, book_days_ahead: 20, location: 'BPLO, Camalig Municipal Hall', notes: "Bring last year's permit and the sworn declaration of gross receipts.", active: true },
+    { office: BARANGAY_OFFICE, barangay: 'Ilawod', service_key: 'brgy_clearance', label: 'Barangay clearance signing', weekdays: [1, 3, 5], start_time: '08:00', end_time: '11:00', slot_minutes: 15, capacity: 2, book_days_ahead: 14, location: 'Barangay Hall, Ilawod', notes: 'The Punong Barangay signs from 8 to 11 in the morning.', active: true },
+    { office: BARANGAY_OFFICE, barangay: 'Tumpa', service_key: null, label: 'Barangay hall consultations', weekdays: [2, 4], start_time: '13:00', end_time: '16:00', slot_minutes: 30, capacity: 1, book_days_ahead: 14, location: 'Barangay Hall, Tumpa', notes: null, active: false },
 ];
 
 const PURPOSES = {
@@ -1603,7 +1603,7 @@ const schedules = () => collection('dokyu_schedules', () => SCHEDULE_SEED.map((s
     id: i + 1,
     ...s,
     weekdays: s.weekdays.slice(),
-    closures: i === 4 ? [{ id: 1, date: nextWeekday(9, s.weekdays), reason: 'Business One-Stop Shop at the Pilar Municipal Hall lobby' }] : [],
+    closures: i === 4 ? [{ id: 1, date: nextWeekday(9, s.weekdays), reason: 'Business One-Stop Shop at the Camalig Municipal Hall lobby' }] : [],
 })));
 
 function nextWeekday(offset, days) {
@@ -1618,7 +1618,7 @@ function seedAppointments() {
     const r = rng(2609);
     const list = schedules();
     const today = manilaDay(0);
-    const people = [...CITIZENS.map(applicantFromCitizen), ...Array.from({ length: 30 }, (_, i) => applicantFromPerson(person(r), `PLR-RES-2025-${1300 + i}`))];
+    const people = [...CITIZENS.map(applicantFromCitizen), ...Array.from({ length: 30 }, (_, i) => applicantFromPerson(person(r), `CML-RES-2025-${1300 + i}`))];
     const out = [];
     let seq = 180;
     const officer = (s) => officerFor(s.office, s.barangay).name;
@@ -1880,7 +1880,7 @@ function seedTemplates() {
     };
     edit('brgy_clearance', { note: "Not valid without the barangay's dry seal.", validity_months: 6 }, 120, 'Juan Dela Cruz');
     edit('brgy_indigency', { note: 'Issued free of charge for medical, burial and educational assistance.' }, 75, 'Juan Dela Cruz');
-    edit('dokyu_residency', { cert_subtitle: 'Office of the Municipal Civil Registrar', note: 'Valid for transactions within the Province of Sorsogon.' }, 40, 'Marivic Ong');
+    edit('dokyu_residency', { cert_subtitle: 'Office of the Municipal Civil Registrar', note: 'Valid for transactions within the Province of Albay.' }, 40, 'Ernesto A. Espinas');
     return rows;
 }
 
@@ -2140,7 +2140,7 @@ on('post', '/admin/dokyu/imports/check', ({ body }) => {
         if (!p.first_name || !p.last_name) errors.push({ field: 'name', message: 'The first or last name is missing.' });
         const svc = svcByKey(p.service_key);
         if (!svc || svc.type !== 'dokyu') errors.push({ field: 'service_key', message: 'This is not one of the Dokyu document types.' });
-        if (p.barangay && !BARANGAYS.includes(p.barangay)) errors.push({ field: 'barangay', message: `${p.barangay} is not a barangay of Pilar.` });
+        if (p.barangay && !BARANGAYS.includes(p.barangay)) errors.push({ field: 'barangay', message: `${p.barangay} is not a barangay of Camalig.` });
         if (errors.length) return { status: 'error', errors, candidates: [], resident: null, duplicate_of: null };
         const first = String(p.first_name).trim().toLowerCase();
         const last = String(p.last_name).trim().toLowerCase();

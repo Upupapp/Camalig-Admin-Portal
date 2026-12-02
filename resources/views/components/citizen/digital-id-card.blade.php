@@ -1,5 +1,5 @@
-{{-- Pilar Digital ID — a flippable Barangay Resident ID card, styled
-     after the Pilar Mobile app's own Digital ID. It shows `card` from the
+{{-- Camalig Digital ID — a flippable Barangay Resident ID card, styled
+     after the Camalig Mobile app's own Digital ID. It shows `card` from the
      wallet around it (x-citizen.digital-id-wallet, GET /citizen/wallet ->
      resident_id.card, DigitalId::card() with its HMAC-signed QR payload), and
      the wallet renders it only while the Resident ID is active: a suspended or
@@ -59,10 +59,10 @@
 
                         <div class="relative h-full flex flex-col px-4 pt-3.5 pb-3">
                             <div class="flex items-center gap-2">
-                                <img src="{{ asset('images/pilar/pilar-seal-128.png') }}" alt="" class="w-7 h-7 rounded-full ring-1 ring-white/30 object-cover shrink-0">
+                                <img src="{{ asset('images/camalig/camalig-seal-128.png') }}" alt="" class="w-7 h-7 rounded-full ring-1 ring-white/30 object-cover shrink-0">
                                 <div class="min-w-0 leading-tight">
                                     <p class="text-[8px] text-white/50 uppercase tracking-wide">Republic of the Philippines</p>
-                                    <p class="text-[9.5px] font-semibold text-white/85 truncate">Municipality of Pilar, Sorsogon</p>
+                                    <p class="text-[9.5px] font-semibold text-white/85 truncate">Municipality of Camalig, Albay</p>
                                 </div>
                                 <span class="ml-auto text-[8px] font-bold text-gold-300 uppercase tracking-wider border border-gold-400/40 rounded-full px-1.5 py-0.5 shrink-0">Resident ID</span>
                             </div>

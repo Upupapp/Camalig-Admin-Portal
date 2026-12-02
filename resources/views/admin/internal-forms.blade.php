@@ -274,7 +274,7 @@
             // that print none, else the LGU's with the office's long name.
             paperLetterhead(v) {
                 if (Array.isArray(v?.paper?.letterhead)) return v.paper.letterhead;
-                return ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Pilar', v?.paper?.office || this.officeLongName(v?.office_key, v?.office)];
+                return ['Republic of the Philippines', 'Province of Albay', 'Municipality of Camalig', v?.paper?.office || this.officeLongName(v?.office_key, v?.office)];
             },
             optionTick(value, o) {
                 const chosen = Array.isArray(value) ? value : (value === undefined || value === null || value === '' ? [] : [value]);
@@ -400,7 +400,7 @@
         </div>
 
         <!-- Office tabs + search -->
-        <div class="surface-glass rounded-[26px] p-3 mb-4 space-y-3">
+        <div class="surface-glass rounded-[14px] p-3 mb-4 space-y-3">
             <div class="flex items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit max-w-full overflow-x-auto">
                 <template x-for="(o, key) in offices" :key="key">
                     <button
@@ -428,7 +428,7 @@
             <div x-show="assocFailed" x-cloak><x-ui.error-state messageExpr="'Could not load the associations.'" retryExpr="assoc = null; showAssociations()" :retryable="true" /></div>
             <template x-if="assoc">
                 <div class="space-y-4">
-                    <p class="text-xs text-ink-muted">Read from the ERPAT forms already filed in Pilar: the officers' list, each member's registration (Tulong), activity attendance, and the federation and BVAW Desk / KALIPI meetings.</p>
+                    <p class="text-xs text-ink-muted">Read from the ERPAT forms already filed in Camalig: the officers' list, each member's registration (Tulong), activity attendance, and the federation and BVAW Desk / KALIPI meetings.</p>
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         <x-ui.stat-card layout="compact" label="Barangays with officers" valueBind="assoc.totals.barangays_with_officers" icon="landmark" color="brand" />
                         <x-ui.stat-card layout="compact" label="Registered members" valueBind="assoc.totals.members" icon="users-round" color="green" />
@@ -458,7 +458,7 @@
                         </tbody>
                     </x-ui.table>
                     <template x-for="b in assoc.barangays.filter(x => x.barangay === assocOpen)" :key="'open-' + b.barangay">
-                        <div class="surface-glass rounded-[26px] p-4 grid gap-4 md:grid-cols-3" data-association-detail>
+                        <div class="surface-glass rounded-[14px] p-4 grid gap-4 md:grid-cols-3" data-association-detail>
                             <div>
                                 <p class="text-xs font-bold uppercase tracking-[.07em] text-ink-muted mb-2" x-text="'Officers · ' + b.barangay"></p>
                                 <template x-if="b.officers">
@@ -529,7 +529,7 @@
             <template x-for="f in filteredForms" :key="f.key">
                 <button
                     type="button" @click="selectForm(f)"
-                    class="text-left surface-glass rounded-[26px] hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-[220ms] ease-standard p-4"
+                    class="text-left surface-glass rounded-[14px] hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-[220ms] ease-standard p-4"
                 >
                     <div class="flex items-start justify-between mb-2.5">
                         <span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></span>

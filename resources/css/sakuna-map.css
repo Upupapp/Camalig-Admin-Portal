@@ -26,10 +26,10 @@
     height: 18px;
     border-radius: 9999px;
     border: 3px solid #fff;
-    box-shadow: 0 1px 4px rgb(0 27 68 / .35);
+    box-shadow: 0 1px 4px rgb(12 59 46 / .35);
 }
 .sakuna-dot--selected {
-    outline: 3px solid rgb(0 27 68 / .55);
+    outline: 3px solid rgb(12 59 46 / .55);
     outline-offset: 1px;
 }
 
@@ -41,7 +41,7 @@
     border-radius: 8px;
     border: 2px solid #fff;
     color: #fff;
-    box-shadow: 0 1px 4px rgb(0 27 68 / .35);
+    box-shadow: 0 1px 4px rgb(12 59 46 / .35);
 }
 .sakuna-centre svg {
     width: 15px;
@@ -58,14 +58,14 @@
     color: #fff;
     font-size: 12px;
     font-weight: 700;
-    box-shadow: 0 1px 6px rgb(0 27 68 / .4);
+    box-shadow: 0 1px 6px rgb(12 59 46 / .4);
 }
 
 .sakuna-pin {
     display: block;
     width: 34px;
     height: 44px;
-    filter: drop-shadow(0 2px 3px rgb(0 27 68 / .35));
+    filter: drop-shadow(0 2px 3px rgb(12 59 46 / .35));
 }
 
 .sakuna-here {
@@ -80,8 +80,8 @@
 
 /* Critical carries a ring as well as its colour (critique 2026-11-03, eighth run). */
 .sakuna-critical {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #BE123C, 0 1px 6px rgb(0 27 68 / .4);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #BE123C, 0 1px 6px rgb(12 59 46 / .4);
 }
 .sakuna-cluster.sakuna-cluster-dark {
-    color: #0F172A;
+    color: #0c3b2e;
 }

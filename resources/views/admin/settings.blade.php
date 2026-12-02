@@ -207,6 +207,30 @@
                         <x-ui.button icon="check" @click="save()" x-show="can('set_general','edit')">Save changes</x-ui.button>
                     </div>
                 </x-ui.card>
+
+                {{-- Municipality information (Camalig design, Dec 2026): the facts
+                     in config/camalig.php, with their sources there. --}}
+                @php($lgu = config('camalig'))
+                <section x-show="!loading && !failed" aria-labelledby="muni-info" class="mt-4 rounded-[14px] bg-white p-5 sm:p-6">
+                    <p id="muni-info" class="text-[12px] font-bold uppercase tracking-[.06em] text-brand-600">Municipality information</p>
+                    <div class="mt-3 flex items-center gap-3.5">
+                        <img src="{{ asset('images/camalig/camalig-seal-128.png') }}" alt="Official seal of the Municipality of Camalig, Albay" class="w-14 h-14 rounded-full ring-[3px] ring-gold-400">
+                        <div>
+                            <p class="text-[18px] font-extrabold text-ink">Municipality of {{ $lgu['municipality'] }}</p>
+                            <p class="text-[13px] text-ink-muted">Province of {{ $lgu['province'] }} · Region V (Bicol)</p>
+                        </div>
+                    </div>
+                    <dl class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <div class="rounded-xl bg-brand-50 px-3.5 py-3"><dt class="text-[12px] text-ink-muted">Barangays</dt><dd class="mt-0.5 text-[20px] font-extrabold text-ink tabular-nums">{{ count($lgu['barangays']) }}</dd></div>
+                        <div class="rounded-xl bg-brand-50 px-3.5 py-3"><dt class="text-[12px] text-ink-muted">Population · 2020</dt><dd class="mt-0.5 text-[20px] font-extrabold text-ink tabular-nums">{{ number_format($lgu['population']['2020']) }}</dd></div>
+                        <div class="rounded-xl bg-brand-50 px-3.5 py-3"><dt class="text-[12px] text-ink-muted">Land area</dt><dd class="mt-0.5 text-[20px] font-extrabold text-ink tabular-nums">{{ number_format($lgu['land_area_km2'], 2) }} km²</dd></div>
+                        <div class="rounded-xl bg-brand-50 px-3.5 py-3"><dt class="text-[12px] text-ink-muted">Founded</dt><dd class="mt-0.5 text-[20px] font-extrabold text-ink tabular-nums">{{ $lgu['founded'] }}</dd></div>
+                    </dl>
+                    <div class="mt-4 pt-3.5 border-t border-line text-[13px] leading-relaxed text-ink-body">
+                        <p>{{ $lgu['contact']['address'] }}</p>
+                        <p>{{ $lgu['contact']['telephone'] }} · Mayor's Office {{ $lgu['contact']['mayors_office'] }}</p>
+                    </div>
+                </section>
             </div>
 
             {{-- ============================= NOTIFICATIONS ============================= --}}
@@ -345,9 +369,9 @@
                     <x-ui.card>
                         <h3 class="text-sm font-semibold text-ink mb-4">Municipal Seal</h3>
                         <div class="flex items-center gap-5">
-                            <img src="{{ asset('images/pilar/pilar-seal.png') }}" alt="Municipal Seal" class="w-20 h-20 rounded-full ring-4 ring-slate-100 object-cover">
+                            <img src="{{ asset('images/camalig/camalig-seal.png') }}" alt="Municipal Seal" class="w-20 h-20 rounded-full ring-4 ring-slate-100 object-cover">
                             <div>
-                                <p class="text-sm text-slate-600">pilar-seal.png</p>
+                                <p class="text-sm text-slate-600">camalig-seal.png</p>
                                 <p class="text-xs text-ink-muted mt-0.5">512×512px · PNG · Used across both portals</p>
                                 <p class="text-[10.5px] text-ink-muted mt-2">To change the seal, send the new image to the ICT Office: it is part of the site, not a setting.</p>
                             </div>
@@ -367,7 +391,7 @@
                                     <template x-for="t in themes" :key="t"><option :value="t" x-text="t"></option></template>
                                 </select>
                             </div>
-                            <x-ui.input name="municipality_name" label="Municipality Name" placeholder="Pilar" hint="Shown in the sidebar and page titles as the name followed by LGU. Leave it empty to keep Pilar." x-model="municipalityName" x-bind:disabled="!can('set_branding','edit')" class="disabled:opacity-60 disabled:cursor-not-allowed" />
+                            <x-ui.input name="municipality_name" label="Municipality Name" placeholder="Camalig" hint="Shown in the sidebar and page titles as the name followed by LGU. Leave it empty to keep Camalig." x-model="municipalityName" x-bind:disabled="!can('set_branding','edit')" class="disabled:opacity-60 disabled:cursor-not-allowed" />
                             <p class="text-[10.5px] text-ink-muted" x-show="current?.version">Current version <span x-text="current?.version"></span><span x-show="current?.effective_date"> · effective <span x-text="current?.effective_date"></span></span></p>
                             <x-ui.button icon="check" x-bind:disabled="saving" @click="save()" x-show="can('set_branding','edit')" x-text="saving ? 'Publishing…' : 'Publish new version'"></x-ui.button>
                         </div>
@@ -376,7 +400,7 @@
                     <x-ui.card class="flex items-center justify-between gap-4">
                         <div>
                             <p class="text-sm font-medium text-ink">Municipality Information</p>
-                            <p class="text-xs text-ink-muted mt-0.5">{{ config('pilar.municipality') }}, {{ config('pilar.province') }} · {{ count(config('pilar.barangays')) }} barangays</p>
+                            <p class="text-xs text-ink-muted mt-0.5">{{ config('camalig.municipality') }}, {{ config('camalig.province') }} · {{ count(config('camalig.barangays')) }} barangays</p>
                         </div>
                     </x-ui.card>
                 </div>

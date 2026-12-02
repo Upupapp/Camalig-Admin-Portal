@@ -251,7 +251,7 @@
         x-transition:enter="transition duration-[200ms] ease-emphasized"
         x-transition:enter-start="opacity-0 scale-95"
         x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-3xl max-h-[calc(90vh/var(--ui-zoom))] overflow-y-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-3xl max-h-[calc(90vh/var(--ui-zoom))] overflow-y-auto">
 
         <div class="flex items-start justify-between px-6 pt-6 pb-4 border-b border-brand-600/10 sticky top-0 bg-white rounded-t-2xl z-10">
             <div class="flex items-start gap-3">
@@ -384,7 +384,7 @@
         @keydown.escape.window="showOpenCenterConfirm = false">
 
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-md p-6">
 
         <div class="flex items-center gap-3 mb-4">
             <span class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0"><i data-lucide="door-open" class="w-5 h-5 text-emerald-600"></i></span>
@@ -419,7 +419,7 @@
         @keydown.escape.window="showCloseCenterConfirm = false">
 
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-md p-6">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-md p-6">
 
         <div class="flex items-center gap-3 mb-4">
             <span class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center flex-shrink-0"><i data-lucide="circle-x" class="w-5 h-5 text-rose-600"></i></span>
@@ -461,7 +461,7 @@
         @keydown.escape.window="showCreateCenter = false">
 
     <div x-transition:enter="transition duration-[200ms] ease-emphasized" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-        class="bg-white rounded-[28px] shadow-float w-full max-w-xl max-h-[calc(90vh/var(--ui-zoom))] overflow-y-auto">
+        class="bg-white rounded-[14px] shadow-float w-full max-w-xl max-h-[calc(90vh/var(--ui-zoom))] overflow-y-auto">
 
         <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-brand-600/10 sticky top-0 bg-white rounded-t-2xl z-10">
             <div class="flex items-center gap-3">
@@ -477,7 +477,7 @@
         <div class="px-6 py-5 space-y-4">
             <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="center-name">Center Name <span class="text-rose-500">*</span></label>
-                <input id="center-name" type="text" x-model="centerForm.name" placeholder="e.g. Dao Elementary School"
+                <input id="center-name" type="text" x-model="centerForm.name" placeholder="e.g. Tumpa Elementary School"
                     class="w-full text-sm border border-slate-200 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -498,7 +498,7 @@
             </div>
             <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="center-address">Address</label>
-                <input id="center-address" type="text" x-model="centerForm.address" placeholder="Street / Sitio, Barangay, Pilar, Sorsogon"
+                <input id="center-address" type="text" x-model="centerForm.address" placeholder="Street / Sitio, Barangay, Camalig, Albay"
                     class="w-full text-sm border border-slate-200 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors">
             </div>
             {{-- Where it stands (2026-10-26): required to register, so residents can find it. --}}

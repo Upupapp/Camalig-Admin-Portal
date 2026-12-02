@@ -12,7 +12,7 @@
 <div class="contents" x-data="{ phoneSearch: false }" @keydown.escape.window="phoneSearch = false">
     <button
         type="button"
-        class="md:hidden w-11 h-11 rounded-2xl surface-glass-sm grid place-items-center text-ink-body hover:text-brand-600 transition-colors"
+        class="md:hidden w-11 h-11 rounded-xl bg-white grid place-items-center text-ink-body hover:text-brand-600 transition-colors"
         :aria-label="$store.lang?.current === 'en' ? 'Search' : 'Maghanap'"
         :aria-expanded="phoneSearch"
         @click="phoneSearch = true; $nextTick(() => document.getElementById('global-search-input')?.focus())"
@@ -35,10 +35,10 @@
     @if($mobile)<div class="flex items-center gap-2">@endif
     <label
         @if($mobile)
-            class="flex items-center gap-2.5 h-11 px-4 rounded-2xl surface-pressed transition-all duration-[160ms] ease-standard focus-within:bg-white/90 focus-within:shadow-[var(--shadow-pressed-sm),0_0_0_4px_var(--color-brand-100)]"
+            class="flex items-center gap-2.5 h-11 px-4 rounded-xl bg-white transition-all duration-[160ms] ease-standard focus-within:shadow-[0_0_0_4px_var(--color-brand-100)]"
             :class="phoneSearch ? 'flex-1 min-w-0 md:flex-none {{ $width }}' : '{{ $width }}'"
         @else
-            class="flex items-center gap-2.5 h-11 {{ $width }} px-4 rounded-2xl surface-pressed transition-all duration-[160ms] ease-standard focus-within:bg-white/90 focus-within:shadow-[var(--shadow-pressed-sm),0_0_0_4px_var(--color-brand-100)]"
+            class="flex items-center gap-2.5 h-11 {{ $width }} px-4 rounded-xl bg-white transition-all duration-[160ms] ease-standard focus-within:shadow-[0_0_0_4px_var(--color-brand-100)]"
         @endif
     >
         <i data-lucide="search" class="w-[18px] h-[18px] text-ink-muted shrink-0 pointer-events-none"></i>
@@ -78,10 +78,10 @@
         x-cloak
         role="listbox"
         @if($mobile)
-            class="absolute mt-2 max-h-[calc(70vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
+            class="absolute mt-2 max-h-[calc(70vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin bg-white rounded-[14px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
             :class="phoneSearch ? 'left-3 right-3' : 'right-0 w-[min(460px,calc(100vw/var(--ui-zoom)-2rem))]'"
         @else
-            class="absolute right-0 mt-2 w-[min(460px,calc(100vw/var(--ui-zoom)-2rem))] max-h-[calc(70vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin bg-white rounded-[22px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
+            class="absolute right-0 mt-2 w-[min(460px,calc(100vw/var(--ui-zoom)-2rem))] max-h-[calc(70vh/var(--ui-zoom))] overflow-y-auto scrollbar-thin bg-white rounded-[14px] shadow-float border border-brand-600/10 z-50 origin-top-right py-1.5"
         @endif
     >
         <template x-for="(it, i) in results" :key="it.group + '|' + it.href + '|' + i">

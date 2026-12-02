@@ -1,5 +1,5 @@
 {{--
-    A BDRRMC capture form drawn as Barangay Calongay's paper file lays it
+    A BDRRMC capture form drawn as Barangay Ilawod's paper file lays it
     out (owner, 2026-10-27): A4 in the file's orientation, its heading and
     "Label: ______" lines, the ruled table with the paper's merged headers and
     highlights, 20 numbered rows a sheet (25 on the relief sheet) with a
